@@ -111,7 +111,7 @@
               PrimeLife OmniStudio AI
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              End-to-End v3.3 Fixed
+              End-to-End v3.5 (Auto-Model)
             </span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">
@@ -626,9 +626,12 @@
           🗑️ ลบ Key ออกจากเครื่อง
         </button>
         <div class="flex gap-2">
-          <button type="button" onclick="closeApiModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300">ยกเลิก</button>
+          <button type="button" onclick="testGeminiConnection()" id="test-api-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/35">
+            ⚡ ทดสอบ Key
+          </button>
+          <button type="button" onclick="closeApiModal()" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300">ยกเลิก</button>
           <button type="button" onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/30">
-            💾 บันทึก API Key
+            💾 บันทึก
           </button>
         </div>
       </div>
@@ -1370,6 +1373,84 @@
     // ==========================================
     // 6. GEMINI AI END-TO-END GENERATION
     // ==========================================
+
+    async function resolveWorkingModels(apiKey) {
+      const preferred = [
+        "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-2.5-pro",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-flash-latest"
+      ];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const available = (data.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+            .map(m => m.name.replace("models/", ""))
+            .filter(name => name.includes("gemini") && !name.includes("embedding") && !name.includes("tts") && !name.includes("image"));
+          if (available.length > 0) {
+            const ordered = preferred.filter(p => available.includes(p));
+            const rest = available.filter(a => !ordered.includes(a));
+            return [...ordered, ...rest];
+          }
+        }
+      } catch (e) {
+        console.warn("Model list lookup failed, using fallback list:", e);
+      }
+      return preferred;
+    }
+
+    async function callGeminiWithFallback(apiKey, payload) {
+      const models = await resolveWorkingModels(apiKey);
+      let lastError = null;
+      for (const modelName of models) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (response.ok && result.candidates?.[0]?.content) {
+            console.log("Succeeded with model:", modelName);
+            return { result, modelName };
+          }
+          lastError = new Error(result.error?.message || `HTTP ${response.status} (${modelName})`);
+          console.warn(`Model ${modelName} failed:`, lastError.message);
+        } catch (err) {
+          lastError = err;
+          console.warn(`Network/CORS error on ${modelName}:`, err.message);
+        }
+      }
+      throw lastError || new Error("ไม่สามารถเชื่อมต่อโมเดล Gemini ได้ กรุณาตรวจสอบ API Key");
+    }
+
+    async function testGeminiConnection() {
+      const inputVal = document.getElementById("api-key-input").value.trim() || getGeminiApiKey();
+      if (!inputVal) {
+        showToast("กรุณาวาง API Key ก่อนกดทดสอบ", "⚠️");
+        return;
+      }
+      const btn = document.getElementById("test-api-btn");
+      btn.disabled = true;
+      btn.textContent = "⏳ กำลังทดสอบ...";
+      try {
+        const { modelName } = await callGeminiWithFallback(inputVal, {
+          contents: [{ role: "user", parts: [{ text: "Reply with OK only." }] }]
+        });
+        showToast(`เชื่อมต่อสำเร็จ! พร้อมใช้งานโมเดล ${modelName}`, "✅");
+      } catch (err) {
+        showToast(`ทดสอบไม่ผ่าน: ${err.message}`, "❌");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ ทดสอบ Key";
+      }
+    }
+
     async function generateEndToEndPackage() {
       const apiKey = getGeminiApiKey();
       if (!apiKey) {
@@ -1478,24 +1559,14 @@ Return strictly this JSON schema:
       }
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: userParts }],
-            generationConfig: {
-              temperature: 0.75,
-              responseMimeType: "application/json"
-            }
-          })
+        const { result, modelName } = await callGeminiWithFallback(apiKey, {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: userParts }],
+          generationConfig: {
+            temperature: 0.75,
+            responseMimeType: "application/json"
+          }
         });
-
-        const result = await response.json();
-        if (!response.ok) {
-          throw new Error(result.error?.message || `HTTP ${response.status}`);
-        }
 
         const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
         const parsed = JSON.parse(rawText);
