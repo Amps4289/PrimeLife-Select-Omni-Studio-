@@ -112,11 +112,11 @@
               PrimeLife OmniStudio AI
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              End-to-End v3.6 Verified
+              v3.7 Imagen 3 + Vision
             </span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">
-            บทความ SEO • ภาพประกอบบทความ AI (แก้ไข Prompt ได้) • วิดีโอสั้น + เสียงพูดไทย • แคปชั่น 5 แพลตฟอร์ม
+            บทความ SEO • ภาพประกอบ Imagen 3 + Vision Consistency • วิดีโอสั้น + เสียงพูดไทย • แคปชั่น 5 แพลตฟอร์ม
           </p>
         </div>
       </div>
@@ -196,7 +196,7 @@
             <h2 class="text-sm font-bold text-white flex items-center gap-2">
               🎛️ ตั้งค่าการสร้างคอนเทนต์ (Studio Brief)
             </h2>
-            <span class="text-[11px] text-indigo-300 font-medium">Gemini Multimodal</span>
+            <span class="text-[11px] text-indigo-300 font-medium">Imagen 3 + Gemini</span>
           </div>
 
           <!-- Quick Presets -->
@@ -244,9 +244,9 @@
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-pink-300 flex items-center gap-1.5">
-                🖼️ ภาพตัวอย่างอ้างอิง (Consistency)
+                🖼️ ภาพตัวอย่างอ้างอิง (Vision Consistency)
               </span>
-              <span class="text-[10px] text-slate-400">ส่งให้ AI ล็อกหน้า & สินค้า</span>
+              <span class="text-[10px] text-slate-400">สกัดรายละเอียดเข้า Imagen 3</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -280,6 +280,11 @@
                 </div>
               </div>
             </div>
+
+            <!-- Extracted Vision Identity Status -->
+            <div id="vision-dna-badge" class="hidden bg-pink-950/35 border border-pink-500/25 rounded-lg px-2.5 py-1.5 text-[10px] text-pink-200">
+              🧬 <span id="vision-dna-text">พร้อมวิเคราะห์รายละเอียดภาพอ้างอิงด้วย Gemini Vision</span>
+            </div>
           </div>
 
           <!-- Module 1: Article Toggle & Length -->
@@ -300,10 +305,10 @@
             </div>
           </div>
 
-          <!-- Module 2: Article Illustration & Still Image Controls -->
+          <!-- Module 2: Article Illustration & Imagen 3 Controls -->
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-300">🎨 2. สร้างภาพประกอบบทความ (Article Visuals)</span>
+              <span class="text-xs font-bold text-emerald-300">🎨 2. ภาพประกอบบทความ (Imagen 3 Engine)</span>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input id="toggle-image" type="checkbox" checked onchange="toggleModuleSection('image')" class="sr-only peer">
                 <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
@@ -312,10 +317,11 @@
             <div id="image-controls" class="space-y-2">
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] text-slate-400 mb-1">สัดส่วนภาพประกอบ</label>
+                  <label class="block text-[10px] text-slate-400 mb-1">สัดส่วนภาพจริง (Aspect Ratio)</label>
                   <select id="image-ratio" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
                     <option value="16:9" selected>16:9 (ภาพปก & แทรกบทความ)</option>
                     <option value="4:3">4:3 (ภาพประกอบเนื้อหาเว็บ)</option>
+                    <option value="3:4">3:4 (แนวตั้ง บทความมือถือ)</option>
                     <option value="1:1">1:1 (IG / Facebook / Shopee)</option>
                     <option value="9:16">9:16 (Story / Reels Cover)</option>
                   </select>
@@ -335,7 +341,7 @@
                   <select id="image-style" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
                     <option value="Editorial Article Context" selected>Editorial เข้ากับบริบทบทความ</option>
                     <option value="UGC Lifestyle Environment">ไลฟ์สไตล์ในชีวิตจริง (แสงธรรมชาติ)</option>
-                    <option value="Scientific & Wellness Infographic">เชิงวิชาการ / สุขภาพและความงาม</option>
+                    <option value="Scientific & Wellness Editorial">เชิงวิชาการ / สุขภาพและความงาม</option>
                     <option value="Studio Commercial">Studio โฆษณาพรีเมียม</option>
                   </select>
                 </div>
@@ -499,27 +505,27 @@
           </div>
         </div>
 
-        <!-- TAB 2: ARTICLE ILLUSTRATION & EDITABLE IMAGE PROMPTS -->
+        <!-- TAB 2: IMAGEN 3 + VISION CONSISTENCY ARTICLE ILLUSTRATIONS -->
         <div id="panel-images" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
           <div id="image-disabled-state" class="hidden text-center py-12 space-y-3">
             <div class="text-4xl">🎨</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างภาพประกอบบทความไว้ชั่วคราว</h3>
-            <p class="text-xs text-slate-400">เปิดสวิตช์เพื่อสร้างภาพประกอบในบริบทและสิ่งแวดล้อมที่ตรงกับเนื้อหาบทความ</p>
+            <p class="text-xs text-slate-400">เปิดสวิตช์เพื่อสร้างภาพประกอบความละเอียดสูงด้วย Imagen 3 + Vision Consistency</p>
             <button type="button" onclick="enableModuleFromTab('image')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-white">เปิดใช้งานการสร้างภาพประกอบบทความ</button>
           </div>
 
           <div id="image-active-content" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
               <div>
-                <h3 class="text-base font-bold text-white">🎨 ภาพประกอบบทความ (สร้างตามบริบทและสิ่งแวดล้อมของเนื้อหา)</h3>
-                <p class="text-xs text-slate-400">แต่ละภาพเชื่อมโยงกับหัวข้อบทความโดยตรง สามารถแก้ไข AI Prompt ในกล่องข้อความแล้วกดสร้างภาพใหม่ได้ทันที</p>
+                <h3 class="text-base font-bold text-white">🎨 ภาพประกอบบทความ (Imagen 3 + Vision Consistency)</h3>
+                <p class="text-xs text-slate-400">สกัดรายละเอียดสินค้าและนางแบบด้วย Vision ก่อนส่งเข้า Imagen 3 เพื่อภาพถ่ายสมจริงตามบริบทบทความ (แก้ไข Prompt ได้)</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="addCustomArticleImageCard()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-indigo-400/35">
+                <button type="button" onclick="addCustomArticleImageCard()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-indigo-400/35 cursor-pointer">
                   ➕ เพิ่มภาพประกอบ
                 </button>
-                <button type="button" onclick="generateAllStillImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 flex items-center gap-1.5">
-                  ✨ สร้างภาพประกอบทั้งหมด
+                <button type="button" onclick="generateAllStillImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 flex items-center gap-1.5 cursor-pointer">
+                  ✨ เจนภาพด้วย Imagen 3 ทั้งหมด
                 </button>
               </div>
             </div>
@@ -543,13 +549,13 @@
                 <p id="video-workspace-subtitle" class="text-xs text-slate-400">แบ่งซีนย่อยพร้อมบทพูด Lip-Sync สร้างเสียง .WAV และสั่ง Gemini / Veo เรนเดอร์คลิปได้ทันที</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
+                <button type="button" onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 cursor-pointer">
                   🎙️ สร้างเสียงพูดทุกซีน
                 </button>
-                <button type="button" onclick="generateAllVideoClips()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40">
+                <button type="button" onclick="generateAllVideoClips()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40 cursor-pointer">
                   🎬 Gen ทุกคลิป
                 </button>
-                <button type="button" onclick="copyFullVoiceover()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                <button type="button" onclick="copyFullVoiceover()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
                   📋 คัดลอกบทพูดรวม
                 </button>
               </div>
@@ -572,7 +578,7 @@
               <h3 class="text-base font-bold text-white">📱 แคปชั่น คำอธิบาย และแฮชแท็ก 5 แพลตฟอร์ม</h3>
               <p class="text-xs text-slate-400">ปรับแต่ง Hook, เนื้อหา, CTA และชุดแฮชแท็กเฉพาะอัลกอริทึมของแต่ละช่องทาง</p>
             </div>
-            <button type="button" onclick="copyAllPlatformsBundle()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/25 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40">
+            <button type="button" onclick="copyAllPlatformsBundle()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/25 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40 cursor-pointer">
               📋 คัดลอกทั้งหมด 5 แพลตฟอร์ม
             </button>
           </div>
@@ -587,10 +593,10 @@
               <p class="text-xs text-slate-400">บันทึกแคมเปญไว้ในเบราว์เซอร์ (localStorage) หรือส่งออก/นำเข้า JSON สำหรับมือถือและคอมพิวเตอร์</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="saveCurrentCampaignToLibrary()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40">
+              <button type="button" onclick="saveCurrentCampaignToLibrary()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 cursor-pointer">
                 💾 บันทึกแคมเปญปัจจุบัน
               </button>
-              <button type="button" onclick="exportLibraryJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+              <button type="button" onclick="exportLibraryJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
                 📤 Export JSON
               </button>
             </div>
@@ -602,8 +608,8 @@
             <label class="block text-xs font-semibold text-slate-300">นำเข้า / สำรองข้อมูล JSON (รองรับ iPhone Safari & Desktop)</label>
             <textarea id="json-backup-area" rows="3" class="w-full glass-input rounded-xl p-2.5 text-xs font-mono" placeholder="วางโค้ด JSON ที่นี่แล้วกด Import หรือกด Export เพื่อดูข้อมูล..."></textarea>
             <div class="flex gap-2">
-              <button type="button" onclick="importLibraryJson()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">📥 Import JSON</button>
-              <button type="button" onclick="copyToClipboard(document.getElementById('json-backup-area').value, 'คัดลอก JSON เรียบร้อย')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">📋 คัดลอก JSON</button>
+              <button type="button" onclick="importLibraryJson()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 cursor-pointer">📥 Import JSON</button>
+              <button type="button" onclick="copyToClipboard(document.getElementById('json-backup-area').value, 'คัดลอก JSON เรียบร้อย')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">📋 คัดลอก JSON</button>
             </div>
           </div>
         </div>
@@ -612,7 +618,7 @@
     </div>
   </main>
 
-  <!-- API KEY MODAL (High z-index & backdrop click close) -->
+  <!-- API KEY MODAL -->
   <div id="api-modal" onclick="if(event.target===this) closeApiModal()" class="hidden fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border border-indigo-500/45 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -657,7 +663,7 @@
     // ==========================================
     const DEFAULT_API_KEY = "";
     const STORAGE_KEY_API = "primelife_gemini_api_key_v1";
-    const STORAGE_KEY_LIB = "primelife_omnistudio_library_v4";
+    const STORAGE_KEY_LIB = "primelife_omnistudio_library_v5";
 
     let state = {
       brand: "primelife",
@@ -666,8 +672,8 @@
       articleView: "preview",
       platforms: ["web", "facebook", "instagram", "tiktok", "shopee"],
       refImages: {
-        product: null,
-        model: null
+        product: null, // { base64, mimeType, dataUrl, name, visionDna }
+        model: null    // { base64, mimeType, dataUrl, name, visionDna }
       },
       modules: {
         article: true,
@@ -691,8 +697,9 @@
             contextEnv: "โต๊ะทำงานโมเดิร์นริมหน้าต่างแสงเช้าอ่อนๆ มีแก้วน้ำใสและขวดวิตามินซีวางเคียงข้าง สื่อถึงการฟื้นฟูผิวหลังนอนดึก",
             platformTag: "Article Hero Cover (16:9)",
             headline: "นอนดึกแค่ไหน ผิวก็ยังรอด",
-            prompt: "Editorial lifestyle photography 16:9 illustrating late-night recovery and morning skin radiance: a cheerful Thai woman in her late 20s wearing a soft cream blouse sitting at a cozy bright wooden desk by a sunlit morning window, holding a bottle of INZENT Acerola Cherry Vitamin C and a clear glass of water, glowing dewy healthy skin, warm golden morning sunbeams, soft indoor plants in background, 35mm lens natural depth of field, authentic wellness blog editorial style.",
+            prompt: "Photorealistic editorial lifestyle photography, 16:9 widescreen composition: a radiant Thai woman in her late 20s wearing a soft cream knit blouse sitting at a bright wooden desk beside a sunlit morning window, holding a vitamin C supplement bottle and a clear glass of water, healthy dewy luminous skin, warm golden morning sunbeams, soft indoor greenery bokeh, shot on Sony A7R V 35mm f/1.8 lens, natural skin pores and texture, magazine editorial quality, no text overlay.",
             generatedUrl: null,
+            renderEngine: null,
             isGenerating: false
           },
           {
@@ -702,8 +709,9 @@
             contextEnv: "โต๊ะหินอ่อนสีครีมอบอุ่นรายล้อมด้วยผลอะเซโรลาเชอร์รี่สด หยดน้ำใส และแสงแดดยามเช้า สื่อถึงความบริสุทธิ์และดูดซึมไว",
             platformTag: "In-Article Illustration (16:9)",
             headline: "วิตามินซีธรรมชาติ ดูดซึมไว ไม่กัดกระเพาะ",
-            prompt: "Clean editorial product photography 16:9 for a health and beauty article: INZENT Vitamin C Acerola Cherry supplement bottle placed on a warm travertine stone surface surrounded by fresh glossy red acerola cherries, citrus slices, and morning dew droplets, soft natural window sunlight casting gentle shadows, bright airy wellness magazine aesthetic, ultra sharp macro detail.",
+            prompt: "Commercial editorial product photography, 16:9 widescreen: a sleek vitamin C supplement bottle resting on a warm cream travertine stone pedestal surrounded by fresh glossy red acerola cherries, citrus slices, and crystal water droplets, soft directional morning sunlight casting organic shadows, airy wellness magazine aesthetic, 85mm macro lens, ultra-sharp detail, photorealistic, no text.",
             generatedUrl: null,
+            renderEngine: null,
             isGenerating: false
           },
           {
@@ -713,8 +721,9 @@
             contextEnv: "มุมอาหารเช้าคลีนๆ แสงธรรมชาติอบอุ่น แสดงวิตามิน 1 เม็ดคู่กับน้ำดื่มสะอาดและครีมกันแดด",
             platformTag: "In-Article Routine Visual (16:9)",
             headline: "วันละ 1-2 เม็ดหลังอาหารเช้า ผิวใสสู้แดด",
-            prompt: "Warm morning wellness routine editorial photography 16:9: close-up of a Thai woman's hand holding an INZENT Vitamin C tablet beside a clear glass of water, a light breakfast plate, and a bottle of INZENT Vitamin C on a sunlit oak dining table with soft green garden bokeh outside the window, natural daylight, authentic PrimeLife Select blog illustration.",
+            prompt: "Warm morning wellness routine editorial photography, 16:9 widescreen: close-up lifestyle shot of a Thai woman's hand holding a vitamin C tablet beside a clear glass of pure water and a supplement bottle on a sunlit oak dining table, soft morning garden bokeh through window, natural daylight, authentic PrimeLife wellness blog photography, crisp focus, no text.",
             generatedUrl: null,
+            renderEngine: null,
             isGenerating: false
           }
         ],
@@ -867,9 +876,7 @@
       }
       try {
         localStorage.setItem(STORAGE_KEY_API, val);
-      } catch (e) {
-        console.warn("localStorage unavailable:", e);
-      }
+      } catch (e) {}
       updateApiStatusBadge();
       closeApiModal();
       showToast("บันทึก Gemini API Key ลงในเครื่องเรียบร้อยแล้ว", "🔑");
@@ -885,7 +892,7 @@
     }
 
     // ==========================================
-    // 3. REFERENCE IMAGES UPLOAD (PRODUCT & MODEL)
+    // 3. REFERENCE IMAGES UPLOAD & VISION DNA EXTRACTION
     // ==========================================
     function setupDragAndDrop() {
       ["product", "model"].forEach(type => {
@@ -917,14 +924,15 @@
         return;
       }
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         const dataUrl = reader.result;
         const base64 = dataUrl.split(",")[1];
         state.refImages[type] = {
           base64,
           mimeType: file.type,
           dataUrl,
-          name: file.name
+          name: file.name,
+          visionDna: null
         };
         document.getElementById(`${type}-placeholder`).classList.add("hidden");
         const img = document.getElementById(`${type}-preview`);
@@ -932,7 +940,13 @@
         img.classList.remove("hidden");
         document.getElementById(`${type}-remove-btn`).classList.remove("hidden");
         updateKpiSummary();
+        updateVisionDnaBadge();
         showToast(`อัปโหลดภาพ${type === "product" ? "ตัวอย่างสินค้า" : "นางแบบ/นายแบบ"}เรียบร้อย`, "🖼️");
+
+        // Auto-extract visual DNA using Gemini Vision if API Key is set
+        if (getGeminiApiKey()) {
+          await extractVisionDnaForRef(type);
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -945,7 +959,61 @@
       document.getElementById(`${type}-remove-btn`).classList.add("hidden");
       document.getElementById(`${type}-placeholder`).classList.remove("hidden");
       updateKpiSummary();
+      updateVisionDnaBadge();
       showToast(`ลบภาพ${type === "product" ? "สินค้า" : "นางแบบ/นายแบบ"}แล้ว`, "🗑️");
+    }
+
+    function updateVisionDnaBadge() {
+      const badge = document.getElementById("vision-dna-badge");
+      const text = document.getElementById("vision-dna-text");
+      const hasProd = Boolean(state.refImages.product);
+      const hasModel = Boolean(state.refImages.model);
+      if (!hasProd && !hasModel) {
+        badge.classList.add("hidden");
+        return;
+      }
+      badge.classList.remove("hidden");
+      const prodDone = hasProd && state.refImages.product.visionDna;
+      const modelDone = hasModel && state.refImages.model.visionDna;
+      if ((hasProd && !prodDone) || (hasModel && !modelDone)) {
+        text.textContent = "กำลังสกัดเอกลักษณ์ภาพอ้างอิงด้วย Gemini Vision...";
+      } else {
+        text.textContent = "สกัด Vision DNA สำเร็จ! พร้อมส่งเข้า Imagen 3 เพื่อความต่อเนื่องสูงสุด";
+      }
+    }
+
+    async function extractVisionDnaForRef(type) {
+      const apiKey = getGeminiApiKey();
+      const ref = state.refImages[type];
+      if (!apiKey || !ref) return;
+      if (ref.visionDna) return ref.visionDna;
+
+      updateVisionDnaBadge();
+      const prompt = type === "product"
+        ? "Analyze this product reference image in ultra-specific visual detail for an image generation model (Imagen 3). Describe the exact container/bottle/tube shape, material, primary and secondary colors, cap style, label layout, visible brand/product typography, and size proportions in 2-3 concise English sentences."
+        : "Analyze this person/model reference image in ultra-specific visual detail for an image generation model (Imagen 3) to preserve identity consistency. Describe ethnicity, approximate age, facial structure, eye/brow features, exact hairstyle and hair color, skin tone, expression, and outfit details in 2-3 concise English sentences.";
+
+      try {
+        const { result } = await callGeminiWithFallback(apiKey, {
+          contents: [{
+            role: "user",
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: ref.mimeType, data: ref.base64 } }
+            ]
+          }],
+          generationConfig: { temperature: 0.2 }
+        });
+        const dna = result.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (dna) {
+          ref.visionDna = dna;
+          updateVisionDnaBadge();
+          return dna;
+        }
+      } catch (e) {
+        console.warn("Vision DNA extraction warning:", e);
+      }
+      return null;
     }
 
     // ==========================================
@@ -1192,7 +1260,7 @@
       copyToClipboard(text, "คัดลอกเนื้อหาบทความเรียบร้อยแล้ว");
     }
 
-    // --- Render Article Illustrations (Editable Prompts & Context) ---
+    // --- Render Article Illustrations (Imagen 3 + Vision Consistency) ---
     function renderStillImages() {
       const grid = document.getElementById("still-images-grid");
       const images = state.data.images || [];
@@ -1208,11 +1276,12 @@
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(img.platformTag || "Article Illustration")}</span>
+                  ${img.renderEngine ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-md ${img.renderEngine.includes("Imagen 3") || img.renderEngine.includes("Gemini") ? "bg-purple-500/20 text-purple-200 border border-purple-400/35" : "bg-amber-500/20 text-amber-200 border border-amber-400/35"}">⚡ ${escapeHtml(img.renderEngine)}</span>` : ""}
                   ${img.articleSection ? `<span class="px-2 py-0.5 text-[10px] rounded-md bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">${escapeHtml(img.articleSection)}</span>` : ""}
                 </div>
                 <h4 class="text-sm font-bold text-white">${idx + 1}. ${escapeHtml(img.title)}</h4>
               </div>
-              <button type="button" onclick="removeArticleImageCard(${idx})" title="ลบภาพนี้" class="text-xs text-slate-400 hover:text-rose-400 px-1.5 py-0.5 rounded">🗑️</button>
+              <button type="button" onclick="removeArticleImageCard(${idx})" title="ลบภาพนี้" class="text-xs text-slate-400 hover:text-rose-400 px-1.5 py-0.5 rounded cursor-pointer">🗑️</button>
             </div>
 
             ${img.contextEnv ? `
@@ -1228,13 +1297,13 @@
                 : `<div class="p-4 text-center space-y-1.5">
                     <div class="text-2xl">🖼️</div>
                     <p class="text-xs font-semibold text-indigo-200">"${escapeHtml(img.headline || img.title)}"</p>
-                    <p class="text-[10px] text-slate-400">ปรับแก้ Prompt ด้านล่างได้ตามต้องการ แล้วกด "สร้างภาพด้วย AI"</p>
+                    <p class="text-[10px] text-slate-400">พร้อมเรนเดอร์ความละเอียดสูงด้วย Imagen 3 + Vision Consistency</p>
                    </div>`
               }
               ${img.isGenerating
-                ? `<div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
+                ? `<div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-4 text-center">
                     <div class="w-7 h-7 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
-                    <span class="text-xs text-emerald-300 font-medium">กำลังเรนเดอร์ภาพประกอบบทความ...</span>
+                    <span class="text-xs text-emerald-300 font-medium">${escapeHtml(img.statusText || "กำลังเรนเดอร์ภาพด้วย Imagen 3...")}</span>
                    </div>`
                 : ""
               }
@@ -1244,11 +1313,11 @@
             <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-700/80 space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-semibold text-emerald-300 flex items-center gap-1">
-                  ✏️ AI Image Prompt (แก้ไขข้อความได้โดยตรง)
+                  ✏️ Imagen 3 Prompt (แก้ไขข้อความได้โดยตรง)
                 </span>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="syncPromptWithArticleContext(${idx})" class="text-[10px] text-amber-300 hover:underline">🔄 ซิงก์บริบทบทความ</button>
-                  <button type="button" onclick="copyToClipboard(state.data.images[${idx}].prompt, 'คัดลอก Image Prompt แล้ว')" class="text-[10px] text-indigo-300 hover:underline">📋 คัดลอก</button>
+                  <button type="button" onclick="syncPromptWithArticleContext(${idx})" class="text-[10px] text-amber-300 hover:underline cursor-pointer">🔄 ซิงก์บริบทบทความ</button>
+                  <button type="button" onclick="copyToClipboard(state.data.images[${idx}].prompt, 'คัดลอก Image Prompt แล้ว')" class="text-[10px] text-indigo-300 hover:underline cursor-pointer">📋 คัดลอก</button>
                 </div>
               </div>
               <textarea
@@ -1256,17 +1325,17 @@
                 oninput="updateImagePromptText(${idx}, this.value)"
                 onchange="updateImagePromptText(${idx}, this.value)"
                 class="w-full glass-input rounded-lg p-2 text-[11px] font-mono text-slate-200 leading-relaxed focus:border-emerald-400"
-                placeholder="พิมพ์หรือแก้ไขคำสั่งสร้างภาพ (English/Thai)..."
+                placeholder="พิมพ์หรือแก้ไขคำสั่งสร้างภาพ..."
               >${escapeHtml(img.prompt)}</textarea>
             </div>
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <button type="button" onclick="generateSingleStillImage(${idx})" ${img.isGenerating ? "disabled" : ""} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white transition cursor-pointer">
-              ${img.generatedUrl ? "🔄 สร้างภาพใหม่ตาม Prompt ที่แก้" : "✨ สร้างภาพประกอบบทความ"}
+            <button type="button" onclick="generateSingleStillImage(${idx})" ${img.isGenerating ? "disabled" : ""} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600/85 hover:bg-emerald-500 text-white transition cursor-pointer">
+              ${img.generatedUrl ? "🔄 สร้างภาพใหม่ด้วย Imagen 3" : "✨ เจนภาพด้วย Imagen 3"}
             </button>
             ${img.generatedUrl
-              ? `<a href="${img.generatedUrl}" download="primelife-article-img-${idx + 1}.png" class="py-2 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⬇️ PNG</a>`
+              ? `<a href="${img.generatedUrl}" download="primelife-imagen3-${idx + 1}.png" class="py-2 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⬇️ PNG</a>`
               : ""
             }
           </div>
@@ -1287,7 +1356,7 @@
       const details = document.getElementById("details-input").value.trim();
       const ratio = document.getElementById("image-ratio").value;
       const envStyle = document.getElementById("image-style").value;
-      item.prompt = `Editorial article illustration (${ratio}) in ${envStyle} setting, directly illustrating the article topic "${topic}" (${details}). Scene focus: ${item.title}. Realistic natural environment, warm lighting, high detail commercial photography.`;
+      item.prompt = `Photorealistic editorial article photography (${ratio}) in ${envStyle} setting, directly illustrating "${topic}" (${details}). Scene focus: ${item.title}. Realistic natural environment, warm directional daylight, 35mm lens depth of field, magazine editorial quality, no text overlay.`;
       renderStillImages();
       showToast(`อัปเดต Prompt ภาพที่ ${idx + 1} ให้เข้ากับบริบทบทความล่าสุดแล้ว`, "🔄");
     }
@@ -1303,8 +1372,9 @@
         contextEnv: `สิ่งแวดล้อมและบรรยากาศที่สอดคล้องกับหัวข้อ ${topic}`,
         platformTag: `Article Visual (${ratio})`,
         headline: document.getElementById("image-headline").value.trim() || topic,
-        prompt: `Editorial lifestyle photography (${ratio}) illustrating "${topic}" in a realistic, warm natural environment matching the article context, high resolution, natural daylight, authentic commercial aesthetic.`,
+        prompt: `Photorealistic editorial lifestyle photography (${ratio}) illustrating "${topic}" in a realistic, warm natural environment matching the article context, natural daylight, 35mm lens, authentic commercial editorial aesthetic, no text.`,
         generatedUrl: null,
+        renderEngine: null,
         isGenerating: false
       });
       renderStillImages();
@@ -1498,7 +1568,7 @@
           const available = (data.models || [])
             .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
             .map(m => m.name.replace("models/", ""))
-            .filter(name => name.includes("gemini") && !name.includes("embedding") && !name.includes("tts") && !name.includes("image"));
+            .filter(name => name.includes("gemini") && !name.includes("embedding") && !name.includes("tts") && !name.includes("image") && !name.includes("imagen"));
           if (available.length > 0) {
             const ordered = preferred.filter(p => available.includes(p));
             const rest = available.filter(a => !ordered.includes(a));
@@ -1524,7 +1594,6 @@
           });
           const result = await response.json();
           if (response.ok && result.candidates?.[0]?.content) {
-            console.log("Succeeded with model:", modelName);
             return { result, modelName };
           }
           lastError = new Error(result.error?.message || `HTTP ${response.status} (${modelName})`);
@@ -1575,6 +1644,14 @@
       btn.disabled = true;
       btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> กำลังประมวลผลครบวงจรด้วย Gemini AI...`;
 
+      // Ensure Vision DNA is extracted if reference images exist
+      if (state.refImages.product && !state.refImages.product.visionDna) {
+        await extractVisionDnaForRef("product");
+      }
+      if (state.refImages.model && !state.refImages.model.visionDna) {
+        await extractVisionDnaForRef("model");
+      }
+
       const brandName = getActiveBrandName();
       const details = document.getElementById("details-input").value.trim();
       const affLink = document.getElementById("affiliate-link").value.trim();
@@ -1592,19 +1669,19 @@
         : `ลงท้ายประโยคภาษาไทยอย่างสุภาพด้วยคำว่า "${state.particle}" อย่างสม่ำเสมอ`;
 
       const refDescription = [
-        state.refImages.product ? "User uploaded a PRODUCT reference image (attached). Analyze its exact packaging, colors, shape, and label details, and describe it consistently in every article illustration and video prompt." : "",
-        state.refImages.model ? "User uploaded a MODEL/PRESENTER reference image (attached). Analyze the person's facial features, hairstyle, age, and outfit, and keep the exact same presenter consistent across all article illustrations and video prompts." : ""
-      ].filter(Boolean).join(" ");
+        state.refImages.product ? `PRODUCT REFERENCE VISUAL DNA: ${state.refImages.product.visionDna || "Exact product bottle/packaging shown in attached image."} Weave this exact product appearance into every article illustration and video prompt.` : "",
+        state.refImages.model ? `MODEL/PRESENTER REFERENCE VISUAL DNA: ${state.refImages.model.visionDna || "Exact Thai presenter shown in attached image."} Weave this exact presenter's facial features, hair, and outfit into every article illustration and video prompt.` : ""
+      ].filter(Boolean).join("\n");
 
-      const systemPrompt = `You are PrimeLife OmniStudio AI, an expert Thai content strategist, SEO copywriter, editorial art director, and AI video prompt architect for brand "${brandName}".
+      const systemPrompt = `You are PrimeLife OmniStudio AI, an expert Thai content strategist, SEO copywriter, Imagen 3 editorial art director, and AI video prompt architect for brand "${brandName}".
 Generate a complete JSON package in valid JSON format only (no markdown fences).
 Rules:
-- Language: Natural, engaging Thai for article, articleSection, contextEnv, voiceover, and social captions; detailed, cinematic English for image and video prompts.
+- Language: Natural, engaging Thai for article, articleSection, contextEnv, voiceover, and social captions; hyper-detailed photorealistic English prompts optimized for Google Imagen 3 and Veo.
 - Tone & Ending: ${particleRule}
 - Affiliate Link to weave naturally into Web/Facebook/Shopee CTAs: ${affLink || "ลิงก์ในคอมเมนต์ / ตะกร้าสินค้า"}
-- Reference Visuals Consistency: ${refDescription || "Use realistic, authentic Thai editorial photography and clean product styling."}
+- Reference Visuals Consistency:\n${refDescription || "Use realistic, authentic Thai editorial photography and clean product styling."}
 - Article enabled: ${state.modules.article} (length: ${articleLen}).
-- Article Illustrations enabled: ${state.modules.image} (generate ${imageCount} editorial illustration concepts that DIRECTLY illustrate specific sections, environments, and contexts of the generated article! Aspect ratio ${imageRatio}, environment style "${imageStyle}", Thai headline theme "${imageHeadline}").
+- Article Illustrations enabled: ${state.modules.image} (generate ${imageCount} Imagen 3 photorealistic editorial illustration concepts that DIRECTLY illustrate specific sections, environments, and contexts of the generated article! Aspect ratio ${imageRatio}, environment style "${imageStyle}", Thai headline theme "${imageHeadline}"). Specify camera lens, lighting, textures, and "no text overlay" in each English Imagen 3 prompt.
 - Video enabled: ${state.modules.video} (length: ${videoLen}, aspect ratio ${videoRatio}, split into exact ${subClips} sub-clips/scenes).
 - Voiceover in Video enabled: ${state.modules.voiceover} (Voice persona: ${voicePersona}). Every video scene MUST include natural spoken Thai dialogue in "voiceover" matching the clip duration (~6-8 seconds per short sub-clip), and Element 6 (Audio/Dialogue) of the English video prompt MUST explicitly specify Thai lip-sync speaking that exact Thai dialogue.
 
@@ -1625,7 +1702,7 @@ Return strictly this JSON schema:
       "contextEnv": "string (Thai description of the environment & context matching the article)",
       "platformTag": "string (e.g. Article Hero Cover (${imageRatio}))",
       "headline": "string (Thai)",
-      "prompt": "string (Detailed English AI image prompt rich in article context, setting, lighting, and subject details)"
+      "prompt": "string (Photorealistic English Imagen 3 prompt rich in article context, camera lens, natural lighting, product/model visual DNA, no text overlay)"
     }
   ],
   "scenes": [
@@ -1688,6 +1765,7 @@ Return strictly this JSON schema:
                 articleSection: im.articleSection || `ประกอบบทความส่วนที่ ${i + 1}`,
                 contextEnv: im.contextEnv || "สภาพแวดล้อมและบรรยากาศตามเนื้อหาบทความ",
                 generatedUrl: null,
+                renderEngine: null,
                 isGenerating: false
               }))
             : [];
@@ -1720,8 +1798,56 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 7. ARTICLE ILLUSTRATION GENERATION (GEMINI IMAGE + EDITORIAL COMPOSITE FALLBACK)
+    // 7. IMAGEN 3 + VISION CONSISTENCY ENGINE (WITH NATIVE GEMINI IMAGE FALLBACK)
     // ==========================================
+    async function discoverImageModels(apiKey) {
+      const imagenModels = ["imagen-3.0-generate-002", "imagen-3.0-generate-001", "imagen-3.0-fast-generate-001"];
+      const geminiImageModels = ["gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const allModels = data.models || [];
+          const foundImagen = allModels
+            .filter(m => (m.supportedGenerationMethods || []).includes("predict") && m.name.includes("imagen"))
+            .map(m => m.name.replace("models/", ""));
+          const foundGeminiImg = allModels
+            .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("image"))
+            .map(m => m.name.replace("models/", ""));
+          return {
+            imagen: foundImagen.length ? foundImagen : imagenModels,
+            geminiImg: foundGeminiImg.length ? foundGeminiImg : geminiImageModels
+          };
+        }
+      } catch (e) {}
+      return { imagen: imagenModels, geminiImg: geminiImageModels };
+    }
+
+    async function buildVisionConsistentPrompt(apiKey, item, aspectRatio) {
+      let prodDna = "";
+      let modelDna = "";
+      if (state.refImages.product) {
+        prodDna = await extractVisionDnaForRef("product") || "";
+      }
+      if (state.refImages.model) {
+        modelDna = await extractVisionDnaForRef("model") || "";
+      }
+
+      const articleTitle = state.data.article?.title || document.getElementById("topic-input").value.trim();
+      const basePrompt = item.prompt.trim();
+
+      // Fuse Vision DNA + Editorial Context + Photorealistic Camera Directives
+      const consistencySegments = [
+        basePrompt,
+        prodDna ? `Exact product appearance to feature naturally in scene: ${prodDna}` : "",
+        modelDna ? `Exact person/presenter identity to feature naturally in scene: ${modelDna}` : "",
+        `Editorial article context: "${articleTitle}" (${item.articleSection || ""}).`,
+        `Photography specs: Aspect ratio ${aspectRatio}, natural lighting, authentic textures, photorealistic commercial editorial photography, sharp focus, no distorted hands, no text watermark.`
+      ].filter(Boolean);
+
+      return consistencySegments.join(" ");
+    }
+
     async function generateSingleStillImage(idx) {
       const apiKey = getGeminiApiKey();
       if (!apiKey) {
@@ -1733,46 +1859,90 @@ Return strictly this JSON schema:
       const item = state.data.images[idx];
       if (!item) return;
       item.isGenerating = true;
+      item.statusText = "กำลังวิเคราะห์ Vision Consistency...";
       renderStillImages();
 
-      const articleTitle = state.data.article?.title || document.getElementById("topic-input").value.trim();
+      const aspectRatio = document.getElementById("image-ratio")?.value || "16:9";
+      const supportedRatios = ["1:1", "3:4", "4:3", "9:16", "16:9"];
+      const safeRatio = supportedRatios.includes(aspectRatio) ? aspectRatio : "16:9";
 
       try {
-        const enrichedPrompt = `${item.prompt}\nEditorial context: This illustration accompanies the article "${articleTitle}" (${item.articleSection || ""}). Keep strict visual consistency with any attached product or model reference images. High resolution editorial photography.`;
-        const parts = [{ text: enrichedPrompt }];
-        if (state.refImages.product) {
-          parts.push({ inlineData: { mimeType: state.refImages.product.mimeType, data: state.refImages.product.base64 } });
-        }
-        if (state.refImages.model) {
-          parts.push({ inlineData: { mimeType: state.refImages.model.mimeType, data: state.refImages.model.base64 } });
+        const finalPrompt = await buildVisionConsistentPrompt(apiKey, item, safeRatio);
+        const { imagen, geminiImg } = await discoverImageModels(apiKey);
+
+        // 1) Primary Engine: Imagen 3 (:predict)
+        for (const modelName of imagen) {
+          item.statusText = `กำลังเรนเดอร์ภาพความละเอียดสูงด้วย ${modelName}...`;
+          renderStillImages();
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:predict?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                instances: [{ prompt: finalPrompt }],
+                parameters: {
+                  sampleCount: 1,
+                  aspectRatio: safeRatio,
+                  personGeneration: "allow_adult"
+                }
+              })
+            });
+            const data = await resp.json();
+            const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+            const mime = data.predictions?.[0]?.mimeType || "image/png";
+            if (resp.ok && b64) {
+              item.generatedUrl = `data:${mime};base64,${b64}`;
+              item.renderEngine = `Imagen 3 (${modelName})`;
+              showToast(`สร้างภาพที่ ${idx + 1} ด้วย Imagen 3 สำเร็จ!`, "🎨");
+              return;
+            }
+          } catch (e) {
+            console.warn(`Imagen model ${modelName} skipped:`, e.message);
+          }
         }
 
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts }],
-            generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
-          })
-        });
-
-        const data = await resp.json();
-        const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
-
-        if (imgPart) {
-          item.generatedUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
-          showToast(`สร้างภาพประกอบบทความที่ ${idx + 1} สำเร็จแล้ว`, "🎨");
-        } else {
-          item.generatedUrl = await createStyledCompositeCard(item, idx);
-          showToast(`สร้างการ์ดภาพประกอบบทความที่ ${idx + 1} สำเร็จ`, "🖼️");
+        // 2) Secondary Engine: Gemini Multimodal Native Image Generation (:generateContent with actual reference images attached!)
+        for (const gModel of geminiImg) {
+          item.statusText = `กำลังเรนเดอร์ด้วย ${gModel} (Multimodal Reference)...`;
+          renderStillImages();
+          try {
+            const parts = [{ text: finalPrompt }];
+            if (state.refImages.product) {
+              parts.push({ inlineData: { mimeType: state.refImages.product.mimeType, data: state.refImages.product.base64 } });
+            }
+            if (state.refImages.model) {
+              parts.push({ inlineData: { mimeType: state.refImages.model.mimeType, data: state.refImages.model.base64 } });
+            }
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts }],
+                generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+              })
+            });
+            const data = await resp.json();
+            const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
+            if (resp.ok && imgPart) {
+              item.generatedUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
+              item.renderEngine = `Gemini Image (${gModel})`;
+              showToast(`สร้างภาพที่ ${idx + 1} ด้วย ${gModel} สำเร็จ!`, "🎨");
+              return;
+            }
+          } catch (e) {
+            console.warn(`Gemini image model ${gModel} skipped:`, e.message);
+          }
         }
-      } catch (err) {
-        console.warn("Image API fallback:", err);
+
+        // 3) Fallback only if API quota/tier blocks all image endpoints
         item.generatedUrl = await createStyledCompositeCard(item, idx);
-        showToast(`สร้างการ์ดภาพประกอบสำรองที่ ${idx + 1} เรียบร้อย`, "🖼️");
+        item.renderEngine = "Editorial Card Fallback";
+        showToast(`API Key นี้ติดโควตา Imagen 3 ชั่วคราว — สร้างการ์ดสำรองให้แล้ว`, "⚠️");
       } finally {
         item.isGenerating = false;
+        item.statusText = "";
         renderStillImages();
       }
     }
