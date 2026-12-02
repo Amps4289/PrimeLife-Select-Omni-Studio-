@@ -111,7 +111,7 @@
               PrimeLife OmniStudio AI
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              End-to-End v3.2
+              End-to-End v3.3 Fixed
             </span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">
@@ -135,7 +135,7 @@
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="api-status-text">ยังไม่ได้ใส่ API Key</span>
           </span>
-          <button onclick="openApiModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/35 transition flex items-center gap-1.5">
+          <button type="button" onclick="openApiModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/35 transition flex items-center gap-1.5 cursor-pointer">
             🔑 ตั้งค่า API Key
           </button>
         </div>
@@ -383,10 +383,10 @@
                   <span id="subclip-duration-hint" class="text-[10px] text-purple-300">3 คลิป (~8-10 วิ/คลิป)</span>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button type="button" data-subclips="1" onclick="selectSubClipCount(1)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">1 คลิป</button>
-                  <button type="button" data-subclips="2" onclick="selectSubClipCount(2)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">2 คลิป</button>
-                  <button type="button" data-subclips="3" onclick="selectSubClipCount(3)" class="subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white">3 คลิป</button>
-                  <button type="button" data-subclips="4" onclick="selectSubClipCount(4)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">4 คลิป</button>
+                  <button type="button" data-subclips="1" onclick="selectSubClipCount(1)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">1 คลิป</button>
+                  <button type="button" data-subclips="2" onclick="selectSubClipCount(2)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">2 คลิป</button>
+                  <button type="button" data-subclips="3" onclick="selectSubClipCount(3)" class="subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white cursor-pointer">3 คลิป</button>
+                  <button type="button" data-subclips="4" onclick="selectSubClipCount(4)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">4 คลิป</button>
                 </div>
               </div>
 
@@ -429,16 +429,16 @@
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">แพลตฟอร์มเป้าหมาย (5 Channels)</label>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-platform="web" onclick="togglePlatform('web')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-500/25 border border-indigo-400/50 text-indigo-200">🌐 Web Page</button>
-              <button type="button" data-platform="facebook" onclick="togglePlatform('facebook')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-500/25 border border-blue-400/50 text-blue-200">📘 Facebook</button>
-              <button type="button" data-platform="instagram" onclick="togglePlatform('instagram')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/25 border border-pink-400/50 text-pink-200">📸 Instagram</button>
-              <button type="button" data-platform="tiktok" onclick="togglePlatform('tiktok')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cyan-500/25 border border-cyan-400/50 text-cyan-200">🎵 TikTok</button>
-              <button type="button" data-platform="shopee" onclick="togglePlatform('shopee')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-orange-500/25 border border-orange-400/50 text-orange-200">🧡 Shopee</button>
+              <button type="button" data-platform="web" onclick="togglePlatform('web')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 cursor-pointer">🌐 Web Page</button>
+              <button type="button" data-platform="facebook" onclick="togglePlatform('facebook')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-500/25 border border-blue-400/50 text-blue-200 cursor-pointer">📘 Facebook</button>
+              <button type="button" data-platform="instagram" onclick="togglePlatform('instagram')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/25 border border-pink-400/50 text-pink-200 cursor-pointer">📸 Instagram</button>
+              <button type="button" data-platform="tiktok" onclick="togglePlatform('tiktok')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 cursor-pointer">🎵 TikTok</button>
+              <button type="button" data-platform="shopee" onclick="togglePlatform('shopee')" class="plat-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-orange-500/25 border border-orange-400/50 text-orange-200 cursor-pointer">🧡 Shopee</button>
             </div>
           </div>
 
           <!-- Generate All CTA Button -->
-          <button id="generate-all-btn" type="button" onclick="generateEndToEndPackage()" class="w-full btn-gradient py-3.5 px-4 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2">
+          <button id="generate-all-btn" type="button" onclick="generateEndToEndPackage()" class="w-full btn-gradient py-3.5 px-4 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2 cursor-pointer">
             ✨ สร้างคอนเทนต์ครบวงจรด้วย Gemini AI
           </button>
         </div>
@@ -449,23 +449,23 @@
 
         <!-- Navigation Tabs -->
         <div class="glass-card rounded-2xl p-2 flex flex-wrap gap-1.5">
-          <button id="tab-btn-article" onclick="switchTab('article')" class="tab-btn tab-active flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="tab-btn-article" onclick="switchTab('article')" class="tab-btn tab-active flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
             📝 1. บทความ & SEO
             <span id="badge-tab-article" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/30 text-indigo-200">ON</span>
           </button>
-          <button id="tab-btn-images" onclick="switchTab('images')" class="tab-btn flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="tab-btn-images" onclick="switchTab('images')" class="tab-btn flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
             🎨 2. ภาพนิ่ง AI
             <span id="badge-tab-images" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500/25 text-emerald-200">3</span>
           </button>
-          <button id="tab-btn-video" onclick="switchTab('video')" class="tab-btn flex-1 min-w-[145px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="tab-btn-video" onclick="switchTab('video')" class="tab-btn flex-1 min-w-[145px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
             🎬 3. วิดีโอ & เสียงพูด
             <span id="badge-tab-video" class="px-1.5 py-0.5 text-[10px] rounded-full bg-purple-500/25 text-purple-200">3 คลิป</span>
           </button>
-          <button id="tab-btn-social" onclick="switchTab('social')" class="tab-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="tab-btn-social" onclick="switchTab('social')" class="tab-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
             📱 4. แคปชั่น 5 ช่องทาง
             <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-pink-500/25 text-pink-200">5</span>
           </button>
-          <button id="tab-btn-library" onclick="switchTab('library')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="tab-btn-library" onclick="switchTab('library')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
             🗂️ 5. คลังงาน
           </button>
         </div>
@@ -476,7 +476,7 @@
             <div class="text-4xl">📝</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างบทความไว้ชั่วคราว</h3>
             <p class="text-xs text-slate-400">คุณสามารถเปิดใช้งานเพื่อสร้างบทความ SEO สำหรับลง Web Page หรือ Blog ได้ทันที</p>
-            <button onclick="enableModuleFromTab('article')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white">เปิดใช้งานการสร้างบทความ</button>
+            <button type="button" onclick="enableModuleFromTab('article')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white">เปิดใช้งานการสร้างบทความ</button>
           </div>
 
           <div id="article-active-content" class="space-y-4">
@@ -486,10 +486,10 @@
                 <p id="article-meta-desc" class="text-xs text-slate-400 mt-0.5">Meta Description & SEO Keywords</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="setArticleView('preview')" id="art-view-preview" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">👁️ Preview</button>
-                <button onclick="setArticleView('html')" id="art-view-html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">&lt;/&gt; HTML</button>
-                <button onclick="setArticleView('markdown')" id="art-view-md" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">MD</button>
-                <button onclick="copyArticleContent()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35">📋 คัดลอกบทความ</button>
+                <button type="button" onclick="setArticleView('preview')" id="art-view-preview" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">👁️ Preview</button>
+                <button type="button" onclick="setArticleView('html')" id="art-view-html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">&lt;/&gt; HTML</button>
+                <button type="button" onclick="setArticleView('markdown')" id="art-view-md" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">MD</button>
+                <button type="button" onclick="copyArticleContent()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35">📋 คัดลอกบทความ</button>
               </div>
             </div>
 
@@ -504,7 +504,7 @@
             <div class="text-4xl">🎨</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างภาพนิ่งไว้ชั่วคราว</h3>
             <p class="text-xs text-slate-400">เปิดสวิตช์เพื่อสร้างคอนเซปต์ภาพนิ่งและเรนเดอร์ภาพด้วย Gemini AI</p>
-            <button onclick="enableModuleFromTab('image')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-white">เปิดใช้งานการสร้างภาพนิ่ง</button>
+            <button type="button" onclick="enableModuleFromTab('image')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-white">เปิดใช้งานการสร้างภาพนิ่ง</button>
           </div>
 
           <div id="image-active-content" class="space-y-4">
@@ -513,7 +513,7 @@
                 <h3 class="text-base font-bold text-white">🎨 ภาพนิ่ง & AI Image Prompts (ล็อกภาพอ้างอิง)</h3>
                 <p class="text-xs text-slate-400">กด "สร้างภาพด้วย AI" เพื่อเรนเดอร์ภาพจริงและดาวน์โหลด PNG ไปโพสต์ได้ทันที</p>
               </div>
-              <button onclick="generateAllStillImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 flex items-center gap-1.5">
+              <button type="button" onclick="generateAllStillImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 flex items-center gap-1.5">
                 ✨ สร้างภาพนิ่งทั้งหมดด้วย AI
               </button>
             </div>
@@ -527,7 +527,7 @@
             <div class="text-4xl">🎬</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างวิดีโอไว้ชั่วคราว</h3>
             <p class="text-xs text-slate-400">เปิดใช้งานเพื่อสร้างสคริปต์วิดีโอแบ่ง 1–4 คลิปย่อย พร้อมเสียงพูดไทยและเรนเดอร์คลิปด้วย Gemini / Veo</p>
-            <button onclick="enableModuleFromTab('video')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-500 hover:bg-purple-400 text-white">เปิดใช้งานการสร้างวิดีโอ</button>
+            <button type="button" onclick="enableModuleFromTab('video')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-500 hover:bg-purple-400 text-white">เปิดใช้งานการสร้างวิดีโอ</button>
           </div>
 
           <div id="video-active-content" class="space-y-4">
@@ -537,13 +537,13 @@
                 <p id="video-workspace-subtitle" class="text-xs text-slate-400">แบ่งซีนย่อยพร้อมบทพูด Lip-Sync สร้างเสียง .WAV และสั่ง Gemini / Veo เรนเดอร์คลิปได้ทันที</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
+                <button type="button" onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
                   🎙️ สร้างเสียงพูดทุกซีน
                 </button>
-                <button onclick="generateAllVideoClips()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40">
+                <button type="button" onclick="generateAllVideoClips()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40">
                   🎬 Gen ทุกคลิป
                 </button>
-                <button onclick="copyFullVoiceover()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                <button type="button" onclick="copyFullVoiceover()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
                   📋 คัดลอกบทพูดรวม
                 </button>
               </div>
@@ -567,7 +567,7 @@
               <h3 class="text-base font-bold text-white">📱 แคปชั่น คำอธิบาย และแฮชแท็ก 5 แพลตฟอร์ม</h3>
               <p class="text-xs text-slate-400">ปรับแต่ง Hook, เนื้อหา, CTA และชุดแฮชแท็กเฉพาะอัลกอริทึมของแต่ละช่องทาง</p>
             </div>
-            <button onclick="copyAllPlatformsBundle()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/25 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40">
+            <button type="button" onclick="copyAllPlatformsBundle()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/25 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40">
               📋 คัดลอกทั้งหมด 5 แพลตฟอร์ม
             </button>
           </div>
@@ -582,10 +582,10 @@
               <p class="text-xs text-slate-400">บันทึกแคมเปญไว้ในเบราว์เซอร์ (localStorage) หรือส่งออก/นำเข้า JSON สำหรับมือถือและคอมพิวเตอร์</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="saveCurrentCampaignToLibrary()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40">
+              <button type="button" onclick="saveCurrentCampaignToLibrary()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40">
                 💾 บันทึกแคมเปญปัจจุบัน
               </button>
-              <button onclick="exportLibraryJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+              <button type="button" onclick="exportLibraryJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
                 📤 Export JSON
               </button>
             </div>
@@ -597,8 +597,8 @@
             <label class="block text-xs font-semibold text-slate-300">นำเข้า / สำรองข้อมูล JSON (รองรับ iPhone Safari & Desktop)</label>
             <textarea id="json-backup-area" rows="3" class="w-full glass-input rounded-xl p-2.5 text-xs font-mono" placeholder="วางโค้ด JSON ที่นี่แล้วกด Import หรือกด Export เพื่อดูข้อมูล..."></textarea>
             <div class="flex gap-2">
-              <button onclick="importLibraryJson()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">📥 Import JSON</button>
-              <button onclick="copyToClipboard(document.getElementById('json-backup-area').value, 'คัดลอก JSON เรียบร้อย')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">📋 คัดลอก JSON</button>
+              <button type="button" onclick="importLibraryJson()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">📥 Import JSON</button>
+              <button type="button" onclick="copyToClipboard(document.getElementById('json-backup-area').value, 'คัดลอก JSON เรียบร้อย')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">📋 คัดลอก JSON</button>
             </div>
           </div>
         </div>
@@ -612,7 +612,7 @@
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border border-indigo-500/35">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white flex items-center gap-2">🔑 ตั้งค่า Gemini API Key (Local Storage)</h3>
-        <button onclick="closeApiModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+        <button type="button" onclick="closeApiModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
         API Key ของคุณจะถูกบันทึกไว้ใน <span class="text-emerald-300 font-semibold">เบราว์เซอร์ของเครื่องนี้เท่านั้น (localStorage)</span> ไม่มีการส่งหรือฝังลงในโค้ด Public บน GitHub จึงปลอดภัย 100%
@@ -622,12 +622,12 @@
         <input id="api-key-input" type="password" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs font-mono" placeholder="วาง Gemini API Key ที่นี่..." />
       </div>
       <div class="flex items-center justify-between pt-2">
-        <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
+        <button type="button" onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
           🗑️ ลบ Key ออกจากเครื่อง
         </button>
         <div class="flex gap-2">
-          <button onclick="closeApiModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300">ยกเลิก</button>
-          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/30">
+          <button type="button" onclick="closeApiModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300">ยกเลิก</button>
+          <button type="button" onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/30">
             💾 บันทึก API Key
           </button>
         </div>
@@ -658,8 +658,8 @@
       articleView: "preview",
       platforms: ["web", "facebook", "instagram", "tiktok", "shopee"],
       refImages: {
-        product: null, // { base64, mimeType, dataUrl, name }
-        model: null    // { base64, mimeType, dataUrl, name }
+        product: null,
+        model: null
       },
       modules: {
         article: true,
@@ -672,26 +672,8 @@
           title: "นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิว INZENT Vitamin C Acerola Cherry ตัวช่วยกู้ผิวโทรม",
           metaDescription: "รวมเคล็ดลับดูแลผิวสำหรับคนนอนดึกด้วย INZENT Vitamin C Acerola Cherry สารสกัดธรรมชาติเข้มข้น ดูดซึมไว ไม่กัดกระเพาะ ช่วยให้ผิวกระจ่างใสและเสริมภูมิคุ้มกันค่ะ",
           keywords: ["INZENT Vitamin C", "วิตามินซี อะเซโรลา เชอร์รี่", "กู้ผิวโทรมคนนอนดึก", "PrimeLife Select"],
-          html: `<h2>ทำไมคนนอนดึกถึงผิวหมองคล้ำและโทรมไว?</h2>
-<p>เวลาที่เราพักผ่อนไม่เพียงพอ ร่างกายจะหลั่งฮอร์โมนความเครียด (Cortisol) สูงขึ้น ทำให้คอลลาเจนใต้ผิวถูกทำลายและเกิดอนุมูลอิสระสะสม ส่งผลให้ผิวดูหมองคล้ำ รูขุมขนกว้าง และแต่งหน้าไม่ติดทนค่ะ</p>
-<h2>จุดเด่นของ INZENT Vitamin C Acerola Cherry</h2>
-<ul>
-  <li><strong>สารสกัดอะเซโรลาเชอร์รี่เข้มข้น:</strong> ให้วิตามินซีธรรมชาติสูงกว่าส้มทั่วไป พร้อมซิตรัสไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปใช้ได้เต็มประสิทธิภาพ</li>
-  <li><strong>ผสาน Zinc และสารต้านอนุมูลอิสระ:</strong> ช่วยลดความมันส่วนเกิน ลดโอกาสเกิดสิวจากการพักผ่อนน้อย และเสริมภูมิคุ้มกันให้ร่างกายสดชื่น</li>
-  <li><strong>อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร:</strong> สามารถทานหลังอาหารเช้าได้ทุกวันอย่างสบายท้องค่ะ</li>
-</ul>
-<h2>สรุปวิธีทานให้เห็นผลชัดเจน</h2>
-<p>แนะนำทานวันละ 1–2 เม็ดหลังอาหารเช้า ดื่มน้ำตามมากๆ ควบคู่กับการทาครีมกันแดดเป็นประจำ ผิวจะค่อยๆ กลับมาดูสดใส อิ่มน้ำ และแต่งหน้าติดง่ายขึ้นอย่างเป็นธรรมชาติค่ะ</p>`,
-          markdown: `## ทำไมคนนอนดึกถึงผิวหมองคล้ำและโทรมไว?
-เวลาที่เราพักผ่อนไม่เพียงพอ ร่างกายจะหลั่งฮอร์โมนความเครียด (Cortisol) สูงขึ้น ทำให้คอลลาเจนใต้ผิวถูกทำลายและเกิดอนุมูลอิสระสะสม ส่งผลให้ผิวดูหมองคล้ำ รูขุมขนกว้าง และแต่งหน้าไม่ติดทนค่ะ
-
-## จุดเด่นของ INZENT Vitamin C Acerola Cherry
-- **สารสกัดอะเซโรลาเชอร์รี่เข้มข้น:** ให้วิตามินซีธรรมชาติสูงกว่าส้มทั่วไป พร้อมซิตรัสไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปใช้ได้เต็มประสิทธิภาพ
-- **ผสาน Zinc และสารต้านอนุมูลอิสระ:** ช่วยลดความมันส่วนเกิน ลดโอกาสเกิดสิวจากการพักผ่อนน้อย และเสริมภูมิคุ้มกันให้ร่างกายสดชื่น
-- **อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร:** สามารถทานหลังอาหารเช้าได้ทุกวันอย่างสบายท้องค่ะ
-
-## สรุปวิธีทานให้เห็นผลชัดเจน
-แนะนำทานวันละ 1–2 เม็ดหลังอาหารเช้า ดื่มน้ำตามมากๆ ควบคู่กับการทาครีมกันแดดเป็นประจำ ผิวจะค่อยๆ กลับมาดูสดใส อิ่มน้ำ และแต่งหน้าติดง่ายขึ้นอย่างเป็นธรรมชาติค่ะ`
+          html: "<h2>ทำไมคนนอนดึกถึงผิวหมองคล้ำและโทรมไว?</h2>\n<p>เวลาที่เราพักผ่อนไม่เพียงพอ ร่างกายจะหลั่งฮอร์โมนความเครียด (Cortisol) สูงขึ้น ทำให้คอลลาเจนใต้ผิวถูกทำลายและเกิดอนุมูลอิสระสะสม ส่งผลให้ผิวดูหมองคล้ำ รูขุมขนกว้าง และแต่งหน้าไม่ติดทนค่ะ</p>\n<h2>จุดเด่นของ INZENT Vitamin C Acerola Cherry</h2>\n<ul>\n  <li><strong>สารสกัดอะเซโรลาเชอร์รี่เข้มข้น:</strong> ให้วิตามินซีธรรมชาติสูงกว่าส้มทั่วไป พร้อมซิตรัสไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปใช้ได้เต็มประสิทธิภาพ</li>\n  <li><strong>ผสาน Zinc และสารต้านอนุมูลอิสระ:</strong> ช่วยลดความมันส่วนเกิน ลดโอกาสเกิดสิวจากการพักผ่อนน้อย และเสริมภูมิคุ้มกันให้ร่างกายสดชื่น</li>\n  <li><strong>อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร:</strong> สามารถทานหลังอาหารเช้าได้ทุกวันอย่างสบายท้องค่ะ</li>\n</ul>\n<h2>สรุปวิธีทานให้เห็นผลชัดเจน</h2>\n<p>แนะนำทานวันละ 1–2 เม็ดหลังอาหารเช้า ดื่มน้ำตามมากๆ ควบคู่กับการทาครีมกันแดดเป็นประจำ ผิวจะค่อยๆ กลับมาดูสดใส อิ่มน้ำ และแต่งหน้าติดง่ายขึ้นอย่างเป็นธรรมชาติค่ะ</p>",
+          markdown: "## ทำไมคนนอนดึกถึงผิวหมองคล้ำและโทรมไว?\nเวลาที่เราพักผ่อนไม่เพียงพอ ร่างกายจะหลั่งฮอร์โมนความเครียด (Cortisol) สูงขึ้น ทำให้คอลลาเจนใต้ผิวถูกทำลายและเกิดอนุมูลอิสระสะสม ส่งผลให้ผิวดูหมองคล้ำ รูขุมขนกว้าง และแต่งหน้าไม่ติดทนค่ะ\n\n## จุดเด่นของ INZENT Vitamin C Acerola Cherry\n- **สารสกัดอะเซโรลาเชอร์รี่เข้มข้น:** ให้วิตามินซีธรรมชาติสูงกว่าส้มทั่วไป พร้อมซิตรัสไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปใช้ได้เต็มประสิทธิภาพ\n- **ผสาน Zinc และสารต้านอนุมูลอิสระ:** ช่วยลดความมันส่วนเกิน ลดโอกาสเกิดสิวจากการพักผ่อนน้อย และเสริมภูมิคุ้มกันให้ร่างกายสดชื่น\n- **อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร:** สามารถทานหลังอาหารเช้าได้ทุกวันอย่างสบายท้องค่ะ\n\n## สรุปวิธีทานให้เห็นผลชัดเจน\nแนะนำทานวันละ 1–2 เม็ดหลังอาหารเช้า ดื่มน้ำตามมากๆ ควบคู่กับการทาครีมกันแดดเป็นประจำ ผิวจะค่อยๆ กลับมาดูสดใส อิ่มน้ำ และแต่งหน้าติดง่ายขึ้นอย่างเป็นธรรมชาติค่ะ"
         },
         images: [
           {
@@ -765,32 +747,21 @@
             name: "Web Page / Blog SEO",
             badge: "SEO Article & Excerpt",
             hook: "นอนดึกแค่ไหน ผิวก็ยังรอด! เคล็ดลับกู้ผิวโทรมด้วย INZENT Vitamin C Acerola Cherry",
-            caption: "สรุปครบทุกจุดเด่นของ INZENT Vitamin C Acerola Cherry วิตามินซีธรรมชาติที่ออกแบบมาเพื่อคนนอนดึกและคนทำงานหนักโดยเฉพาะ ช่วยฟื้นฟูผิวหมองคล้ำ เสริมภูมิคุ้มกัน และอ่อนโยนต่อกระเพาะอาหารค่ะ
-
-อ่านรีวิวฉบับเต็มและสั่งซื้อของแท้ได้ที่: https://s.shopee.co.th/primelife-inzent",
+            caption: "สรุปครบทุกจุดเด่นของ INZENT Vitamin C Acerola Cherry วิตามินซีธรรมชาติที่ออกแบบมาเพื่อคนนอนดึกและคนทำงานหนักโดยเฉพาะ ช่วยฟื้นฟูผิวหมองคล้ำ เสริมภูมิคุ้มกัน และอ่อนโยนต่อกระเพาะอาหารค่ะ\n\nอ่านรีวิวฉบับเต็มและสั่งซื้อของแท้ได้ที่: https://s.shopee.co.th/primelife-inzent",
             hashtags: "#PrimeLifeSelect #INZENTVitaminC #วิตามินซี #อะเซโรลาเชอร์รี่ #ดูแลผิวคนนอนดึก #สุขภาพและความงาม"
           },
           facebook: {
             name: "Facebook Page / Reels",
             badge: "Storytelling + Comment Link",
             hook: "ใครนอนดึกติดกันจนหน้าโทรม แต่งหน้าไม่ติดบ้างคะ? 🙋‍♀️✨",
-            caption: "ช่วงไหนงานเยอะ นอนดึก ผิวจะฟ้องก่อนเลยค่ะ ทั้งหมองคล้ำ รูขุมขนกว้าง แถมภูมิคุ้มกันตกง่ายด้วย
-
-ตัวช่วยประจำโต๊ะทำงานของ PrimeLife Select ช่วงนี้ยกให้ INZENT Vitamin C Acerola Cherry เลยค่ะ 🍒
-✅ วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ ดูดซึมไว
-✅ ผสาน Zinc ช่วยดูแลผิวและลดความมันส่วนเกิน
-✅ ทานง่าย ไม่ระคายเคืองกระเพาะอาหาร
-
-พิกัดของแท้ แปะลิงก์ไว้ให้ในคอมเมนต์แรกนะคะ 👇💬",
+            caption: "ช่วงไหนงานเยอะ นอนดึก ผิวจะฟ้องก่อนเลยค่ะ ทั้งหมองคล้ำ รูขุมขนกว้าง แถมภูมิคุ้มกันตกง่ายด้วย\n\nตัวช่วยประจำโต๊ะทำงานของ PrimeLife Select ช่วงนี้ยกให้ INZENT Vitamin C Acerola Cherry เลยค่ะ 🍒\n✅ วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ ดูดซึมไว\n✅ ผสาน Zinc ช่วยดูแลผิวและลดความมันส่วนเกิน\n✅ ทานง่าย ไม่ระคายเคืองกระเพาะอาหาร\n\nพิกัดของแท้ แปะลิงก์ไว้ให้ในคอมเมนต์แรกนะคะ 👇💬",
             hashtags: "#PrimeLifeSelect #INZENT #วิตามินซีคนนอนดึก #กู้ผิวโทรม #รีวิวบิวตี้ #ของดีบอกต่อ"
           },
           instagram: {
             name: "Instagram Feed / Reels",
             badge: "Aesthetic + Saveable Post",
             hook: "Morning Routine กู้ผิวใสสำหรับคนนอนดึก 🍒☀️",
-            caption: "เติมวิตามินซีธรรมชาติให้ผิวทุกเช้าด้วย INZENT Acerola Cherry Vitamin C วันละ 1-2 เม็ดหลังอาหาร ผิวดูสดใส อิ่มน้ำ แต่งหน้าติดทนขึ้นเยอะเลยค่ะ ✨
-
-กด Save โพสต์นี้เก็บไว้เช็กลิสต์ดูแลผิว หรือคลิกลิงก์ที่ Bio เพื่อดูโปรโมชันได้เลยนะคะ 🤍",
+            caption: "เติมวิตามินซีธรรมชาติให้ผิวทุกเช้าด้วย INZENT Acerola Cherry Vitamin C วันละ 1-2 เม็ดหลังอาหาร ผิวดูสดใส อิ่มน้ำ แต่งหน้าติดทนขึ้นเยอะเลยค่ะ ✨\n\nกด Save โพสต์นี้เก็บไว้เช็กลิสต์ดูแลผิว หรือคลิกลิงก์ที่ Bio เพื่อดูโปรโมชันได้เลยนะคะ 🤍",
             hashtags: "#PrimeLifeSelect #INZENTVitaminC #MorningRoutine #GlowingSkin #AcerolaCherry #SkincareThailand #วิตามินผิวใส"
           },
           tiktok: {
@@ -804,10 +775,7 @@
             name: "Shopee Video / Feed",
             badge: "Conversion + Voucher CTA",
             hook: "🍒 ของแท้พร้อมส่ง! INZENT Vitamin C Acerola Cherry วิตามินซีเข้มข้น",
-            caption: "✨ โปรคุ้มประจำวัน! INZENT Vitamin C Acerola Cherry ตัวช่วยดูแลผิวกระจ่างใสและเสริมภูมิคุ้มกันสำหรับคนพักผ่อนน้อย
-• สารสกัดอะเซโรลาเชอร์รี่ธรรมชาติ + Zinc
-• อ่อนโยนต่อกระเพาะ ทานได้ทุกวัน
-• เก็บโค้ดส่วนลดและกดสั่งซื้อในตะกร้าสินค้าได้เลยค่ะ 🧡🛒",
+            caption: "✨ โปรคุ้มประจำวัน! INZENT Vitamin C Acerola Cherry ตัวช่วยดูแลผิวกระจ่างใสและเสริมภูมิคุ้มกันสำหรับคนพักผ่อนน้อย\n• สารสกัดอะเซโรลาเชอร์รี่ธรรมชาติ + Zinc\n• อ่อนโยนต่อกระเพาะ ทานได้ทุกวัน\n• เก็บโค้ดส่วนลดและกดสั่งซื้อในตะกร้าสินค้าได้เลยค่ะ 🧡🛒",
             hashtags: "#ShopeeTH #ShopeeVideo #INZENT #วิตามินซี #อาหารเสริมผิวใส #PrimeLifeSelect"
           }
         }
@@ -834,7 +802,7 @@
     function updateApiStatusBadge() {
       const key = getGeminiApiKey();
       const badge = document.getElementById("api-status-badge");
-      const text = document.getElementById("api-status-text");
+      if (!badge) return;
       if (key) {
         badge.className = "px-2.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5";
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>API พร้อมใช้งาน</span>`;
@@ -981,8 +949,10 @@
       }
       document.querySelectorAll(".plat-chip").forEach(chip => {
         const isSelected = state.platforms.includes(chip.dataset.platform);
-        chip.style.opacity = isSelected ? "1" : "0.4";
+        chip.style.opacity = isSelected ? "1" : "0.35";
+        chip.style.transform = isSelected ? "scale(1)" : "scale(0.96)";
       });
+      renderSocialPlatforms();
     }
 
     function toggleModuleSection(mod) {
@@ -1000,7 +970,6 @@
         ctrl.style.pointerEvents = isChecked ? "auto" : "none";
       }
 
-      // Update Tab Active/Disabled states
       const activeBox = document.getElementById(`${mod}-active-content`);
       const disabledBox = document.getElementById(`${mod}-disabled-state`);
       if (activeBox && disabledBox) {
@@ -1034,14 +1003,15 @@
       state.subClipCount = count;
       document.querySelectorAll(".subclip-btn").forEach(btn => {
         if (Number(btn.dataset.subclips) === count) {
-          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white";
+          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white cursor-pointer";
         } else {
-          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300";
+          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer";
         }
       });
       const perClip = Math.round(25 / count);
       document.getElementById("subclip-duration-hint").textContent = `${count} คลิป (~${perClip} วิ/คลิป)`;
       updateKpiSummary();
+      showToast(`เลือกแบ่งวิดีโอสั้นออกเป็น ${count} คลิปย่อย`, "✂️");
     }
 
     function toggleVoiceoverControls() {
@@ -1064,8 +1034,8 @@
     function updateKpiSummary() {
       const artCount = state.modules.article ? 1 : 0;
       const imgCount = state.modules.image ? (state.data.images?.length || 3) : 0;
-      const vidCount = state.modules.video ? (state.data.scenes?.length || state.subClipCount) : 0;
-      const socCount = 5;
+      const vidCount = state.modules.video ? state.subClipCount : 0;
+      const socCount = state.platforms.length;
       const total = artCount + imgCount + vidCount + socCount;
 
       document.getElementById("kpi-assets").textContent = `${total} รายการ`;
@@ -1073,7 +1043,6 @@
       document.getElementById("badge-tab-images").textContent = state.modules.image ? imgCount : "OFF";
       document.getElementById("badge-tab-video").textContent = state.modules.video ? `${vidCount} คลิป` : "OFF";
 
-      // Video + Voice KPI
       const voiceName = document.getElementById("voice-persona")?.value || "Kore";
       if (state.modules.video) {
         document.getElementById("kpi-video").textContent = `${vidCount} คลิปย่อย`;
@@ -1085,7 +1054,6 @@
         document.getElementById("kpi-video-sub").textContent = "เปิดสวิตช์ได้ตลอดเวลา";
       }
 
-      // Ref images KPI
       const refs = (state.refImages.product ? 1 : 0) + (state.refImages.model ? 1 : 0);
       document.getElementById("kpi-refs").textContent = `${refs} ภาพ`;
       document.getElementById("kpi-refs-sub").textContent = refs === 2
@@ -1198,7 +1166,6 @@
               </div>
             </div>
 
-            <!-- Image Canvas / Preview Frame -->
             <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video flex items-center justify-center">
               ${img.generatedUrl
                 ? `<img src="${img.generatedUrl}" alt="${escapeHtml(img.title)}" class="w-full h-full object-contain" />`
@@ -1220,14 +1187,14 @@
             <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold text-slate-400">AI Image Prompt (English)</span>
-                <button onclick="copyToClipboard(state.data.images[${idx}].prompt, 'คัดลอก Image Prompt แล้ว')" class="text-[10px] text-indigo-300 hover:underline">📋 คัดลอก Prompt</button>
+                <button type="button" onclick="copyToClipboard(state.data.images[${idx}].prompt, 'คัดลอก Image Prompt แล้ว')" class="text-[10px] text-indigo-300 hover:underline">📋 คัดลอก Prompt</button>
               </div>
               <p class="text-[11px] text-slate-300 font-mono leading-relaxed line-clamp-3">${escapeHtml(img.prompt)}</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="generateSingleStillImage(${idx})" ${img.isGenerating ? "disabled" : ""} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white transition">
+            <button type="button" onclick="generateSingleStillImage(${idx})" ${img.isGenerating ? "disabled" : ""} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white transition">
               ${img.generatedUrl ? "🔄 สร้างภาพใหม่" : "✨ สร้างภาพด้วย AI"}
             </button>
             ${img.generatedUrl
@@ -1250,7 +1217,6 @@
 
       container.innerHTML = scenes.map((sc, idx) => `
         <div class="glass-subcard rounded-2xl p-4 space-y-3 border border-purple-500/25">
-          <!-- Scene Header -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/35">
@@ -1259,20 +1225,19 @@
               <h4 class="text-sm font-bold text-white">${escapeHtml(sc.title)}</h4>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="generateSceneVoiceover(${idx})" ${sc.isGeneratingAudio ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 transition">
+              <button type="button" onclick="generateSceneVoiceover(${idx})" ${sc.isGeneratingAudio ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 transition">
                 ${sc.isGeneratingAudio ? "⏳ กำลังสร้างเสียง..." : (sc.audioUrl ? "🔄 สร้างเสียงพูดใหม่" : "🎙️ สร้างเสียงพูด (.WAV)")}
               </button>
-              <button onclick="generateSingleVideoClip(${idx})" ${sc.isGeneratingVideo ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow transition">
+              <button type="button" onclick="generateSingleVideoClip(${idx})" ${sc.isGeneratingVideo ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow transition">
                 ${sc.isGeneratingVideo ? "⏳ กำลังเรนเดอร์คลิป..." : "🎬 ให้ Gemini / Veo Gen Clip"}
               </button>
             </div>
           </div>
 
-          <!-- Thai Voiceover Script + Audio Player -->
           <div class="bg-amber-950/25 border border-amber-500/25 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold text-amber-300">🗣️ บทพูดพากย์เสียงไทย (Thai Voiceover & Lip-Sync)</span>
-              <button onclick="copyToClipboard(state.data.scenes[${idx}].voiceover, 'คัดลอกบทพูดซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-amber-200 hover:underline">📋 คัดลอกบทพูด</button>
+              <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].voiceover, 'คัดลอกบทพูดซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-amber-200 hover:underline">📋 คัดลอกบทพูด</button>
             </div>
             <textarea onchange="updateSceneVoiceoverText(${idx}, this.value)" rows="2" class="w-full glass-input rounded-lg px-3 py-2 text-xs text-white leading-relaxed">${escapeHtml(sc.voiceover)}</textarea>
 
@@ -1286,7 +1251,6 @@
             ` : ""}
           </div>
 
-          <!-- Rendered Video Player / Preview Box -->
           ${sc.videoUrl ? `
             <div class="bg-slate-950 rounded-xl p-3 border border-purple-500/40 space-y-2">
               <div class="flex items-center justify-between">
@@ -1301,11 +1265,10 @@
             </div>
           ` : ""}
 
-          <!-- 6-Element English AI Video Prompt -->
           <div class="bg-slate-950/75 rounded-xl p-3 border border-slate-800 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-semibold text-indigo-300">🎥 6-Element English AI Video Prompt (Subject • Action • Camera • Lighting • Style • Audio/Lip-Sync)</span>
-              <button onclick="copyToClipboard(state.data.scenes[${idx}].prompt, 'คัดลอก Video Prompt ซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-indigo-300 hover:underline">📋 คัดลอก Prompt</button>
+              <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].prompt, 'คัดลอก Video Prompt ซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-indigo-300 hover:underline">📋 คัดลอก Prompt</button>
             </div>
             <p class="text-xs text-slate-300 font-mono leading-relaxed">${escapeHtml(sc.prompt)}</p>
           </div>
@@ -1337,11 +1300,8 @@
 
     function copyFullVoiceover() {
       const full = (state.data.scenes || [])
-        .map((s, i) => `[ซีน ${i + 1} | ${s.timeRange}]
-${s.voiceover}`)
-        .join("
-
-");
+        .map((s, i) => `[ซีน ${i + 1} | ${s.timeRange}]\n${s.voiceover}`)
+        .join("\n\n");
       copyToClipboard(full, "คัดลอกบทพูดรวมทุกซีนเรียบร้อยแล้ว");
     }
 
@@ -1349,16 +1309,12 @@ ${s.voiceover}`)
     function renderSocialPlatforms() {
       const grid = document.getElementById("social-platforms-grid");
       const social = state.data.social || {};
-      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"];
+      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
 
       grid.innerHTML = keys.map(key => {
         const item = social[key];
         if (!item) return "";
-        const fullPost = `${item.hook}
-
-${item.caption}
-
-${item.hashtags}`;
+        const fullPost = `${item.hook}\n\n${item.caption}\n\n${item.hashtags}`;
         return `
           <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-slate-700/60">
             <div class="space-y-2.5">
@@ -1378,10 +1334,10 @@ ${item.hashtags}`;
             </div>
 
             <div class="flex items-center gap-2 pt-1">
-              <button onclick="copyPlatformFull('${key}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">
+              <button type="button" onclick="copyPlatformFull('${key}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">
                 📋 คัดลอกโพสต์ + แฮชแท็ก
               </button>
-              <button onclick="copyPlatformHashtags('${key}')" class="py-2 px-3 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+              <button type="button" onclick="copyPlatformHashtags('${key}')" class="py-2 px-3 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
                 # แฮชแท็ก
               </button>
             </div>
@@ -1393,11 +1349,7 @@ ${item.hashtags}`;
     function copyPlatformFull(key) {
       const item = state.data.social[key];
       if (!item) return;
-      copyToClipboard(`${item.hook}
-
-${item.caption}
-
-${item.hashtags}`, `คัดลอกแคปชั่น ${item.name} แล้ว`);
+      copyToClipboard(`${item.hook}\n\n${item.caption}\n\n${item.hashtags}`, `คัดลอกแคปชั่น ${item.name} แล้ว`);
     }
 
     function copyPlatformHashtags(key) {
@@ -1407,21 +1359,12 @@ ${item.hashtags}`, `คัดลอกแคปชั่น ${item.name} แล�
     }
 
     function copyAllPlatformsBundle() {
-      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"];
+      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
       const bundle = keys.map(k => {
         const item = state.data.social[k];
-        return `=== ${item.name} ===
-${item.hook}
-
-${item.caption}
-
-${item.hashtags}`;
-      }).join("
-
-----------------------------------------
-
-");
-      copyToClipboard(bundle, "คัดลอกแคปชั่นครบทั้ง 5 แพลตฟอร์มเรียบร้อย");
+        return `=== ${item.name} ===\n${item.hook}\n\n${item.caption}\n\n${item.hashtags}`;
+      }).join("\n\n----------------------------------------\n\n");
+      copyToClipboard(bundle, "คัดลอกแคปชั่นครบทุกแพลตฟอร์มที่เลือกเรียบร้อย");
     }
 
     // ==========================================
@@ -1515,9 +1458,7 @@ Return strictly this JSON schema:
 }`;
 
       const userParts = [
-        { text: `Topic/Product: ${topic}
-Key Details & Target Audience: ${details}
-Generate complete JSON now.` }
+        { text: `Topic/Product: ${topic}\nKey Details & Target Audience: ${details}\nGenerate complete JSON now.` }
       ];
       if (state.refImages.product) {
         userParts.push({
@@ -1609,8 +1550,7 @@ Generate complete JSON now.` }
       renderStillImages();
 
       try {
-        const parts = [{ text: `${item.prompt}
-Keep strict visual consistency with any attached product or model reference images. High resolution commercial quality.` }];
+        const parts = [{ text: `${item.prompt}\nKeep strict visual consistency with any attached product or model reference images. High resolution commercial quality.` }];
         if (state.refImages.product) {
           parts.push({ inlineData: { mimeType: state.refImages.product.mimeType, data: state.refImages.product.base64 } });
         }
@@ -1635,7 +1575,6 @@ Keep strict visual consistency with any attached product or model reference imag
           item.generatedUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
           showToast(`สร้างภาพที่ ${idx + 1} สำเร็จแล้ว`, "🎨");
         } else {
-          // Styled high-resolution composite fallback using uploaded references
           item.generatedUrl = await createStyledCompositeCard(item, idx);
           showToast(`สร้างการ์ดภาพคอมโพสิตที่ ${idx + 1} สำเร็จ (พร้อมพาดหัวไทย)`, "🖼️");
         }
@@ -1668,7 +1607,6 @@ Keep strict visual consistency with any attached product or model reference imag
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // Draw reference images if available
       if (state.refImages.model) {
         const mImg = await loadImageElement(state.refImages.model.dataUrl);
         ctx.drawImage(mImg, 90, 240, 520, 680);
@@ -1678,7 +1616,6 @@ Keep strict visual consistency with any attached product or model reference imag
         ctx.drawImage(pImg, state.refImages.model ? 560 : 290, 340, 440, 560);
       }
 
-      // Overlay Headline Banner
       ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
       ctx.fillRect(60, 960, 960, 280);
       ctx.strokeStyle = "#818cf8";
@@ -1765,7 +1702,6 @@ Keep strict visual consistency with any attached product or model reference imag
         if (mime.includes("wav") || mime.includes("mp3") || mime.includes("ogg")) {
           scene.audioUrl = `data:${mime};base64,${audioPart.inlineData.data}`;
         } else {
-          // Convert raw 24kHz 16-bit mono PCM to playable WAV blob
           const wavBlob = pcmBase64ToWavBlob(audioPart.inlineData.data, 24000);
           scene.audioUrl = URL.createObjectURL(wavBlob);
         }
@@ -1838,7 +1774,6 @@ Keep strict visual consistency with any attached product or model reference imag
       const scene = state.data.scenes[idx];
       if (!scene) return;
 
-      // Auto-generate Thai voiceover first if voiceover toggle is ON and not yet created
       if (state.modules.voiceover && !scene.audioUrl) {
         await generateSceneVoiceover(idx);
       }
@@ -1850,7 +1785,6 @@ Keep strict visual consistency with any attached product or model reference imag
       const refImage = state.refImages.model || state.refImages.product;
 
       try {
-        // Attempt Veo API generation
         const veoEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning?key=${encodeURIComponent(apiKey)}`;
         const instancePayload = {
           prompt: `${scene.prompt} Aspect ratio ${aspectRatio}.`
@@ -1876,7 +1810,6 @@ Keep strict visual consistency with any attached product or model reference imag
           throw new Error(startData.error?.message || "Veo API requires Vertex/Paid tier — switching to Animated Storyboard Preview");
         }
 
-        // Poll Veo long-running operation up to 90s
         let videoUri = null;
         for (let attempt = 0; attempt < 18; attempt++) {
           await new Promise(r => setTimeout(r, 5000));
@@ -1946,7 +1879,7 @@ Keep strict visual consistency with any attached product or model reference imag
       });
 
       recorder.start();
-      const totalFrames = 96; // 4 seconds @ 24fps
+      const totalFrames = 96;
       for (let f = 0; f < totalFrames; f++) {
         const progress = f / totalFrames;
         const zoom = 1 + progress * 0.08;
@@ -1968,7 +1901,6 @@ Keep strict visual consistency with any attached product or model reference imag
         }
         ctx.restore();
 
-        // Subtitle Bar
         ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
         ctx.fillRect(24, canvas.height - 220, canvas.width - 48, 185);
         ctx.fillStyle = "#c084fc";
@@ -2062,8 +1994,8 @@ Keep strict visual consistency with any attached product or model reference imag
             <p class="text-xs font-bold text-white mt-1">${escapeHtml(item.topic)}</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="loadCampaignFromLibrary(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">📂 โหลดใช้งาน</button>
-            <button onclick="deleteLibraryCampaign(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300">🗑️</button>
+            <button type="button" onclick="loadCampaignFromLibrary(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40">📂 โหลดใช้งาน</button>
+            <button type="button" onclick="deleteLibraryCampaign(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300">🗑️</button>
           </div>
         </div>
       `).join("");
