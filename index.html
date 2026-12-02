@@ -2,7 +2,7 @@
 <html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PrimeLife OmniStudio AI — End-to-End Content & Multi-Platform Publishing Studio</title>
   
   <!-- Tailwind CSS -->
@@ -93,15 +93,6 @@
       background: #334155;
     }
 
-    /* Shimmer loading animation */
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.65; }
-      50% { opacity: 1; }
-    }
-    .animate-glow {
-      animation: pulseGlow 2s infinite ease-in-out;
-    }
-
     /* Rendered Article Preview Typography */
     .article-prose h1 { font-size: 1.65rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.75rem; line-height: 1.35; }
     .article-prose h2 { font-size: 1.25rem; font-weight: 600; color: #38bdf8; margin-top: 1.4rem; margin-bottom: 0.5rem; }
@@ -117,6 +108,69 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <!-- Secure Local API Key Modal (GitHub Pages Public-Safe) -->
+  <div id="api-key-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-5 sm:p-6 border border-cyan-500/30 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/35 flex items-center justify-center text-cyan-300 text-lg shrink-0">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">ตั้งค่า Gemini API Key (เก็บในเครื่องของคุณเท่านั้น)</h3>
+            <p class="text-xs text-slate-400">ปลอดภัย 100% สำหรับ GitHub Public — ไม่มีการบันทึก Key ลงในโค้ดบนเซิร์ฟเวอร์</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeApiKeyModal()" class="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="api-modal-prompt-banner" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-info text-amber-400 text-sm shrink-0"></i>
+        <span>กรุณาวาง <strong>Gemini API Key</strong> ของคุณด้านล่างเพียงครั้งเดียว ระบบจะจำไว้ในเบราว์เซอร์เครื่องนี้ตลอดครับ</span>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-300">
+          Google AI Studio / Gemini API Key <span class="text-rose-400">*</span>
+        </label>
+        <div class="relative">
+          <input type="password" id="modal-api-key-input" placeholder="วางคีย์ที่ขึ้นต้นด้วย AIzaSy..."
+            class="w-full glass-input rounded-xl pl-3.5 pr-11 py-3 text-sm text-cyan-200 font-mono placeholder-slate-500" />
+          <button type="button" onclick="toggleApiKeyVisibility()" id="btn-toggle-key-vis" title="แสดง/ซ่อน API Key"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-white flex items-center justify-center">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+          <span>จัดเก็บใน <code class="text-cyan-300">localStorage</code> ของเบราว์เซอร์เครื่องนี้เท่านั้น</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline flex items-center gap-1">
+            ขอรับ Key ฟรีที่ Google AI Studio <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+        <button type="button" onclick="clearSavedApiKey()"
+          class="px-3.5 py-2 rounded-xl text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition flex items-center gap-1.5">
+          <i class="fa-regular fa-trash-can"></i> ล้าง Key ออกจากเครื่อง
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeApiKeyModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            ยกเลิก
+          </button>
+          <button type="button" onclick="saveApiKeyFromModal()"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 shadow-lg shadow-cyan-500/20 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i> บันทึก API Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Navigation & Brand Persona Switcher -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b0f19]/85 backdrop-blur-xl">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -131,34 +185,41 @@
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">PrimeLife <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">OmniStudio AI</span></h1>
             <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Gemini Engine
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Gemini 2.5
             </span>
           </div>
-          <p class="text-xs text-slate-400 hidden sm:block">End-to-End Article, Video Script (Short/Med/Long) & 5-Platform Social Publishing Suite</p>
+          <p class="text-xs text-slate-400 hidden sm:block">End-to-End Article, Still Images, Video Script & 5-Platform Social Publishing Suite</p>
         </div>
       </div>
 
-      <!-- Brand Persona Switcher -->
+      <!-- Right Controls: Persona Switcher + Secure API Key Button + Save -->
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-xs text-slate-400 hidden md:inline mr-1">Brand Persona:</span>
         <div class="inline-flex p-1 rounded-xl bg-slate-900/90 border border-slate-800" id="persona-switcher">
           <button type="button" onclick="selectPersona('primelife')" id="btn-persona-primelife"
-            class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-500/40 shadow-sm">
-            <i class="fa-solid fa-leaf text-emerald-400"></i> PrimeLife Select
+            class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-500/40 shadow-sm">
+            <i class="fa-solid fa-leaf text-emerald-400"></i> <span>PrimeLife Select</span>
           </button>
           <button type="button" onclick="selectPersona('matrix')" id="btn-persona-matrix"
-            class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-cube text-violet-400"></i> The Grand Matrix
+            class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-cube text-violet-400"></i> <span>The Grand Matrix</span>
           </button>
           <button type="button" onclick="selectPersona('custom')" id="btn-persona-custom"
-            class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
-            <i class="fa-solid fa-sliders text-amber-400"></i> Custom Brand
+            class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-amber-400"></i> <span class="hidden sm:inline">Custom</span>
           </button>
         </div>
 
-        <button type="button" onclick="saveCurrentCampaign()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5">
+        <!-- Secure Local API Key Button -->
+        <button type="button" onclick="openApiKeyModal(false)" id="btn-api-key-header"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 transition-all flex items-center gap-2 cursor-pointer">
+          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <i class="fa-solid fa-key"></i>
+          <span id="api-status-label">ตั้งค่า API Key</span>
+        </button>
+
+        <button type="button" onclick="saveCurrentCampaign()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5">
           <i class="fa-solid fa-bookmark text-cyan-400"></i>
-          <span class="hidden sm:inline">บันทึกแคมเปญ</span>
+          <span class="hidden md:inline">บันทึกแคมเปญ</span>
         </button>
       </div>
     </div>
@@ -172,14 +233,14 @@
       <!-- KPI 1 -->
       <div class="glass-card glass-card-hover rounded-2xl p-4 border-l-2 border-l-cyan-400">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="text-xs font-medium text-slate-400 whitespace-nowrap truncate">Total Generated Campaigns</span>
+          <span class="text-xs font-medium text-slate-400 whitespace-nowrap truncate">Saved Campaigns</span>
           <span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xs shrink-0">
             <i class="fa-solid fa-layer-group"></i>
           </span>
         </div>
         <div class="flex items-baseline justify-between">
           <span id="kpi-campaigns" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">1</span>
-          <span class="text-[11px] text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">Saved in Studio</span>
+          <span class="text-[11px] text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">In Library</span>
         </div>
       </div>
 
@@ -191,9 +252,9 @@
             <i class="fa-solid fa-check-double"></i>
           </span>
         </div>
-        <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline justify-between gap-1">
           <span id="kpi-assets" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">12</span>
-          <span id="kpi-assets-sub" class="text-[11px] text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Article + Images + Video + 5 Social</span>
+          <span id="kpi-assets-sub" class="text-[11px] text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 truncate">Article + 3 Img + 3 Vid + 5 Social</span>
         </div>
       </div>
 
@@ -214,14 +275,14 @@
       <!-- KPI 4 -->
       <div class="glass-card glass-card-hover rounded-2xl p-4 border-l-2 border-l-amber-400">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="text-xs font-medium text-slate-400 whitespace-nowrap truncate">Content Pipeline Score</span>
+          <span class="text-xs font-medium text-slate-400 whitespace-nowrap truncate">Estimated Time Saved</span>
           <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0">
             <i class="fa-solid fa-bolt"></i>
           </span>
         </div>
         <div class="flex items-baseline justify-between">
-          <span id="kpi-score" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">98%</span>
-          <span class="text-[11px] text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">SEO + 6-Element Prompts</span>
+          <span id="kpi-time-saved" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">4.5 ชม.</span>
+          <span class="text-[11px] text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">End-to-End AI</span>
         </div>
       </div>
     </section>
@@ -230,21 +291,25 @@
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
       <!-- 2. Left Panel: End-to-End Content Input & Configuration Studio (4 cols on XL) -->
-      <aside class="xl:col-span-4 glass-card rounded-2xl p-5 space-y-5 border border-slate-800/90">
+      <aside class="xl:col-span-4 glass-card rounded-2xl p-5 space-y-4 border border-slate-800/90">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">Content Configuration Studio</h2>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">Content Studio Config</h2>
           </div>
           <!-- Quick Seed Presets -->
           <div class="flex items-center gap-1">
-            <button type="button" onclick="applyQuickPreset('acerola')" title="Load PrimeLife Health Preset"
+            <button type="button" onclick="applyQuickPreset('acerola')" title="PrimeLife: วิตามินผิว/สุขภาพ"
               class="px-2 py-1 rounded-lg text-[11px] bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition">
-              Preset 1
+              วิตามินผิว
             </button>
-            <button type="button" onclick="applyQuickPreset('matrix')" title="Load Grand Matrix Tech/Mindset Preset"
+            <button type="button" onclick="applyQuickPreset('skincare')" title="PrimeLife: สกินแคร์/ไพรเมอร์"
+              class="px-2 py-1 rounded-lg text-[11px] bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 transition">
+              สกินแคร์
+            </button>
+            <button type="button" onclick="applyQuickPreset('matrix')" title="The Grand Matrix: บทความวิเคราะห์ระบบ"
               class="px-2 py-1 rounded-lg text-[11px] bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 border border-violet-500/30 transition">
-              Preset 2
+              Matrix
             </button>
           </div>
         </div>
@@ -260,86 +325,59 @@
             class="w-full glass-input rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500" />
         </div>
 
-        <!-- Topic / Product Name / Source Notes -->
+        <!-- Topic / Product Name -->
         <div class="space-y-1.5">
           <label class="block text-xs font-semibold text-slate-300">
-            หัวข้อคอนเทนต์ / ชื่อสินค้า / ข้อมูลอ้างอิง <span class="text-rose-400">*</span>
+            หัวข้อคอนเทนต์ / ชื่อสินค้า <span class="text-rose-400">*</span>
           </label>
-          <textarea id="input-topic" rows="3"
-            class="w-full glass-input rounded-xl p-3 text-sm text-white placeholder-slate-500 leading-relaxed"
-            placeholder="ระบุหัวข้อบทความ ชื่อสินค้า จุดเด่น หรือลิงก์อ้างอิง...">inzent Acerola Cherry Vitamin C — นอนดึกแค่ไหน ผิวก็ยังรอด วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg ดูดซึมไว ไม่ระคายเคืองกระเพาะ เสริมภูมิคุ้มกันและผิวกระจ่างใส</textarea>
+          <input type="text" id="input-topic"
+            value="INZENT Acerola Cherry Vitamin C 1000mg สูตรกู้ผิวโทรมสำหรับคนนอนดึก"
+            class="w-full glass-input rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500"
+            placeholder="ระบุหัวข้อบทความ หรือชื่อสินค้า..." />
         </div>
 
-        <!-- Content Format & Video Length Matrix -->
-        <div class="space-y-3">
-          <!-- Article Length -->
-          <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-slate-300">
-              <i class="fa-solid fa-newspaper text-cyan-400 mr-1"></i> ความยาวบทความ (Web SEO)
-            </label>
-            <select id="input-article-length" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs text-white">
-              <option value="short">Short Summary (~300 คำ)</option>
-              <option value="standard" selected>Standard SEO (~800 คำ)</option>
-              <option value="long">Deep-Dive Long (~1,500+ คำ)</option>
-            </select>
-          </div>
-
-          <!-- Optional Video Generation Card -->
-          <div class="p-3.5 rounded-xl bg-violet-500/5 border border-violet-500/25 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="toggle-video" class="text-xs font-bold text-violet-200 flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-clapperboard text-violet-400"></i>
-                <span>สร้างวิดีโอ & AI Video Prompts</span>
-              </label>
-              <div class="flex items-center gap-2">
-                <span id="video-toggle-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">
-                  ปิดการสร้างวิดีโอ
-                </span>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="toggle-video" checked onchange="toggleVideoSettings()" class="sr-only peer">
-                  <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-violet-500"></div>
-                </label>
-              </div>
-            </div>
-
-            <div id="video-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-violet-500/15 transition-opacity">
-              <div class="space-y-1">
-                <label class="block text-[11px] font-medium text-slate-300">ความยาววิดีโอ</label>
-                <select id="input-video-length" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
-                  <option value="short" selected>วิดีโอสั้น (15–30 วิ)</option>
-                  <option value="medium">วิดีโอกลาง (1–3 นาที)</option>
-                  <option value="long">วิดีโอยาว (5–10+ นาที)</option>
-                </select>
-              </div>
-
-              <div class="space-y-1">
-                <label class="block text-[11px] font-medium text-slate-300">สัดส่วนวิดีโอ (Aspect Ratio)</label>
-                <select id="input-video-ratio" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
-                  <option value="9:16" selected>9:16 (Vertical Reels/TikTok)</option>
-                  <option value="16:9">16:9 (YouTube / Web)</option>
-                  <option value="1:1">1:1 (Square Feed)</option>
-                </select>
-              </div>
-            </div>
-          </div>
+        <!-- Key Selling Points / Reference Notes -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-300">
+            จุดเด่นสินค้า / ข้อมูลอ้างอิง (Key Selling Points)
+          </label>
+          <textarea id="input-notes" rows="2"
+            class="w-full glass-input rounded-xl p-3 text-xs text-slate-200 placeholder-slate-500 leading-relaxed"
+            placeholder="ระบุจุดเด่น ส่วนผสม โปรโมชั่น หรือข้อมูลอ้างอิง...">วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg ดูดซึมไว ไม่ระคายเคืองกระเพาะ เสริมภูมิคุ้มกันและผิวกระจ่างใส เหมาะกับคนทำงานหนัก นอนดึก พักผ่อนน้อย</textarea>
         </div>
 
-        <!-- NEW: Still Image Generation Options ("สร้างภาพนิ่ง") -->
+        <!-- Module 1: Article Length -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-300">
+            <i class="fa-solid fa-newspaper text-cyan-400 mr-1"></i> Module 1: ความยาวบทความ (Web SEO)
+          </label>
+          <select id="input-article-length" class="w-full glass-input rounded-xl px-3 py-2.5 text-xs text-white">
+            <option value="short">Short Summary (~400 คำ)</option>
+            <option value="standard" selected>Standard SEO (~800 คำ)</option>
+            <option value="long">Deep-Dive Long (~1,500+ คำ)</option>
+          </select>
+        </div>
+
+        <!-- Module 2: Still Image Generation Options ("สร้างภาพนิ่ง") -->
         <div class="p-3.5 rounded-xl bg-pink-500/5 border border-pink-500/25 space-y-3">
           <div class="flex items-center justify-between">
-            <label for="toggle-still-images" class="text-xs font-bold text-pink-200 flex items-center gap-2 cursor-pointer">
+            <label for="toggle-image" class="text-xs font-bold text-pink-200 flex items-center gap-2 cursor-pointer">
               <i class="fa-solid fa-image text-pink-400"></i>
-              <span>สร้างภาพนิ่ง & AI Image Prompts</span>
+              <span>Module 2: สร้างภาพนิ่ง & AI Prompts</span>
             </label>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="toggle-still-images" checked onchange="toggleStillImageSettings()" class="sr-only peer">
-              <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pink-500"></div>
-            </label>
+            <div class="flex items-center gap-2">
+              <span id="image-toggle-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">
+                ปิดการสร้างภาพ
+              </span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-image" checked onchange="toggleStillImageSettings()" class="sr-only peer">
+                <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pink-500"></div>
+              </label>
+            </div>
           </div>
 
-          <div id="still-image-controls" class="space-y-2.5 pt-1 border-t border-pink-500/15">
+          <div id="still-image-controls" class="space-y-2.5 pt-1 border-t border-pink-500/15 transition-opacity">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Aspect Ratio -->
               <div class="space-y-1">
                 <label class="block text-[11px] font-medium text-slate-300">สัดส่วนภาพ (Aspect Ratio)</label>
                 <select id="input-image-ratio" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
@@ -350,40 +388,70 @@
                 </select>
               </div>
 
-              <!-- Image Count -->
               <div class="space-y-1">
-                <label class="block text-[11px] font-medium text-slate-300">จำนวนคอนเซปต์ภาพ</label>
+                <label class="block text-[11px] font-medium text-slate-300">จำนวนภาพ</label>
                 <select id="input-image-count" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
                   <option value="2">2 ภาพ (Hero + Lifestyle)</option>
                   <option value="3" selected>3 ภาพ (Hero + Lifestyle + Cover)</option>
-                  <option value="4">4 ภาพ (ครบทุกมุมมอง + Infographic)</option>
+                  <option value="4">4 ภาพ (ครบทุกมุมมอง)</option>
                 </select>
               </div>
             </div>
 
-            <!-- Visual Style Preset -->
             <div class="space-y-1">
-              <label class="block text-[11px] font-medium text-slate-300">สไตล์ภาพ (Visual Style Preset)</label>
+              <label class="block text-[11px] font-medium text-slate-300">สไตล์ภาพ (Visual Style)</label>
               <select id="input-image-style" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
-                <option value="ugc_lifestyle" selected>UGC Lifestyle Photography (สมจริง แสงธรรมชาติ)</option>
-                <option value="studio_commercial">Studio Commercial Product (พรีเมียม หรูหรา)</option>
-                <option value="clean_editorial">Clean Editorial & Infographic (มินิมอล อ่านง่าย)</option>
-                <option value="cyber_glass">Cyber-Glass / Futuristic (3D Dark Glassmorphism)</option>
+                <option value="ugc_lifestyle" selected>UGC Lifestyle (สมจริง แสงธรรมชาติ)</option>
+                <option value="studio_commercial">Studio Commercial (พรีเมียม หรูหรา)</option>
+                <option value="clean_editorial">Clean Editorial & Infographic (มินิมอล)</option>
+                <option value="cyber_glass">Cyber-Glass / Futuristic (3D Dark Glass)</option>
               </select>
             </div>
 
-            <!-- Thai Text Overlay -->
             <div class="space-y-1">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-medium text-slate-300">ข้อความพาดหัวบนภาพ (Thai Text Overlay)</label>
-                <label class="inline-flex items-center gap-1.5 text-[11px] text-pink-300 cursor-pointer">
-                  <input type="checkbox" id="toggle-image-overlay" checked class="rounded border-slate-700 bg-slate-900 text-pink-500 focus:ring-0">
-                  <span>ใส่พาดหัว</span>
-                </label>
-              </div>
+              <label class="block text-[11px] font-medium text-slate-300">ข้อความพาดหัวบนภาพ (Thai Text Overlay)</label>
               <input type="text" id="input-image-overlay-text" value="นอนดึกแค่ไหน ผิวก็ยังรอด!"
                 placeholder="เช่น นอนดึกแค่ไหน ผิวก็ยังรอด!"
                 class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-pink-100 placeholder-slate-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3: Optional Video Generation Card -->
+        <div class="p-3.5 rounded-xl bg-violet-500/5 border border-violet-500/25 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="toggle-video" class="text-xs font-bold text-violet-200 flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-clapperboard text-violet-400"></i>
+              <span>Module 3: สร้างวิดีโอ & AI Video Prompts</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="video-toggle-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">
+                ปิดการสร้างวิดีโอ
+              </span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-video" checked onchange="toggleVideoSettings()" class="sr-only peer">
+                <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-violet-500"></div>
+              </label>
+            </div>
+          </div>
+
+          <div id="video-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-violet-500/15 transition-opacity">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-medium text-slate-300">ความยาววิดีโอ</label>
+              <select id="input-video-length" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
+                <option value="short" selected>Short (15–30 วินาที)</option>
+                <option value="medium">Medium (1–3 นาที)</option>
+                <option value="long">Long (5–10+ นาที)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-medium text-slate-300">สัดส่วนวิดีโอ (Aspect Ratio)</label>
+              <select id="input-video-ratio" class="w-full glass-input rounded-lg px-2.5 py-2 text-xs text-white">
+                <option value="9:16" selected>9:16 Vertical Reels/TikTok</option>
+                <option value="16:9">16:9 YouTube/Web</option>
+                <option value="1:1">1:1 Square Feed</option>
+              </select>
             </div>
           </div>
         </div>
@@ -438,12 +506,12 @@
               <button type="button" onclick="selectParticle('ครับ')" data-particle="ครับ"
                 class="particle-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white">ครับ</button>
               <button type="button" onclick="selectParticle('none')" data-particle="none"
-                class="particle-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white">ไม่ใช้</button>
+                class="particle-btn py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white">ไม่มี</button>
             </div>
           </div>
         </div>
 
-        <!-- Affiliate / Shopee Link or Product Code -->
+        <!-- Affiliate / Shopee Link -->
         <div class="space-y-1.5">
           <label class="block text-xs font-semibold text-slate-300">
             ลิงก์สินค้า / รหัส Affiliate / CTA URL
@@ -460,7 +528,7 @@
         <button type="button" id="btn-generate" onclick="generateEndToEndPackage()"
           class="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 hover:from-cyan-300 hover:to-emerald-300 shadow-lg shadow-cyan-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 cursor-pointer">
           <i class="fa-solid fa-sparkles text-base"></i>
-          <span>Generate End-to-End Content Package</span>
+          <span>✨ สร้างคอนเทนต์ครบวงจรด้วย Gemini AI</span>
         </button>
 
         <!-- Generation Status Bar -->
@@ -468,7 +536,7 @@
           <div class="w-5 h-5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
           <div class="text-xs text-cyan-200">
             <div class="font-semibold" id="status-title">กำลังสร้างแพ็กเกจคอนเทนต์ด้วย Gemini AI...</div>
-            <div class="text-[11px] text-cyan-400/80" id="status-sub">สร้างบทความ SEO, สคริปต์ 6-Element Prompts และแคปชั่น 5 แพลตฟอร์ม</div>
+            <div class="text-[11px] text-cyan-400/80" id="status-sub">กำลังประมวลผลบทความ ภาพนิ่ง สคริปต์วิดีโอ และแคปชั่น 5 แพลตฟอร์ม</div>
           </div>
         </div>
       </aside>
@@ -482,7 +550,7 @@
             <button type="button" onclick="switchTab('tab-article')" id="nav-tab-article"
               class="tab-btn flex-1 sm:flex-initial px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-500/40">
               <i class="fa-solid fa-file-lines text-cyan-400"></i>
-              <span>1. บทความ SEO</span>
+              <span>1. บทความ & SEO</span>
             </button>
 
             <button type="button" onclick="switchTab('tab-images')" id="nav-tab-images"
@@ -508,7 +576,7 @@
             <button type="button" onclick="switchTab('tab-library')" id="nav-tab-library"
               class="tab-btn flex-1 sm:flex-initial px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-calendar-days text-amber-400"></i>
-              <span>5. Library</span>
+              <span>5. คลัง & Calendar</span>
             </button>
           </div>
 
@@ -521,19 +589,17 @@
 
         <!-- TAB 1: บทความ & SEO Web Page -->
         <div id="tab-article" class="tab-panel glass-card rounded-2xl p-5 sm:p-6 space-y-5">
-          <!-- Article Header & Controls -->
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
               <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-cyan-400 mb-1">
                 <i class="fa-solid fa-globe"></i> SEO Web Page & Blog Article
               </span>
               <h3 id="article-display-title" class="text-lg sm:text-xl font-bold text-white leading-snug">
-                นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก inzent Acerola Cherry Vitamin C ตัวช่วยกู้ผิวโทรมและเสริมภูมิคุ้มกัน
+                นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก INZENT Acerola Cherry Vitamin C 1000mg ตัวช่วยกู้ผิวโทรมและเสริมภูมิคุ้มกัน
               </h3>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
-              <!-- Preview / HTML / Markdown Toggle -->
               <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
                 <button type="button" onclick="setArticleView('preview')" id="view-article-preview"
                   class="article-view-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-500/40">Preview</button>
@@ -553,25 +619,20 @@
           <!-- SEO Meta Box -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/90">
             <div class="md:col-span-2 space-y-1">
-              <div class="text-[11px] font-mono uppercase text-slate-400">Meta Description (SEO)</div>
+              <div class="text-[11px] font-mono uppercase text-slate-400">Meta Description & Slug (SEO)</div>
               <p id="article-meta-desc" class="text-xs text-slate-200 leading-relaxed">
-                กู้ผิวโทรมจากอาการนอนดึกด้วย inzent Acerola Cherry Vitamin C วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว อ่อนโยนต่อกระเพาะ พร้อมเคล็ดลับการทานให้เห็นผลจริง
+                กู้ผิวโทรมจากอาการนอนดึกด้วย INZENT Acerola Cherry Vitamin C 1000mg วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว อ่อนโยนต่อกระเพาะ พร้อมเคล็ดลับการทานให้เห็นผลจริง
               </p>
+              <div id="article-slug-display" class="text-[11px] font-mono text-cyan-400/90">/review-inzent-acerola-cherry-vitamin-c-1000mg</div>
             </div>
             <div class="space-y-1">
               <div class="text-[11px] font-mono uppercase text-slate-400">Focus Keywords</div>
-              <div id="article-keywords" class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Acerola Cherry</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">วิตามินซีคนนอนดึก</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">inzent</span>
-              </div>
+              <div id="article-keywords" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
 
           <!-- Rendered Preview Mode -->
-          <div id="article-preview-container" class="article-prose bg-slate-950/40 rounded-xl p-5 sm:p-6 border border-slate-800/70 max-h-[650px] overflow-y-auto">
-            <!-- Populated by JS -->
-          </div>
+          <div id="article-preview-container" class="article-prose bg-slate-950/40 rounded-xl p-5 sm:p-6 border border-slate-800/70 max-h-[650px] overflow-y-auto"></div>
 
           <!-- Raw HTML / Markdown Code Mode -->
           <div id="article-code-container" class="hidden">
@@ -579,7 +640,7 @@
           </div>
         </div>
 
-        <!-- NEW TAB 2: ภาพนิ่ง & AI Image Prompts -->
+        <!-- TAB 2: ภาพนิ่ง & AI Image Prompts -->
         <div id="tab-images" class="tab-panel hidden glass-card rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
@@ -599,7 +660,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" id="btn-generate-all-images" onclick="generateAllStillImages()"
                 class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-pink-500/25 to-violet-500/25 hover:from-pink-500/35 hover:to-violet-500/35 text-pink-100 border border-pink-500/40 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-pink-300"></i> สร้างภาพจริงทั้งหมดด้วย Gemini AI
+                <i class="fa-solid fa-wand-magic-sparkles text-pink-300"></i> สร้างภาพจริงทั้งหมดด้วย Gemini
               </button>
               <button type="button" onclick="copyAllImagePrompts()"
                 class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
@@ -608,13 +669,10 @@
             </div>
           </div>
 
-          <!-- Still Image Cards Grid -->
-          <div id="still-images-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="still-images-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- TAB 3: สคริปต์วิดีโอ (สั้น/กลาง/ยาว) & AI Prompts -->
+        <!-- TAB 3: สคริปต์วิดีโอ & AI Prompts -->
         <div id="tab-video" class="tab-panel hidden glass-card rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
@@ -627,7 +685,7 @@
                 </span>
               </div>
               <h3 id="video-script-title" class="text-lg font-bold text-white">
-                สคริปต์วิดีโอพร้อม 6-Element AI Video Generation Prompts (Subject, Action, Camera, Lighting, Style, Audio)
+                สคริปต์วิดีโอพร้อม 6-Element AI Video Generation Prompts
               </h3>
             </div>
 
@@ -654,13 +712,10 @@
             <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700">6. Audio/Dialogue</span>
           </div>
 
-          <!-- Scene Cards Container -->
-          <div id="video-scenes-container" class="space-y-4">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="video-scenes-container" class="space-y-4"></div>
         </div>
 
-        <!-- TAB 3: แคปชั่น & แฮชแท็ก 5 แพลตฟอร์ม -->
+        <!-- TAB 4: แคปชั่น & แฮชแท็ก 5 แพลตฟอร์ม -->
         <div id="tab-social" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -676,21 +731,18 @@
             </button>
           </div>
 
-          <!-- 5 Platform Cards Grid -->
-          <div id="social-platforms-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="social-platforms-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- TAB 4: Content Calendar & Saved Library -->
+        <!-- TAB 5: Content Calendar & Saved Library -->
         <div id="tab-library" class="tab-panel hidden glass-card rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
               <h3 class="text-lg font-bold text-white flex items-center gap-2">
                 <i class="fa-solid fa-calendar-check text-amber-400"></i>
-                Content Calendar & Campaign Library
+                คลังคอนเทนต์ & Content Calendar
               </h3>
-              <p class="text-xs text-slate-400">จัดการแคมเปญที่บันทึกไว้ กำหนดวันโพสต์ และสำรองข้อมูล JSON (รองรับ iOS Safari / Mobile)</p>
+              <p class="text-xs text-slate-400">จัดการแคมเปญที่บันทึกไว้ กำหนดวันโพสต์ และสำรองข้อมูล JSON</p>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
@@ -710,13 +762,16 @@
 
           <!-- Mobile-Friendly JSON Backup & Restore Drawer -->
           <div id="json-backup-drawer" class="hidden p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-semibold text-amber-300">
-                <i class="fa-solid fa-mobile-screen-button mr-1"></i> JSON Backup & Restore (คัดลอกหรือวางโค้ด JSON เพื่อย้ายเครื่องได้ทันที)
+                <i class="fa-solid fa-mobile-screen-button mr-1"></i> JSON Backup & Restore
               </span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="copyLibraryJson()" class="px-2.5 py-1 rounded-lg text-xs bg-cyan-500/20 text-cyan-200 border border-cyan-500/40">
                   <i class="fa-regular fa-copy mr-1"></i> Copy JSON
+                </button>
+                <button type="button" onclick="downloadLibraryJsonFile()" class="px-2.5 py-1 rounded-lg text-xs bg-violet-500/20 text-violet-200 border border-violet-500/40">
+                  <i class="fa-solid fa-download mr-1"></i> โหลดไฟล์ .json
                 </button>
                 <button type="button" onclick="importLibraryJson()" class="px-2.5 py-1 rounded-lg text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
                   <i class="fa-solid fa-file-import mr-1"></i> Import JSON
@@ -728,10 +783,7 @@
               placeholder="วางข้อมูล JSON ที่นี่แล้วกด Import JSON..."></textarea>
           </div>
 
-          <!-- Saved Campaigns List -->
-          <div id="library-list-container" class="space-y-3">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="library-list-container" class="space-y-3"></div>
         </div>
 
       </section>
@@ -740,19 +792,134 @@
 
   <script>
     // =========================================================================
-    // 1. STATE & SEED CAMPAIGN DATA (Pre-loaded so dashboard works immediately)
+    // 1. SECURE LOCAL API KEY MANAGER (100% Safe for Public GitHub Repos)
     // =========================================================================
-    const apiKey = "AQ.Ab8RN6LZ1-p5FD0pfXPoAXPs1XbYIVmh7zpqbWDAymgP7JkZYA"; // Canvas runtime automatically injects Gemini API key when empty string
+    const DEFAULT_API_KEY = ""; // Intentionally empty for public GitHub hosting
+    const STORAGE_KEY_API = "primelife_gemini_api_key";
+    let pendingActionAfterKeySave = null;
 
+    function getActiveApiKey() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY_API);
+        if (stored && stored.trim().length > 0) {
+          return stored.trim();
+        }
+      } catch (e) {
+        // Fallback if localStorage unavailable
+      }
+      return DEFAULT_API_KEY;
+    }
+
+    function updateApiKeyHeaderStatus() {
+      const key = getActiveApiKey();
+      const btn = document.getElementById("btn-api-key-header");
+      const dot = document.getElementById("api-status-dot");
+      const label = document.getElementById("api-status-label");
+      if (!btn || !dot || !label) return;
+
+      if (key) {
+        btn.className = "px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/40 transition-all flex items-center gap-2 cursor-pointer";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+        label.textContent = "เชื่อมต่อ API Key แล้ว";
+      } else {
+        btn.className = "px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 transition-all flex items-center gap-2 cursor-pointer";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        label.textContent = "ตั้งค่า API Key";
+      }
+    }
+
+    function openApiKeyModal(showPromptBanner = false, pendingCallback = null) {
+      pendingActionAfterKeySave = pendingCallback;
+      const modal = document.getElementById("api-key-modal");
+      const input = document.getElementById("modal-api-key-input");
+      const banner = document.getElementById("api-modal-prompt-banner");
+
+      if (input) {
+        input.value = getActiveApiKey();
+        input.type = "password";
+      }
+      if (banner) {
+        if (showPromptBanner) {
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeApiKeyModal() {
+      const modal = document.getElementById("api-key-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      pendingActionAfterKeySave = null;
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById("modal-api-key-input");
+      const btn = document.getElementById("btn-toggle-key-vis");
+      if (!input || !btn) return;
+      if (input.type === "password") {
+        input.type = "text";
+        btn.innerHTML = `<i class="fa-regular fa-eye-slash"></i>`;
+      } else {
+        input.type = "password";
+        btn.innerHTML = `<i class="fa-regular fa-eye"></i>`;
+      }
+    }
+
+    function saveApiKeyFromModal() {
+      const input = document.getElementById("modal-api-key-input");
+      const val = input ? input.value.trim() : "";
+      if (!val) {
+        showToast("กรุณาวาง Gemini API Key ก่อนกดบันทึก", "warning");
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_API, val);
+      } catch (e) {
+        showToast("ไม่สามารถบันทึกลงเบราว์เซอร์ได้ กรุณาตรวจสอบการตั้งค่า Cookie/Storage", "warning");
+        return;
+      }
+      updateApiKeyHeaderStatus();
+      const callback = pendingActionAfterKeySave;
+      closeApiKeyModal();
+      showToast("บันทึก Gemini API Key ลงในเครื่องเรียบร้อยแล้ว!", "success");
+      if (typeof callback === "function") {
+        callback();
+      }
+    }
+
+    function clearSavedApiKey() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_API);
+      } catch (e) {}
+      const input = document.getElementById("modal-api-key-input");
+      if (input) input.value = "";
+      updateApiKeyHeaderStatus();
+      showToast("ล้าง API Key ออกจากเบราว์เซอร์เครื่องนี้แล้ว");
+    }
+
+    // =========================================================================
+    // 2. SEED CAMPAIGN DATA & APPLICATION STATE
+    // =========================================================================
     const SEED_CAMPAIGN = {
       id: "seed-acerola-001",
       createdAt: "2026-12-02",
       scheduledDate: "2026-12-03",
       persona: "primelife",
       brandName: "PrimeLife Select",
-      topic: "inzent Acerola Cherry Vitamin C — นอนดึกแค่ไหน ผิวก็ยังรอด",
+      topic: "INZENT Acerola Cherry Vitamin C 1000mg สูตรกู้ผิวโทรมสำหรับคนนอนดึก",
+      notes: "วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg ดูดซึมไว ไม่ระคายเคืองกระเพาะ เสริมภูมิคุ้มกันและผิวกระจ่างใส เหมาะกับคนทำงานหนัก นอนดึก พักผ่อนน้อย",
       articleLength: "standard",
+      videoEnabled: true,
       videoLength: "short",
+      videoRatio: "9:16",
       particle: "ค่ะ",
       ctaLink: "https://s.shopee.co.th/primelife-acerola-c (โค้ด: BKK-ACEROLA)",
       activePlatforms: ["webpage", "facebook", "instagram", "tiktok", "shopee"],
@@ -766,10 +933,10 @@
           thaiOverlayHeadline: "นอนดึกแค่ไหน ผิวก็ยังรอด!",
           thaiSubline: "วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg",
           composition: {
-            subject: "ขวดวิตามินซี inzent Acerola Cherry คู่กับผลอะเซโรลาเชอร์รี่สดและแก้วน้ำใส",
+            subject: "ขวดวิตามินซี INZENT Acerola Cherry คู่กับผลอะเซโรลาเชอร์รี่สดและแก้วน้ำใส",
             lighting: "แสงแดดอุ่นยามเช้า (Golden Morning Sunlight) ส่องผ่านม่านโปร่ง",
             cameraLens: "85mm f/1.8 Shallow Depth of Field, Vertical 9:16",
-            colorPalette: "Warm Crimson Red, Soft Cream, Morning Gold (#F43F5E, #FDE68A)"
+            colorPalette: "Warm Crimson Red, Soft Cream, Morning Gold"
           },
           aiImagePrompt: "Editorial lifestyle product photography of a sleek amber glass bottle of Acerola Cherry Vitamin C supplement placed on a sunlit travertine vanity table beside fresh glossy red acerola cherries and a crystal glass of water with condensation droplets, soft golden morning sunlight casting gentle window blind shadows, shallow depth of field, 85mm lens f/1.8, warm natural skin-friendly color grading, clean negative space at the top third for headline typography, photorealistic, 8k resolution --ar 9:16",
           imageUrl: null,
@@ -782,12 +949,12 @@
           aspectRatio: "1:1",
           stylePreset: "Studio Commercial Product",
           thaiOverlayHeadline: "วิตามินซีธรรมชาติ ดูดซึมไว ไม่กัดกระเพาะ",
-          thaiSubline: "INZENT ACEROLA CHERRY VITAMIN C",
+          thaiSubline: "INZENT ACEROLA CHERRY VITAMIN C 1000MG",
           composition: {
             subject: "ขวดผลิตภัณฑ์วางกลางเฟรมล้อมรอบด้วยละอองน้ำและผลอะเซโรลาเชอร์รี่",
             lighting: "Studio Backlight โปร่งใสเน้นความสดชื่นของหยดน้ำ",
             cameraLens: "100mm Macro Studio Lens, High-Speed Freeze Motion, 1:1 Square",
-            colorPalette: "Vibrant Ruby, Crystal Aqua, Pure Pearl (#E11D48, #38BDF8)"
+            colorPalette: "Vibrant Ruby, Crystal Aqua, Pure Pearl"
           },
           aiImagePrompt: "High-end commercial studio product photography of an Acerola Cherry Vitamin C supplement bottle floating slightly above a glossy reflective surface surrounded by dynamic crystal-clear water splashes and fresh vibrant red acerola cherries, crisp studio rim lighting highlighting translucent water droplets, clean pastel-to-ruby gradient background, ultra-sharp macro focus, commercial beauty and wellness advertising aesthetic, 8k --ar 1:1",
           imageUrl: null,
@@ -805,7 +972,7 @@
             subject: "โต๊ะทำงานมินิมอลช่วงเช้า พร้อมขวดวิตามินซี สมุดโน้ต และแสงแดดอ่อน",
             lighting: "Soft Diffused Daylight โทนคลีนสบายตา",
             cameraLens: "35mm Wide Editorial Shot, 16:9 Widescreen Banner",
-            colorPalette: "Emerald Sage, Soft Coral, Warm Slate (#10B981, #FB7185)"
+            colorPalette: "Emerald Sage, Soft Coral, Warm Slate"
           },
           aiImagePrompt: "Wide editorial flat-lay and eye-level wellness scene on a clean oak desk featuring a bottle of Acerola Cherry Vitamin C supplement, fresh red cherries in a ceramic dish, a glass of water, and soft morning sunlight streaming across the frame, ample clean space on the left side for editorial blog title text, calm Scandinavian aesthetic, natural tones, 35mm lens, photorealistic, 8k --ar 16:9",
           imageUrl: null,
@@ -813,16 +980,17 @@
         }
       ],
       article: {
-        title: "นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก inzent Acerola Cherry Vitamin C ตัวช่วยกู้ผิวโทรมและเสริมภูมิคุ้มกัน",
-        metaDescription: "กู้ผิวโทรมจากอาการนอนดึกด้วย inzent Acerola Cherry Vitamin C วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว อ่อนโยนต่อกระเพาะ พร้อมเคล็ดลับการทานให้เห็นผลจริง",
-        keywords: ["inzent Acerola Cherry", "วิตามินซีคนนอนดึก", "กู้ผิวโทรม", "อะเซโรลาเชอร์รี่", "PrimeLife Select"],
-        htmlContent: `<h1>นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก inzent Acerola Cherry Vitamin C</h1>
-<p>ใครที่ทำงานหนัก นอนดึก พักผ่อนน้อย จนตื่นมาแล้วรู้สึกว่าหน้าหมองคล้ำ ผิวดูโทรมไม่สดใส แถมยังเป็นหวัดคัดจมูกง่ายเวลาอากาศเปลี่ยนแปลง วันนี้ <strong>PrimeLife Select</strong> ขอพาทุกคนมาทำความรู้จักกับไอเทมกู้ชีพผิวและภูมิคุ้มกันที่กำลังมาแรงอย่าง <strong>inzent Acerola Cherry Vitamin C</strong> ค่ะ</p>
+        title: "นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก INZENT Acerola Cherry Vitamin C 1000mg ตัวช่วยกู้ผิวโทรมและเสริมภูมิคุ้มกัน",
+        metaDescription: "กู้ผิวโทรมจากอาการนอนดึกด้วย INZENT Acerola Cherry Vitamin C 1000mg วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว อ่อนโยนต่อกระเพาะ พร้อมเคล็ดลับการทานให้เห็นผลจริง",
+        slug: "/review-inzent-acerola-cherry-vitamin-c-1000mg",
+        keywords: ["INZENT Acerola Cherry", "วิตามินซีคนนอนดึก", "กู้ผิวโทรม", "อะเซโรลาเชอร์รี่", "PrimeLife Select"],
+        htmlContent: `<h1>นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก INZENT Acerola Cherry Vitamin C 1000mg</h1>
+<p>ใครที่ทำงานหนัก นอนดึก พักผ่อนน้อย จนตื่นมาแล้วรู้สึกว่าหน้าหมองคล้ำ ผิวดูโทรมไม่สดใส แถมยังเป็นหวัดคัดจมูกง่ายเวลาอากาศเปลี่ยนแปลง วันนี้ <strong>PrimeLife Select</strong> ขอพาทุกคนมาทำความรู้จักกับไอเทมกู้ชีพผิวและภูมิคุ้มกันที่กำลังมาแรงอย่าง <strong>INZENT Acerola Cherry Vitamin C 1000mg</strong> ค่ะ</p>
 
 <h2>ทำไมคนนอนดึกถึงต้องเลือก "วิตามินซีจากธรรมชาติ" (Acerola Cherry)?</h2>
 <p>วิตามินซีทั่วไปตามท้องตลาดมักเป็นรูปแบบสังเคราะห์ (Ascorbic Acid) ซึ่งหากทานในปริมาณสูงอาจระคายเคืองกระเพาะอาหาร และร่างกายดูดซึมไปใช้ได้เพียงบางส่วนเท่านั้น แต่สำหรับสารสกัดจาก <strong>อะเซโรลาเชอร์รี่ (Acerola Cherry)</strong> ถือเป็นราชินีแห่งวิตามินซีธรรมชาติที่ให้วิตามินซีสูงกว่าส้มถึง 30–80 เท่า มาพร้อมไฟโตนิวเทรียนท์และไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปใช้ซ่อมแซมเซลล์ผิวได้เต็มประสิทธิภาพค่ะ</p>
 
-<h2>3 จุดเด่นของ inzent Acerola Cherry Vitamin C ที่ตอบโจทย์สายลุยงาน</h2>
+<h2>3 จุดเด่นของ INZENT Acerola Cherry Vitamin C ที่ตอบโจทย์สายลุยงาน</h2>
 <ul>
   <li><strong>กู้ผิวโทรมให้กลับมาใสไบรท์:</strong> ช่วยกระตุ้นการสร้างคอลลาเจนใต้ชั้นผิว ลดเลือนจุดด่างดำและรอยหมองคล้ำใต้ตาจากการพักผ่อนน้อย</li>
   <li><strong>เสริมเกราะภูมิคุ้มกันในทุกวัน:</strong> ช่วยลดโอกาสการเกิดหวัด ภูมิแพ้อากาศ และช่วยให้ร่างกายฟื้นตัวจากความอ่อนล้าได้ไวขึ้น</li>
@@ -830,15 +998,15 @@
 </ul>
 
 <h3>วิธีทานให้เห็นผลชัดเจนที่สุด</h3>
-<p>แนะนำให้ทานวันละ 1–2 เม็ด หลังอาหารเช้าหรือมื้อแรกของวัน พร้อมดื่มน้ำสะอาดตามมากๆ เพื่อช่วยให้วิตามินซีละลายและดูดซึมเข้าสู่ร่างกายได้อย่างสมบูรณ์ค่ะ สำหรับใครที่กำลังมองหาตัวช่วยดูแลตัวเองแบบคุ้มค่า สามารถกดดูโปรโมชั่นพิเศษได้ที่ลิงก์ด้านล่างนี้เลยค่ะ</p>`,
-        markdownContent: `# นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก inzent Acerola Cherry Vitamin C
+<p>แนะนำให้ทานวันละ 1–2 เม็ด หลังอาหารเช้าหรือมื้อแรกของวัน พร้อมดื่มน้ำสะอาดตามมากๆ เพื่อช่วยให้วิตามินซีละลายและดูดซึมเข้าสู่ร่างกายได้อย่างสมบูรณ์ค่ะ</p>`,
+        markdownContent: `# นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิวเจาะลึก INZENT Acerola Cherry Vitamin C 1000mg
 
-ใครที่ทำงานหนัก นอนดึก พักผ่อนน้อย จนตื่นมาแล้วรู้สึกว่าหน้าหมองคล้ำ ผิวดูโทรมไม่สดใส แถมยังเป็นหวัดคัดจมูกง่ายเวลาอากาศเปลี่ยนแปลง วันนี้ **PrimeLife Select** ขอพาทุกคนมาทำความรู้จักกับไอเทมกู้ชีพผิวและภูมิคุ้มกันที่กำลังมาแรงอย่าง **inzent Acerola Cherry Vitamin C** ค่ะ
+ใครที่ทำงานหนัก นอนดึก พักผ่อนน้อย จนตื่นมาแล้วรู้สึกว่าหน้าหมองคล้ำ ผิวดูโทรมไม่สดใส แถมยังเป็นหวัดคัดจมูกง่ายเวลาอากาศเปลี่ยนแปลง วันนี้ **PrimeLife Select** ขอพาทุกคนมาทำความรู้จักกับไอเทมกู้ชีพผิวและภูมิคุ้มกันที่กำลังมาแรงอย่าง **INZENT Acerola Cherry Vitamin C 1000mg** ค่ะ
 
 ## ทำไมคนนอนดึกถึงต้องเลือก "วิตามินซีจากธรรมชาติ" (Acerola Cherry)?
 วิตามินซีทั่วไปมักเป็นรูปแบบสังเคราะห์ซึ่งอาจระคายเคืองกระเพาะ แต่สารสกัดจาก **อะเซโรลาเชอร์รี่ (Acerola Cherry)** ให้วิตามินซีสูงกว่าส้มถึง 30–80 เท่า พร้อมไบโอฟลาโวนอยด์ที่ช่วยให้ร่างกายดูดซึมไปซ่อมแซมผิวได้เต็มประสิทธิภาพค่ะ
 
-## 3 จุดเด่นของ inzent Acerola Cherry Vitamin C
+## 3 จุดเด่นของ INZENT Acerola Cherry Vitamin C
 - **กู้ผิวโทรมให้กลับมาใสไบรท์:** กระตุ้นการสร้างคอลลาเจน ลดความหมองคล้ำจากการพักผ่อนน้อย
 - **เสริมเกราะภูมิคุ้มกัน:** ลดโอกาสเป็นหวัด ภูมิแพ้ และฟื้นฟูความอ่อนล้า
 - **อ่อนโยน ไม่กัดกระเพาะ:** ทานหลังอาหารเช้าได้สบายๆ ไม่แสบท้อง
@@ -861,7 +1029,7 @@
             sceneNumber: 2,
             timeRange: "00:06 - 00:18 (Value & Solution)",
             visualCue: "ภาพเม็ดวิตามินซีสารสกัดอะเซโรลาเชอร์รี่คู่กับผลเชอร์รี่สดและละอองน้ำ สลับภาพทานคู่กับน้ำเปล่า 1 แก้ว",
-            thaiVoiceover: "ตัวช่วยลับของเราคือ inzent Acerola Cherry Vitamin C ตัวนี้ค่ะ เป็นวิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ ช่วยกู้ผิวหมองคล้ำให้กลับมาใสไบรท์ แถมเสริมภูมิคุ้มกันให้ไม่ป่วยง่ายด้วยค่ะ",
+            thaiVoiceover: "ตัวช่วยลับของเราคือ INZENT Acerola Cherry Vitamin C ตัวนี้ค่ะ เป็นวิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ ช่วยกู้ผิวหมองคล้ำให้กลับมาใสไบรท์ แถมเสริมภูมิคุ้มกันให้ไม่ป่วยง่ายด้วยค่ะ",
             aiVideoPrompt: "Subject: Fresh glossy red acerola cherries splashing into crystal clear water beside an amber supplement bottle with vitamin tablets. Action: Slow-motion water droplets glistening in mid-air as fresh cherries bounce gently in macro detail. Camera: Macro slider shot moving slowly from left to right at 120fps slow motion, vertical 9:16 framing. Environment/Lighting: Crisp bright studio backlight highlighting translucent water droplets and vibrant crimson fruit colors. Style: Ultra-clean health and beauty product commercial, photorealistic, sharp focus. Audio/Dialogue: Crisp refreshing water splash sound effect layered over warm acoustic background music."
           },
           {
@@ -869,7 +1037,7 @@
             timeRange: "00:18 - 00:25 (CTA)",
             visualCue: "ถือขวดโชว์ชัดๆ หน้ากล้อง ผิวโกลว์สุขภาพดี ชี้ไปที่ตะกร้าซ้ายล่าง",
             thaiVoiceover: "ทานแค่วันละ 1 เม็ดหลังอาหารเช้า พิกัดของแท้ราคาโปร กดที่ตะกร้าซ้ายล่างได้เลยนะคะ!",
-            aiVideoPrompt: "Subject: Radiant Thai woman with healthy glowing dewy skin holding the inzent Acerola Cherry Vitamin C bottle near her cheek. Action: She gestures warmly toward the bottom-left corner of the frame with an encouraging nod and bright smile. Camera: Medium close-up eye-level portrait shot with gentle push-in, 9:16 vertical. Environment/Lighting: Bright airy home office with soft diffused ring light and warm natural daylight. Style: Authentic UGC creator style mixed with polished commercial lighting, natural film grain. Audio/Dialogue: Cheerful subtle bell ding cue at the end of upbeat background track."
+            aiVideoPrompt: "Subject: Radiant Thai woman with healthy glowing dewy skin holding the INZENT Acerola Cherry Vitamin C bottle near her cheek. Action: She gestures warmly toward the bottom-left corner of the frame with an encouraging nod and bright smile. Camera: Medium close-up eye-level portrait shot with gentle push-in, 9:16 vertical. Environment/Lighting: Bright airy home office with soft diffused ring light and warm natural daylight. Style: Authentic UGC creator style mixed with polished commercial lighting, natural film grain. Audio/Dialogue: Cheerful subtle bell ding cue at the end of upbeat background track."
           }
         ]
       },
@@ -877,49 +1045,39 @@
         webpage: {
           name: "Web Page / Blog SEO",
           hook: "นอนดึกแค่ไหน ผิวก็ยังรอด! เคล็ดลับบูสต์ผิวใสและภูมิคุ้มกันด้วยวิตามินซีธรรมชาติ",
-          caption: "บทความฉบับเต็มสำหรับลงหน้าเว็บไซต์ PrimeLife Select พร้อมโครงสร้าง H1/H2/H3, Meta Description และ Keyword Density ที่เป็นมิตรต่อ Google Search และ AI Overview สามารถคัดลอกโค้ด HTML หรือ Markdown จาก Tab 1 ไปวางใน CMS / WordPress ได้ทันทีค่ะ",
+          caption: "บทความฉบับเต็มสำหรับลงหน้าเว็บไซต์ PrimeLife Select พร้อมโครงสร้าง H1/H2/H3, Meta Description และ Keyword Density ที่เป็นมิตรต่อ Google Search สามารถคัดลอกโค้ด HTML หรือ Markdown จาก Tab 1 ไปวางใน CMS / WordPress ได้ทันทีค่ะ",
           cta: "อ่านบทความฉบับเต็มและเช็กโปรโมชั่นล่าสุดได้ที่: https://s.shopee.co.th/primelife-acerola-c",
           hashtags: "#PrimeLifeSelect #AcerolaCherry #วิตามินซีธรรมชาติ #กู้ผิวโทรม #ดูแลสุขภาพ"
         },
         facebook: {
           name: "Facebook (Post & Reels)",
           hook: "ทำงานหนัก นอนดึกจนคนทักว่าหน้าโทรม... อย่าปล่อยให้ผิวพังไปกว่านี้นะคะ! ✨🍒",
-          caption: "ช่วงไหนปั่นงานดึก พักผ่อนไม่พอ ตื่นมาทีไรผิวหมอง แถมจามง่ายทุกเช้า จนได้มาลอง inzent Acerola Cherry Vitamin C ตัวนี้ค่ะ\n\nสิ่งที่ชอบมากคือเป็นวิตามินซีจากธรรมชาติ (อะเซโรลาเชอร์รี่) ที่ดูดซึมไวและอ่อนโยนต่อกระเพาะ ทานหลังอาหารเช้าแค่วันละ 1-2 เม็ด รู้สึกเลยว่าผิวดูสดใสขึ้น แต่งหน้าติดทน ไม่โทรมเหมือนเมื่อก่อน แถมภูมิคุ้มกันดีขึ้นด้วยค่ะ ใครสายนอนดึกแนะนำให้มีติดโต๊ะทำงานไว้เลยนะคะ 💖",
+          caption: "ช่วงไหนปั่นงานดึก พักผ่อนไม่พอ ตื่นมาทีไรผิวหมอง แถมจามง่ายทุกเช้า จนได้มาลอง INZENT Acerola Cherry Vitamin C 1000mg ตัวนี้ค่ะ\n\nสิ่งที่ชอบมากคือเป็นวิตามินซีจากธรรมชาติ (อะเซโรลาเชอร์รี่) ที่ดูดซึมไวและอ่อนโยนต่อกระเพาะ ทานหลังอาหารเช้าแค่วันละ 1-2 เม็ด รู้สึกเลยว่าผิวดูสดใสขึ้น แต่งหน้าติดทน ไม่โทรมเหมือนเมื่อก่อน แถมภูมิคุ้มกันดีขึ้นด้วยค่ะ ใครสายนอนดึกแนะนำให้มีติดโต๊ะทำงานไว้เลยนะคะ 💖",
           cta: "🛒 พิกัดโปรโมชั่นของแท้กดตรงนี้เลยค่ะ: https://s.shopee.co.th/primelife-acerola-c (โค้ด: BKK-ACEROLA)",
-          hashtags: "#inzent #AcerolaCherry #วิตามินซี #กู้ผิวโทรม #รีวิวสกินแคร์ #ของดีบอกต่อ #PrimeLifeSelect"
+          hashtags: "#INZENT #AcerolaCherry #วิตามินซี #กู้ผิวโทรม #รีวิวสกินแคร์ #ของดีบอกต่อ #PrimeLifeSelect"
         },
         instagram: {
           name: "Instagram (Reels & Carousel)",
           hook: "Late night routine savior 🍒✨ กู้ผิวโทรมฉบับคนนอนดึกใน 10 วิ!",
-          caption: "นอนดึกแค่ไหน ผิวก็ยังดูไบรท์ได้ แค่เติมวิตามินซีธรรมชาติทุกเช้า ☀️\n\n✨ inzent Acerola Cherry Vitamin C\n• สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว\n• ช่วยบูสต์ผิวใส ลดความหมองคล้ำ\n• เสริมภูมิคุ้มกัน ไม่ป่วยง่ายแม้พักผ่อนน้อย\n• อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร\n\nSave โพสต์นี้เก็บไว้เช็กลิสต์วิตามินที่ควรมีติดบ้านเลยนะคะ 🤍",
+          caption: "นอนดึกแค่ไหน ผิวก็ยังดูไบรท์ได้ แค่เติมวิตามินซีธรรมชาติทุกเช้า ☀️\n\n✨ INZENT Acerola Cherry Vitamin C 1000mg\n• สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ดูดซึมไว\n• ช่วยบูสต์ผิวใส ลดความหมองคล้ำ\n• เสริมภูมิคุ้มกัน ไม่ป่วยง่ายแม้พักผ่อนน้อย\n• อ่อนโยน ไม่ระคายเคืองกระเพาะอาหาร\n\nSave โพสต์นี้เก็บไว้เช็กลิสต์วิตามินที่ควรมีติดบ้านเลยนะคะ 🤍",
           cta: "🔗 กดลิงก์ที่ Bio หรือเช็กโค้ด Shopee: BKK-ACEROLA ค่ะ",
           hashtags: "#AcerolaCherry #VitaminC #GlowingSkin #WellnessThailand #รีวิววิตามิน #ผิวใส #ดูแลตัวเอง #PrimeLifeSelect"
         },
         tiktok: {
           name: "TikTok (Short Video + SEO Search)",
           hook: "นอนตี 2 ทุกคืน แต่หน้าไม่โทรม ทำยังไง? คลิปนี้มีคำตอบค่ะ! 👀🍒",
-          caption: "สายปั่นงานดึก ภูมิแพ้ถามหา ผิวหมองไม่สดใส ต้องจัด inzent Acerola Cherry Vitamin C ตัวนี้เลยค่ะ วิตามินซีธรรมชาติ ดูดซึมไว ไม่กัดกระเพาะ ทานวันละเม็ดหลังอาหารเช้าคือจบ! พิกัดตะกร้าเหลืองซ้ายล่างเลยนะคะ 👇✨",
+          caption: "สายปั่นงานดึก ภูมิแพ้ถามหา ผิวหมองไม่สดใส ต้องจัด INZENT Acerola Cherry Vitamin C ตัวนี้เลยค่ะ วิตามินซีธรรมชาติ ดูดซึมไว ไม่กัดกระเพาะ ทานวันละเม็ดหลังอาหารเช้าคือจบ! พิกัดตะกร้าเหลืองซ้ายล่างเลยนะคะ 👇✨",
           cta: "กดตะกร้าซ้ายล่าง รับส่วนลดพิเศษก่อนโค้ดหมดนะคะ!",
           hashtags: "#วิตามินซี #อะเซโรลาเชอร์รี่ #กู้ผิวโทรม #นอนดึก #รีวิวบิวตี้ #TikTokป้ายยา #ของดีบอกต่อ"
         },
         shopee: {
           name: "Shopee (Shopee Video & Affiliate)",
-          hook: "🔥 [ของแท้ 100%] inzent Acerola Cherry Vitamin C วิตามินซีธรรมชาติ กู้ผิวใส เสริมภูมิคุ้มกัน",
+          hook: "🔥 [ของแท้ 100%] INZENT Acerola Cherry Vitamin C 1000mg วิตามินซีธรรมชาติ กู้ผิวใส เสริมภูมิคุ้มกัน",
           caption: "✅ สารสกัดจากอะเซโรลาเชอร์รี่ธรรมชาติ วิตามินซีสูง ดูดซึมไว\n✅ เหมาะสำหรับคนนอนดึก พักผ่อนน้อย ผิวหมองคล้ำ หรือเป็นหวัดภูมิแพ้ง่าย\n✅ อ่อนโยนต่อกระเพาะอาหาร ไม่ระคายเคือง\n✅ ทานง่าย เพียงวันละ 1-2 เม็ดหลังอาหารเช้า\n\n📦 สินค้าพร้อมส่ง เก็บโค้ดส่งฟรีและโค้ดลดเพิ่มในคลิป Shopee Video ได้เลยค่ะ!",
           cta: "👉 กดสั่งซื้อผ่านลิงก์/ตะกร้า Shopee: https://s.shopee.co.th/primelife-acerola-c (รหัสสินค้า: BKK-ACEROLA)",
-          hashtags: "#ShopeeTH #ShopeeVideo #วิตามินซี #AcerolaCherry #inzent #อาหารเสริมผิวขาว #เสริมภูมิคุ้มกัน"
+          hashtags: "#ShopeeTH #ShopeeVideo #วิตามินซี #AcerolaCherry #INZENT #อาหารเสริมผิวใส #เสริมภูมิคุ้มกัน"
         }
       }
-    };
-
-    const MATRIX_PRESET = {
-      persona: "matrix",
-      brandName: "The Grand Matrix",
-      topic: "First Principles Thinking & AI Systems Architecture — วิธีคิดเชิงระบบในยุคที่ AI เปลี่ยนโลกการทำงาน",
-      articleLength: "long",
-      videoLength: "long",
-      particle: "none",
-      ctaLink: "https://thegrandmatrix.io/systems-blueprint"
     };
 
     let state = {
@@ -932,10 +1090,10 @@
     };
 
     // =========================================================================
-    // 2. INITIALIZATION & LOCAL STORAGE
+    // 3. INITIALIZATION & LOCAL STORAGE
     // =========================================================================
     window.onload = function () {
-      // Pre-render styled visual cards for seed still images immediately
+      updateApiKeyHeaderStatus();
       SEED_CAMPAIGN.stillImages.forEach(img => {
         if (!img.imageUrl) {
           img.imageUrl = renderStyledFallbackCanvas(img);
@@ -957,9 +1115,7 @@
             return;
           }
         }
-      } catch (e) {
-        // Fallback silently if storage restricted
-      }
+      } catch (e) {}
       state.savedLibrary = [JSON.parse(JSON.stringify(SEED_CAMPAIGN))];
       saveLibraryToStorage();
     }
@@ -967,25 +1123,23 @@
     function saveLibraryToStorage() {
       try {
         localStorage.setItem("primelife_omnistudio_library_v1", JSON.stringify(state.savedLibrary));
-      } catch (e) {
-        // Handle quota error silently
-      }
+      } catch (e) {}
       updateKpis();
       renderLibrary();
     }
 
     // =========================================================================
-    // 3. UI CONTROLS & PERSONA SWITCHING
+    // 4. UI CONTROLS, PERSONA SWITCHING & PRESETS
     // =========================================================================
     function selectPersona(personaKey) {
       state.currentPersona = personaKey;
       document.querySelectorAll(".persona-btn").forEach(btn => {
-        btn.className = "persona-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5";
+        btn.className = "persona-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all flex items-center gap-1.5";
       });
 
       const activeBtn = document.getElementById(`btn-persona-${personaKey}`);
       if (activeBtn) {
-        activeBtn.className = "persona-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-500/40 shadow-sm";
+        activeBtn.className = "persona-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-500/40 shadow-sm";
       }
 
       const customBox = document.getElementById("custom-brand-box");
@@ -1056,20 +1210,31 @@
     function applyQuickPreset(presetKey) {
       if (presetKey === "acerola") {
         selectPersona("primelife");
-        document.getElementById("input-topic").value = "inzent Acerola Cherry Vitamin C — นอนดึกแค่ไหน ผิวก็ยังรอด วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg ดูดซึมไว ไม่ระคายเคืองกระเพาะ เสริมภูมิคุ้มกันและผิวกระจ่างใส";
+        document.getElementById("input-topic").value = "INZENT Acerola Cherry Vitamin C 1000mg สูตรกู้ผิวโทรมสำหรับคนนอนดึก";
+        document.getElementById("input-notes").value = "วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ 1,000 mg ดูดซึมไว ไม่ระคายเคืองกระเพาะ เสริมภูมิคุ้มกันและผิวกระจ่างใส";
         document.getElementById("input-article-length").value = "standard";
         document.getElementById("input-video-length").value = "short";
         document.getElementById("input-cta-link").value = "https://s.shopee.co.th/primelife-acerola-c (โค้ด: BKK-ACEROLA)";
         document.getElementById("input-image-overlay-text").value = "นอนดึกแค่ไหน ผิวก็ยังรอด!";
-        showToast("โหลด Preset 1: PrimeLife Health เรียบร้อย", "success");
+        showToast("โหลด Preset: PrimeLife วิตามินผิว/สุขภาพ", "success");
+      } else if (presetKey === "skincare") {
+        selectPersona("primelife");
+        document.getElementById("input-topic").value = "Velvet Blur Poreless Primer ไพรเมอร์เบลอรูขุมขน คุมมัน 12 ชั่วโมง ผิวเนียนกริบเหมือนใส่ฟิลเตอร์";
+        document.getElementById("input-notes").value = "เนื้อซิลิโคนบางเบา ไม่อุดตัน เบลอรูขุมขนทันทีที่ทา ล็อกเมคอัพติดทนตลอดวัน เหมาะกับผิวผสม-ผิวมัน";
+        document.getElementById("input-article-length").value = "standard";
+        document.getElementById("input-video-length").value = "short";
+        document.getElementById("input-cta-link").value = "https://s.shopee.co.th/primelife-velvet-primer";
+        document.getElementById("input-image-overlay-text").value = "เบลอรูขุมขนเนียนกริบ คุมมัน 12 ชม.!";
+        showToast("โหลด Preset: PrimeLife สกินแคร์/ไพรเมอร์", "success");
       } else if (presetKey === "matrix") {
         selectPersona("matrix");
-        document.getElementById("input-topic").value = MATRIX_PRESET.topic;
-        document.getElementById("input-article-length").value = MATRIX_PRESET.articleLength;
-        document.getElementById("input-video-length").value = MATRIX_PRESET.videoLength;
-        document.getElementById("input-cta-link").value = MATRIX_PRESET.ctaLink;
+        document.getElementById("input-topic").value = "First Principles Thinking & AI Systems Architecture — วิธีคิดเชิงระบบในยุคที่ AI เปลี่ยนโลกการทำงาน";
+        document.getElementById("input-notes").value = "วิเคราะห์โครงสร้างระบบความคิดแบบ First Principles การออกแบบ AI Workflow อัตโนมัติ และการสร้าง Leverage ในยุคดิจิทัล";
+        document.getElementById("input-article-length").value = "long";
+        document.getElementById("input-video-length").value = "long";
+        document.getElementById("input-cta-link").value = "https://thegrandmatrix.io/systems-blueprint";
         document.getElementById("input-image-overlay-text").value = "First Principles & AI Systems Architecture";
-        showToast("โหลด Preset 2: The Grand Matrix เรียบร้อย", "success");
+        showToast("โหลด Preset: The Grand Matrix บทความวิเคราะห์ระบบ", "success");
       }
     }
 
@@ -1113,9 +1278,7 @@
 
     function enableVideoFromTab() {
       const toggle = document.getElementById("toggle-video");
-      if (toggle) {
-        toggle.checked = true;
-      }
+      if (toggle) toggle.checked = true;
       if (!state.currentCampaign.videoScript?.scenes || state.currentCampaign.videoScript.scenes.length === 0) {
         state.currentCampaign.videoScript = JSON.parse(JSON.stringify(SEED_CAMPAIGN.videoScript));
       }
@@ -1124,23 +1287,50 @@
     }
 
     function toggleStillImageSettings() {
-      const enabled = document.getElementById("toggle-still-images").checked;
+      const enabled = document.getElementById("toggle-image").checked;
       const controls = document.getElementById("still-image-controls");
+      const toggleBadge = document.getElementById("image-toggle-badge");
       if (enabled) {
         controls.classList.remove("opacity-45", "pointer-events-none");
+        if (toggleBadge) toggleBadge.classList.add("hidden");
       } else {
         controls.classList.add("opacity-45", "pointer-events-none");
+        if (toggleBadge) toggleBadge.classList.remove("hidden");
       }
+      renderStillImages();
       updateKpis();
     }
 
+    function enableImageFromTab() {
+      const toggle = document.getElementById("toggle-image");
+      if (toggle) toggle.checked = true;
+      if (!state.currentCampaign.stillImages || state.currentCampaign.stillImages.length === 0) {
+        state.currentCampaign.stillImages = JSON.parse(JSON.stringify(SEED_CAMPAIGN.stillImages));
+        state.currentCampaign.stillImages.forEach(img => {
+          if (!img.imageUrl) img.imageUrl = renderStyledFallbackCanvas(img);
+        });
+      }
+      toggleStillImageSettings();
+      showToast("เปิดใช้งานการสร้างภาพนิ่งเรียบร้อยแล้ว", "success");
+    }
+
+    // =========================================================================
+    // 5. END-TO-END GEMINI GENERATION ENGINE
+    // =========================================================================
     async function generateEndToEndPackage() {
+      const activeKey = getActiveApiKey();
+      if (!activeKey) {
+        openApiKeyModal(true, () => generateEndToEndPackage());
+        return;
+      }
+
       const topic = document.getElementById("input-topic").value.trim();
       if (!topic) {
         showToast("กรุณาระบุหัวข้อคอนเทนต์หรือชื่อสินค้าก่อนสร้างแคมเปญ", "warning");
         return;
       }
 
+      const notes = document.getElementById("input-notes").value.trim();
       const articleLength = document.getElementById("input-article-length").value;
       const includeVideo = document.getElementById("toggle-video").checked;
       const videoLength = document.getElementById("input-video-length").value;
@@ -1150,11 +1340,10 @@
       const brandName = getActiveBrandName();
       const customAudience = document.getElementById("custom-brand-audience")?.value.trim() || "";
 
-      const includeImages = document.getElementById("toggle-still-images").checked;
+      const includeImages = document.getElementById("toggle-image").checked;
       const imageRatio = document.getElementById("input-image-ratio").value;
       const imageCount = parseInt(document.getElementById("input-image-count").value, 10) || 3;
       const imageStyle = document.getElementById("input-image-style").value;
-      const useOverlay = document.getElementById("toggle-image-overlay").checked;
       const overlayText = document.getElementById("input-image-overlay-text").value.trim();
 
       const btn = document.getElementById("btn-generate");
@@ -1164,7 +1353,7 @@
       statusBox.classList.remove("hidden");
 
       const articleSpecs = {
-        short: "Short Summary (~300 words, concise & scannable)",
+        short: "Short Summary (~400 words, concise & scannable)",
         standard: "Standard SEO Blog Post (~800 words, H1/H2/H3 structure, actionable insights)",
         long: "Deep-Dive Long-Form Article (1,500+ words, comprehensive analysis, H2/H3 subsections, bullet points)"
       };
@@ -1192,14 +1381,15 @@ Brand Tone: ${tone}
 Language Rule: ${particleInstruction}
 CTA / Affiliate Link: ${ctaLink || "N/A"}
 
-Your mission is to generate a complete, high-converting end-to-end content package in strict JSON format containing:
-1. A rich SEO Web Article in Thai (both clean semantic HTML with <h1>, <h2>, <h3>, <p>, <ul>, <li>, <strong> AND Markdown).
-2. ${includeImages ? `Exactly ${imageCount} distinct Still Image Concepts tailored to aspect ratio "${imageRatio}" and visual style "${imageStyleSpecs[imageStyle]}". Each concept must include Thai title, target platform placement, aspect ratio, style label, Thai overlay headline (${useOverlay ? `incorporating or adapting "${overlayText || topic}"` : "concise punchy Thai headline"}), Thai subline, composition details (subject, lighting, cameraLens, colorPalette), and a rich English AI Image Generation Prompt ready for Imagen 3 / Gemini Image (ending with --ar ${imageRatio}).` : "An empty stillImages array []."}
-3. ${includeVideo ? `A scene-by-scene Video Script (${videoSpecs[videoLength]}) with Thai voiceover, visual cues, timing markers, AND a detailed 6-Element English AI Video Generation Prompt per scene (explicitly covering: 1. Subject, 2. Action, 3. Camera, 4. Environment/Lighting, 5. Style, 6. Audio/Dialogue, formatted for ${videoRatio}).` : `Video generation is DISABLED by the user. Return formatLabel: "Disabled", totalDuration: "0s", and an empty scenes array [].`}
+Generate a complete, high-converting end-to-end content package in strict JSON format containing:
+1. A rich SEO Web Article in Thai (clean semantic HTML with <h1>, <h2>, <h3>, <p>, <ul>, <li>, <strong> AND Markdown, plus SEO metaDescription and URL slug).
+2. ${includeImages ? `Exactly ${imageCount} distinct Still Image Concepts tailored to aspect ratio "${imageRatio}" and visual style "${imageStyleSpecs[imageStyle]}". Each concept must include Thai title, target platform placement, aspect ratio, style label, Thai overlay headline (incorporating or adapting "${overlayText || topic}"), Thai subline, composition details (subject, lighting, cameraLens, colorPalette), and a detailed English AI Image Generation Prompt (ending with --ar ${imageRatio}).` : "An empty stillImages array []."}
+3. ${includeVideo ? `A scene-by-scene Video Script (${videoSpecs[videoLength]}) with Thai voiceover, visual cues, timing markers, AND a detailed 6-Element English AI Video Generation Prompt per scene (explicitly covering: 1. Subject, 2. Action, 3. Camera, 4. Environment/Lighting, 5. Style, 6. Audio/Dialogue, formatted for ${videoRatio}).` : `Video generation is DISABLED. Return formatLabel: "Disabled", totalDuration: "0s", and an empty scenes array [].`}
 4. Platform-tailored Hooks, Captions/Descriptions, CTAs, and Hashtags for all 5 platforms: Web Page, Facebook, Instagram, TikTok, and Shopee.`;
 
       const userQuery = `Create a complete end-to-end content package for:
 Topic / Product: ${topic}
+Key Selling Points / Notes: ${notes}
 Article Format: ${articleSpecs[articleLength]}
 Still Images Enabled: ${includeImages ? `Yes (${imageCount} concepts, ratio ${imageRatio}, style ${imageStyle})` : "No"}
 Video Enabled: ${includeVideo ? `Yes (${videoSpecs[videoLength]})` : "No (return empty scenes array [])"}
@@ -1213,11 +1403,12 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
             properties: {
               title: { type: "STRING" },
               metaDescription: { type: "STRING" },
+              slug: { type: "STRING" },
               keywords: { type: "ARRAY", items: { type: "STRING" } },
               htmlContent: { type: "STRING" },
               markdownContent: { type: "STRING" }
             },
-            required: ["title", "metaDescription", "keywords", "htmlContent", "markdownContent"]
+            required: ["title", "metaDescription", "slug", "keywords", "htmlContent", "markdownContent"]
           },
           stillImages: {
             type: "ARRAY",
@@ -1333,7 +1524,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       };
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1349,7 +1540,9 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         });
 
         if (!response.ok) {
-          throw new Error(`Gemini API HTTP ${response.status}`);
+          const errData = await response.json().catch(() => ({}));
+          const errMsg = errData?.error?.message || `HTTP ${response.status}`;
+          throw new Error(errMsg);
         }
 
         const result = await response.json();
@@ -1381,6 +1574,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
           persona: state.currentPersona,
           brandName: brandName,
           topic: topic,
+          notes: notes,
           articleLength: articleLength,
           videoEnabled: includeVideo,
           videoLength: videoLength,
@@ -1402,7 +1596,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         summaryParts.push("แคปชั่น 5 แพลตฟอร์ม");
         showToast(`สร้างแพ็กเกจ (${summaryParts.join(" + ")}) สำเร็จ!`, "success");
       } catch (error) {
-        showToast("เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini AI กรุณาลองใหม่อีกครั้ง", "warning");
+        showToast(`เชื่อมต่อ Gemini ไม่สำเร็จ: ${error.message || "กรุณาตรวจสอบ API Key"}`, "warning");
       } finally {
         btn.disabled = false;
         btn.classList.remove("opacity-60", "cursor-not-allowed");
@@ -1411,29 +1605,27 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     }
 
     // =========================================================================
-    // 5. RENDERING WORKSPACE TABS (Article, Still Images, Video, Social)
+    // 6. RENDERING WORKSPACE TABS (Article, Still Images, Video, Social)
     // =========================================================================
     function renderArticle() {
       const art = state.currentCampaign.article || SEED_CAMPAIGN.article;
       const titleEl = document.getElementById("article-display-title");
       const metaEl = document.getElementById("article-meta-desc");
+      const slugEl = document.getElementById("article-slug-display");
       const kwContainer = document.getElementById("article-keywords");
       const previewEl = document.getElementById("article-preview-container");
       const codeEl = document.getElementById("article-raw-code");
 
       if (titleEl) titleEl.textContent = art.title || "";
       if (metaEl) metaEl.textContent = art.metaDescription || "";
+      if (slugEl) slugEl.textContent = art.slug || "/article-seo";
       if (kwContainer) {
         kwContainer.innerHTML = (art.keywords || []).map(kw =>
           `<span class="px-2 py-0.5 rounded-md text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">${escapeHtml(kw)}</span>`
         ).join("");
       }
-      if (previewEl) {
-        previewEl.innerHTML = art.htmlContent || "";
-      }
-      if (codeEl) {
-        codeEl.textContent = state.articleView === "markdown" ? (art.markdownContent || "") : (art.htmlContent || "");
-      }
+      if (previewEl) previewEl.innerHTML = art.htmlContent || "";
+      if (codeEl) codeEl.textContent = state.articleView === "markdown" ? (art.markdownContent || "") : (art.htmlContent || "");
     }
 
     function setArticleView(viewMode) {
@@ -1472,20 +1664,42 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     }
 
     function renderStillImages() {
-      const images = state.currentCampaign.stillImages || [];
+      const toggleEl = document.getElementById("toggle-image");
+      const isImageEnabled = toggleEl ? toggleEl.checked : true;
+      const images = isImageEnabled ? (state.currentCampaign.stillImages || []) : [];
       const badge = document.getElementById("badge-image-count");
       const summaryBadge = document.getElementById("images-summary-badge");
       const grid = document.getElementById("still-images-grid");
 
-      if (badge) badge.textContent = images.length;
-      if (summaryBadge) summaryBadge.textContent = `${images.length} Concepts • Multi-Ratio`;
+      if (badge) {
+        if (!isImageEnabled) {
+          badge.textContent = "OFF";
+          badge.className = "px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 text-slate-400 border border-slate-700";
+        } else {
+          badge.textContent = images.length;
+          badge.className = "px-1.5 py-0.2 rounded-full text-[10px] bg-pink-500/20 text-pink-300 border border-pink-500/30";
+        }
+      }
+      if (summaryBadge) {
+        summaryBadge.textContent = isImageEnabled ? `${images.length} Concepts • Multi-Ratio` : "ปิดการสร้างภาพ (Disabled)";
+      }
       if (!grid) return;
 
-      if (images.length === 0) {
+      if (!isImageEnabled || images.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full text-center py-12 px-4 rounded-2xl bg-slate-950/50 border border-slate-800 space-y-2">
-            <p class="text-sm text-slate-300 font-semibold">ยังไม่มีคอนเซปต์ภาพนิ่งในแคมเปญนี้</p>
-            <p class="text-xs text-slate-400">เปิดสวิตช์ "สร้างภาพนิ่ง & AI Image Prompts" ด้านซ้ายแล้วกด Generate เพื่อสร้างภาพใหม่</p>
+          <div class="col-span-full text-center py-12 px-4 rounded-2xl bg-slate-950/50 border border-slate-800 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-500/10 border border-pink-500/25 flex items-center justify-center text-pink-400 text-xl">
+              <i class="fa-solid fa-image"></i>
+            </div>
+            <div class="space-y-1">
+              <p class="text-sm text-slate-200 font-semibold">ปิดการใช้งานตัวเลือกสร้างภาพนิ่งอยู่ (Still Image Generation OFF)</p>
+              <p class="text-xs text-slate-400">กดเปิดใช้งานด้านล่างเพื่อสร้างคอนเซปต์ภาพนิ่ง AI Image Prompts และดาวน์โหลดภาพ PNG</p>
+            </div>
+            <button type="button" onclick="enableImageFromTab()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-pink-500/25 to-violet-500/25 hover:from-pink-500/35 hover:to-violet-500/35 text-pink-100 border border-pink-500/40 transition">
+              <i class="fa-solid fa-power-off text-pink-300"></i>
+              <span>เปิดใช้งานการสร้างภาพนิ่ง (Enable Still Images)</span>
+            </button>
           </div>`;
         return;
       }
@@ -1495,7 +1709,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         return `
           <div class="rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-pink-500/40 overflow-hidden flex flex-col justify-between transition">
             <div>
-              <!-- Image Preview Frame -->
               <div class="relative bg-slate-950 border-b border-slate-800 flex items-center justify-center overflow-hidden aspect-[4/3]">
                 <img id="still-img-preview-${idx}" src="${previewSrc}" alt="${escapeHtml(img.conceptTitle)}"
                   class="w-full h-full object-contain" />
@@ -1507,7 +1720,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
                 </span>
               </div>
 
-              <!-- Details -->
               <div class="p-4 space-y-3">
                 <div>
                   <div class="text-[11px] text-pink-300 font-medium mb-0.5">${escapeHtml(img.platformPlacement || "")}</div>
@@ -1527,7 +1739,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
               </div>
             </div>
 
-            <!-- Card Footer Actions -->
             <div class="px-4 py-3 bg-slate-950/60 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
               <button type="button" id="btn-gen-img-${idx}" onclick="generateSingleStillImage(${idx})"
                 class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 border border-pink-500/40 transition flex items-center gap-1">
@@ -1550,6 +1761,12 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     }
 
     async function generateSingleStillImage(idx) {
+      const activeKey = getActiveApiKey();
+      if (!activeKey) {
+        openApiKeyModal(true, () => generateSingleStillImage(idx));
+        return;
+      }
+
       const imgItem = state.currentCampaign.stillImages?.[idx];
       if (!imgItem) return;
       const btn = document.getElementById(`btn-gen-img-${idx}`);
@@ -1558,7 +1775,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Rendering...`;
       }
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(activeKey)}`;
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1591,6 +1808,12 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     }
 
     async function generateAllStillImages() {
+      const activeKey = getActiveApiKey();
+      if (!activeKey) {
+        openApiKeyModal(true, () => generateAllStillImages());
+        return;
+      }
+
       const images = state.currentCampaign.stillImages || [];
       if (images.length === 0) {
         showToast("ไม่มีคอนเซปต์ภาพนิ่งให้สร้าง", "warning");
@@ -1667,7 +1890,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         return `
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 border border-slate-800/90 ${meta.key === 'shopee' ? 'lg:col-span-2' : ''}">
             <div class="space-y-3">
-              <!-- Card Header -->
               <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
                 <div class="flex items-center gap-2">
                   <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeColorMap[meta.color]} flex items-center gap-1.5">
@@ -1679,30 +1901,25 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
                 </span>
               </div>
 
-              <!-- Hook Box -->
               <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
                 <div class="text-[10px] font-mono uppercase text-slate-400 mb-0.5">Attention Hook</div>
                 <div class="text-xs font-semibold text-white">${escapeHtml(data.hook)}</div>
               </div>
 
-              <!-- Caption / Description -->
               <div class="space-y-1">
                 <div class="text-[10px] font-mono uppercase text-slate-400">Caption / Description</div>
                 <div class="text-xs sm:text-sm font-body text-slate-200 whitespace-pre-line leading-relaxed bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">${escapeHtml(data.caption)}</div>
               </div>
 
-              <!-- CTA -->
               <div class="text-xs text-cyan-300 font-medium bg-cyan-950/30 px-3 py-2 rounded-lg border border-cyan-500/20">
                 ${escapeHtml(data.cta)}
               </div>
 
-              <!-- Hashtags -->
               <div class="text-xs font-mono text-emerald-300/90 bg-slate-950/60 px-3 py-2 rounded-lg border border-slate-800">
                 ${escapeHtml(data.hashtags)}
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800/80">
               <button type="button" onclick="copyPlatformPart('${meta.key}', 'caption')"
                 class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
@@ -1747,7 +1964,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     }
 
     // =========================================================================
-    // 6. LIBRARY, CALENDAR & MOBILE JSON BACKUP
+    // 7. LIBRARY, CALENDAR & MOBILE JSON BACKUP
     // =========================================================================
     function saveCurrentCampaign() {
       const camp = JSON.parse(JSON.stringify(state.currentCampaign));
@@ -1758,7 +1975,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         state.savedLibrary.unshift(camp);
       }
       saveLibraryToStorage();
-      showToast("บันทึกแคมเปญลงใน Library เรียบร้อยแล้ว!", "success");
+      showToast("บันทึกแคมเปญลงในคลังเรียบร้อยแล้ว!", "success");
     }
 
     function renderLibrary() {
@@ -1833,6 +2050,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       if (!target) return;
       state.currentCampaign = JSON.parse(JSON.stringify(target));
       document.getElementById("input-topic").value = target.topic;
+      if (target.notes) document.getElementById("input-notes").value = target.notes;
       if (target.ctaLink) document.getElementById("input-cta-link").value = target.ctaLink;
       selectPersona(target.persona || "primelife");
       renderAllOutputs();
@@ -1843,7 +2061,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     function deleteCampaignFromLibrary(id) {
       state.savedLibrary = state.savedLibrary.filter(c => c.id !== id);
       saveLibraryToStorage();
-      showToast("ลบแคมเปญออกจาก Library แล้ว");
+      showToast("ลบแคมเปญออกจากคลังแล้ว");
     }
 
     function toggleJsonBackupDrawer() {
@@ -1855,6 +2073,20 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
     function copyLibraryJson() {
       const txt = document.getElementById("json-backup-textarea").value;
       copyToClipboard(txt, "คัดลอก JSON Backup สำเร็จ!");
+    }
+
+    function downloadLibraryJsonFile() {
+      const jsonStr = JSON.stringify(state.savedLibrary, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `primelife-omnistudio-backup-${new Date().toISOString().split("T")[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("ดาวน์โหลดไฟล์สำรองข้อมูล .json เรียบร้อย!", "success");
     }
 
     function importLibraryJson() {
@@ -1994,7 +2226,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
 
       const colors = imgItem.paletteColors || ["#06b6d4", "#10b981", "#0b0f19"];
 
-      // Rich 3D Glassmorphism Gradient Background
       const bgGrad = ctx.createLinearGradient(0, 0, dim.w, dim.h);
       bgGrad.addColorStop(0, "#0b0f19");
       bgGrad.addColorStop(0.5, colors[2] || "#111827");
@@ -2002,7 +2233,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, dim.w, dim.h);
 
-      // Ambient Glow Orbs
       const orb1 = ctx.createRadialGradient(dim.w * 0.2, dim.h * 0.22, 10, dim.w * 0.2, dim.h * 0.22, dim.w * 0.55);
       orb1.addColorStop(0, colors[0] + "66");
       orb1.addColorStop(1, "transparent");
@@ -2015,7 +2245,6 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       ctx.fillStyle = orb2;
       ctx.fillRect(0, 0, dim.w, dim.h);
 
-      // Glass Frame Card
       const pad = Math.round(dim.w * 0.065);
       const cardW = dim.w - pad * 2;
       const cardH = dim.h - pad * 2;
@@ -2026,15 +2255,13 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       ctx.fill();
       ctx.stroke();
 
-      // Top Brand & Ratio Pill
       ctx.fillStyle = "rgba(34, 211, 238, 0.16)";
-      roundRectPath(ctx, pad + 36, pad + 36, 260, 44, 22);
+      roundRectPath(ctx, pad + 36, pad + 36, 280, 44, 22);
       ctx.fill();
       ctx.fillStyle = "#67e8f9";
       ctx.font = "600 20px 'Prompt', sans-serif";
       ctx.fillText(`${state.currentCampaign.brandName || "PrimeLife Select"} • ${imgItem.aspectRatio}`, pad + 56, pad + 65);
 
-      // Thai Main Overlay Headline (Word-wrapped)
       const headline = imgItem.thaiOverlayHeadline || imgItem.conceptTitle || "";
       ctx.fillStyle = "#ffffff";
       const fontSize = dim.w >= 1100 ? 54 : 48;
@@ -2042,12 +2269,10 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       const maxTextW = cardW - 80;
       const nextY = drawWrappedText(ctx, headline, pad + 40, pad + 150, maxTextW, fontSize * 1.32);
 
-      // Subline
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "400 26px 'Prompt', sans-serif";
       drawWrappedText(ctx, imgItem.thaiSubline || imgItem.platformPlacement || "", pad + 40, nextY + 24, maxTextW, 36);
 
-      // Visual Direction Footer Box
       const footerH = 140;
       const footerY = pad + cardH - footerH - 32;
       ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
@@ -2164,7 +2389,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
         toast.style.opacity = "0";
         toast.style.transform = "translateY(8px)";
         setTimeout(() => toast.remove(), 250);
-      }, 3000);
+      }, 3200);
     }
 
     function escapeHtml(str) {
@@ -2179,7 +2404,7 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
 
     function updateKpis() {
       document.getElementById("kpi-campaigns").textContent = state.savedLibrary.length;
-      const imageEnabled = document.getElementById("toggle-still-images")?.checked ?? true;
+      const imageEnabled = document.getElementById("toggle-image")?.checked ?? true;
       const videoEnabled = document.getElementById("toggle-video")?.checked ?? true;
       const imageCount = imageEnabled ? (state.currentCampaign.stillImages?.length || 0) : 0;
       const sceneCount = videoEnabled ? (state.currentCampaign.videoScript?.scenes?.length || 0) : 0;
@@ -2192,10 +2417,16 @@ Active Platforms: ${state.activePlatforms.join(", ")}`;
       subParts.push(`${state.activePlatforms.length} Social`);
       const subEl = document.getElementById("kpi-assets-sub");
       if (subEl) {
-        subEl.textContent = videoEnabled ? subParts.join(" + ") : `${subParts.join(" + ")} • ปิดวิดีโอ`;
+        subEl.textContent = subParts.join(" + ");
       }
 
       document.getElementById("kpi-platforms").textContent = `${state.activePlatforms.length}/5`;
+
+      const estHours = (1.5 + (imageCount * 0.4) + (sceneCount * 0.4) + (state.activePlatforms.length * 0.2)).toFixed(1);
+      const timeEl = document.getElementById("kpi-time-saved");
+      if (timeEl) {
+        timeEl.textContent = `${estHours} ชม.`;
+      }
     }
   </script>
 </body>
