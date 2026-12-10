@@ -204,11 +204,13 @@
       <!-- LEFT CONFIGURATOR PANEL (4 Columns) -->
       <aside class="lg:col-span-4 space-y-4">
         <div class="glass-card rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
+          <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 gap-2">
             <h2 class="text-sm font-bold text-white flex items-center gap-2">
               🎛️ ตั้งค่าการสร้างคอนเทนต์ (Studio Brief)
             </h2>
-            <span class="text-[11px] text-emerald-300 font-medium">All-in-One AI</span>
+            <button type="button" onclick="clearStudioInputs()" title="ล้างข้อความที่กรอกทั้งหมด" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 transition flex items-center gap-1 cursor-pointer">
+              🧹 Clear ข้อความ
+            </button>
           </div>
 
           <!-- Topic & Product Details -->
@@ -251,31 +253,31 @@
             <div class="grid grid-cols-2 gap-2.5">
               <!-- Product Ref -->
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">1. ภาพตัวอย่างสินค้า</label>
-                <div id="product-dropzone" onclick="document.getElementById('product-file-input').click()" class="drop-zone rounded-xl p-2.5 text-center cursor-pointer relative min-h-[104px] flex flex-col items-center justify-center overflow-hidden">
-                  <input id="product-file-input" type="file" accept="image/*" class="hidden" onchange="handleRefImageUpload(event, 'product')" />
-                  <div id="product-placeholder" class="space-y-1">
+                <label for="product-file-input" class="block text-[11px] font-medium text-slate-300 mb-1 cursor-pointer">1. ภาพตัวอย่างสินค้า</label>
+                <div id="product-dropzone" onclick="triggerRefFilePicker(event, 'product')" class="drop-zone rounded-xl p-2.5 text-center cursor-pointer relative min-h-[108px] flex flex-col items-center justify-center overflow-hidden">
+                  <input id="product-file-input" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp" onclick="event.stopPropagation()" onchange="handleRefImageUpload(event, 'product')" class="sr-only" />
+                  <div id="product-placeholder" class="space-y-1 pointer-events-none">
                     <div class="text-lg">🧴</div>
-                    <p class="text-[10px] text-slate-300 font-medium">อัปโหลดรูปสินค้า</p>
-                    <p class="text-[9px] text-slate-500">PNG, JPG, WEBP</p>
+                    <p class="text-[10px] text-slate-200 font-semibold">คลิกหรือลากรูปสินค้าวาง</p>
+                    <p class="text-[9px] text-slate-400">PNG, JPG, WEBP</p>
                   </div>
-                  <img id="product-preview" src="" alt="Product Preview" class="hidden w-full h-24 object-contain rounded-lg" />
-                  <button id="product-remove-btn" type="button" onclick="removeRefImage(event, 'product')" class="hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs flex items-center justify-center shadow">✕</button>
+                  <img id="product-preview" src="" alt="Product Preview" class="hidden w-full h-24 object-contain rounded-lg pointer-events-none" />
+                  <button id="product-remove-btn" type="button" onclick="removeRefImage(event, 'product')" class="hidden absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs flex items-center justify-center shadow cursor-pointer">✕</button>
                 </div>
               </div>
 
               <!-- Model Ref -->
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">2. ภาพนางแบบ / นายแบบ</label>
-                <div id="model-dropzone" onclick="document.getElementById('model-file-input').click()" class="drop-zone rounded-xl p-2.5 text-center cursor-pointer relative min-h-[104px] flex flex-col items-center justify-center overflow-hidden">
-                  <input id="model-file-input" type="file" accept="image/*" class="hidden" onchange="handleRefImageUpload(event, 'model')" />
-                  <div id="model-placeholder" class="space-y-1">
+                <label for="model-file-input" class="block text-[11px] font-medium text-slate-300 mb-1 cursor-pointer">2. ภาพนางแบบ / นายแบบ</label>
+                <div id="model-dropzone" onclick="triggerRefFilePicker(event, 'model')" class="drop-zone rounded-xl p-2.5 text-center cursor-pointer relative min-h-[108px] flex flex-col items-center justify-center overflow-hidden">
+                  <input id="model-file-input" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp" onclick="event.stopPropagation()" onchange="handleRefImageUpload(event, 'model')" class="sr-only" />
+                  <div id="model-placeholder" class="space-y-1 pointer-events-none">
                     <div class="text-lg">👩🏻‍💼</div>
-                    <p class="text-[10px] text-slate-300 font-medium">อัปโหลดรูปคนรีวิว</p>
-                    <p class="text-[9px] text-slate-500">ล็อกหน้าตา & ชุด</p>
+                    <p class="text-[10px] text-slate-200 font-semibold">คลิกหรือลากรูปคนวาง</p>
+                    <p class="text-[9px] text-slate-400">ล็อกหน้าตา & ชุด</p>
                   </div>
-                  <img id="model-preview" src="" alt="Model Preview" class="hidden w-full h-24 object-cover rounded-lg" />
-                  <button id="model-remove-btn" type="button" onclick="removeRefImage(event, 'model')" class="hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs flex items-center justify-center shadow">✕</button>
+                  <img id="model-preview" src="" alt="Model Preview" class="hidden w-full h-24 object-cover rounded-lg pointer-events-none" />
+                  <button id="model-remove-btn" type="button" onclick="removeRefImage(event, 'model')" class="hidden absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs flex items-center justify-center shadow cursor-pointer">✕</button>
                 </div>
               </div>
             </div>
@@ -1065,38 +1067,111 @@
       });
     }
 
+    function triggerRefFilePicker(event, type) {
+      if (event && event.target && event.target.closest("button")) return;
+      const input = document.getElementById(`${type}-file-input`);
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function clearStudioInputs() {
+      const topicEl = document.getElementById("topic-input");
+      const detailsEl = document.getElementById("details-input");
+      const linkEl = document.getElementById("affiliate-link");
+      const headlineEl = document.getElementById("image-headline");
+      const customBrandEl = document.getElementById("custom-brand-input");
+
+      if (topicEl) topicEl.value = "";
+      if (detailsEl) detailsEl.value = "";
+      if (linkEl) linkEl.value = "";
+      if (headlineEl) headlineEl.value = "";
+      if (customBrandEl) customBrandEl.value = "";
+
+      if (state.data && state.data.pinnedComment) {
+        state.data.pinnedComment.text = "";
+        state.data.pinnedComment.link = "";
+        renderPinnedComment();
+      }
+
+      if (topicEl) topicEl.focus();
+      showToast("ล้างข้อความที่ต้องกรอกทั้งหมดเรียบร้อยแล้ว", "🧹");
+    }
+
     function handleRefImageUpload(event, type) {
-      const file = event.target.files[0];
+      const file = event.target && event.target.files && event.target.files[0];
       if (file) processRefFile(file, type);
     }
 
+    function normalizeUploadedImage(rawDataUrl, fallbackMime = "image/jpeg") {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1280;
+          let w = img.naturalWidth || 800;
+          let h = img.naturalHeight || 800;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const outMime = fallbackMime === "image/png" ? "image/png" : "image/jpeg";
+          const outDataUrl = canvas.toDataURL(outMime, 0.9);
+          resolve({ dataUrl: outDataUrl, mimeType: outMime });
+        };
+        img.onerror = () => {
+          resolve({ dataUrl: rawDataUrl, mimeType: fallbackMime || "image/jpeg" });
+        };
+        img.src = rawDataUrl;
+      });
+    }
+
     function processRefFile(file, type) {
-      if (!file.type.startsWith("image/")) {
+      const validExt = /\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name || "");
+      if (!(file.type && file.type.startsWith("image/")) && !validExt) {
         showToast("กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP)", "⚠️");
         return;
       }
       const reader = new FileReader();
+      reader.onerror = () => {
+        showToast("ไม่สามารถอ่านไฟล์รูปภาพได้ กรุณาลองใหม่อีกครั้ง", "❌");
+      };
       reader.onload = async () => {
-        const dataUrl = reader.result;
-        const base64 = dataUrl.split(",")[1];
-        state.refImages[type] = {
-          base64,
-          mimeType: file.type,
-          dataUrl,
-          name: file.name,
-          visionDna: null
-        };
-        document.getElementById(`${type}-placeholder`).classList.add("hidden");
-        const img = document.getElementById(`${type}-preview`);
-        img.src = dataUrl;
-        img.classList.remove("hidden");
-        document.getElementById(`${type}-remove-btn`).classList.remove("hidden");
-        updateKpiSummary();
-        updateVisionDnaBadge();
-        showToast(`อัปโหลดภาพ${type === "product" ? "ตัวอย่างสินค้า" : "นางแบบ/นายแบบ"}เรียบร้อย`, "🖼️");
+        try {
+          const normalized = await normalizeUploadedImage(reader.result, file.type || "image/jpeg");
+          const base64 = normalized.dataUrl.split(",")[1];
+          state.refImages[type] = {
+            base64,
+            mimeType: normalized.mimeType,
+            dataUrl: normalized.dataUrl,
+            name: file.name,
+            visionDna: null
+          };
+          document.getElementById(`${type}-placeholder`).classList.add("hidden");
+          const img = document.getElementById(`${type}-preview`);
+          img.src = normalized.dataUrl;
+          img.classList.remove("hidden");
+          document.getElementById(`${type}-remove-btn`).classList.remove("hidden");
+          updateKpiSummary();
+          updateVisionDnaBadge();
+          showToast(`อัปโหลดภาพ${type === "product" ? "ตัวอย่างสินค้า" : "นางแบบ/นายแบบ"}เรียบร้อย`, "🖼️");
 
-        if (getGeminiApiKey()) {
-          await extractVisionDnaForRef(type);
+          if (getGeminiApiKey()) {
+            await extractVisionDnaForRef(type);
+          }
+        } catch (err) {
+          console.error("Image upload error:", err);
+          showToast("เกิดข้อผิดพลาดในการโหลดรูปภาพ", "❌");
         }
       };
       reader.readAsDataURL(file);
