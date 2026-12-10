@@ -67,6 +67,18 @@
       opacity: 0.6;
       cursor: not-allowed;
     }
+    .kpi-card-btn {
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .kpi-card-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 16px 36px -10px rgba(99, 102, 241, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+    .kpi-card-btn:active {
+      transform: translateY(0);
+    }
     .tab-active {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.25));
       border-color: rgba(129, 140, 248, 0.55);
@@ -112,11 +124,11 @@
               PrimeLife OmniStudio AI
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              v3.8 Flux + Vision DNA
+              v4.0 Full AI Suite
             </span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">
-            บทความ SEO • ภาพถ่ายจริง Free Flux + Vision DNA • วิดีโอสั้น + เสียงพูดไทย • แคปชั่น 5 แพลตฟอร์ม
+            บทความ SEO • ภาพประกอบ 1:1/16:9 + คลังเก็บภาพ • วิดีโอ 20s/30s (4s×4 หรือ 1-3 คลิป) • แคปชั่น + คอมเมนต์ปักหมุด Shopee
           </p>
         </div>
       </div>
@@ -147,42 +159,42 @@
   <!-- Main Container -->
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
-    <!-- Top KPI Summary Bar -->
+    <!-- Top KPI Summary Bar (Clickable Interactive Cards - Item 1) -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+      <div role="button" tabindex="0" onclick="handleKpiCardClick('assets')" onkeydown="if(event.key==='Enter') handleKpiCardClick('assets')" class="glass-card kpi-card-btn rounded-2xl p-4 flex items-center justify-between text-left group">
         <div>
-          <p class="text-xs text-slate-400">ชิ้นงานพร้อมโพสต์ (Ready Assets)</p>
-          <p id="kpi-assets" class="text-2xl font-bold text-white mt-0.5">12 รายการ</p>
-          <p id="kpi-assets-sub" class="text-[11px] text-emerald-400 mt-0.5">บทความ + ภาพถ่ายจริง + คลิป + 5 ช่องทาง</p>
+          <p class="text-xs text-slate-400 flex items-center gap-1">ชิ้นงานพร้อมโพสต์ <span class="text-[10px] text-indigo-400 opacity-80 group-hover:underline">(คลิกดูทั้งหมด ↗)</span></p>
+          <p id="kpi-assets" class="text-2xl font-bold text-white mt-0.5">13 รายการ</p>
+          <p id="kpi-assets-sub" class="text-[11px] text-emerald-400 mt-0.5">บทความ + ภาพ + คลิป + แคปชั่น + คอมเมนต์</p>
         </div>
-        <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-xl">🚀</div>
+        <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-xl group-hover:scale-105 transition">🚀</div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+      <div role="button" tabindex="0" onclick="handleKpiCardClick('video')" onkeydown="if(event.key==='Enter') handleKpiCardClick('video')" class="glass-card kpi-card-btn rounded-2xl p-4 flex items-center justify-between text-left group">
         <div>
-          <p class="text-xs text-slate-400">โครงสร้างวิดีโอ & เสียงพูด</p>
-          <p id="kpi-video" class="text-2xl font-bold text-purple-300 mt-0.5">3 คลิปย่อย</p>
-          <p id="kpi-video-sub" class="text-[11px] text-slate-400 mt-0.5">Short 20-30s • เสียง Kore (ไทย)</p>
+          <p class="text-xs text-slate-400 flex items-center gap-1">โครงสร้างวิดีโอ & เสียงพูด <span class="text-[10px] text-purple-400 opacity-80 group-hover:underline">(เปิดสตูดิโอ ↗)</span></p>
+          <p id="kpi-video" class="text-2xl font-bold text-purple-300 mt-0.5">4 คลิป (4วิ×4)</p>
+          <p id="kpi-video-sub" class="text-[11px] text-slate-400 mt-0.5">สั้น 20 วินาที • เสียง Kore (ไทย)</p>
         </div>
-        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-xl">🎬</div>
+        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-xl group-hover:scale-105 transition">🎬</div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+      <div role="button" tabindex="0" onclick="handleKpiCardClick('refs')" onkeydown="if(event.key==='Enter') handleKpiCardClick('refs')" class="glass-card kpi-card-btn rounded-2xl p-4 flex items-center justify-between text-left group">
         <div>
-          <p class="text-xs text-slate-400">ภาพอ้างอิงที่ล็อกต่อเนื่อง</p>
-          <p id="kpi-refs" class="text-2xl font-bold text-pink-300 mt-0.5">0 ภาพ</p>
-          <p id="kpi-refs-sub" class="text-[11px] text-slate-400 mt-0.5">สินค้า + นางแบบ/นายแบบ</p>
+          <p class="text-xs text-slate-400 flex items-center gap-1">ภาพอ้างอิง & คลังรูปภาพ <span class="text-[10px] text-pink-400 opacity-80 group-hover:underline">(เปิดโฟลเดอร์ ↗)</span></p>
+          <p id="kpi-refs" class="text-2xl font-bold text-pink-300 mt-0.5">0 ภาพอ้างอิง</p>
+          <p id="kpi-refs-sub" class="text-[11px] text-slate-400 mt-0.5">โฟลเดอร์เก็บภาพที่สร้างแล้ว: 0 ภาพ</p>
         </div>
-        <div class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-400/25 flex items-center justify-center text-xl">📸</div>
+        <div class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-400/25 flex items-center justify-center text-xl group-hover:scale-105 transition">📁</div>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+      <div role="button" tabindex="0" onclick="handleKpiCardClick('library')" onkeydown="if(event.key==='Enter') handleKpiCardClick('library')" class="glass-card kpi-card-btn rounded-2xl p-4 flex items-center justify-between text-left group">
         <div>
-          <p class="text-xs text-slate-400">แคมเปญในคลัง (Library)</p>
+          <p class="text-xs text-slate-400 flex items-center gap-1">แคมเปญในคลัง (Library) <span class="text-[10px] text-emerald-400 opacity-80 group-hover:underline">(เปิดคลังงาน ↗)</span></p>
           <p id="kpi-library" class="text-2xl font-bold text-emerald-300 mt-0.5">1 แคมเปญ</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">บันทึกอัตโนมัติในเครื่อง</p>
+          <p id="kpi-library-sub" class="text-[11px] text-slate-400 mt-0.5">บันทึกอัตโนมัติในเครื่อง</p>
         </div>
-        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-xl">🗂️</div>
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-xl group-hover:scale-105 transition">🗂️</div>
       </div>
     </section>
 
@@ -196,7 +208,7 @@
             <h2 class="text-sm font-bold text-white flex items-center gap-2">
               🎛️ ตั้งค่าการสร้างคอนเทนต์ (Studio Brief)
             </h2>
-            <span class="text-[11px] text-emerald-300 font-medium">Free Flux + Vision</span>
+            <span class="text-[11px] text-emerald-300 font-medium">All-in-One AI</span>
           </div>
 
           <!-- Quick Presets -->
@@ -226,7 +238,7 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ Affiliate / สินค้า</label>
+                <label class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ Shopee / Affiliate (ใส่เฉพาะในคอมเมนต์)</label>
                 <input id="affiliate-link" type="text" value="https://s.shopee.co.th/primelife-inzent" class="w-full glass-input rounded-xl px-3 py-2 text-xs" placeholder="https://s.shopee.co.th/..." />
               </div>
               <div>
@@ -241,12 +253,12 @@
           </div>
 
           <!-- Reference Images Upload (Product + Model) -->
-          <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
+          <div id="ref-images-card" class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-pink-300 flex items-center gap-1.5">
                 🖼️ ภาพตัวอย่างอ้างอิง (Vision DNA)
               </span>
-              <span class="text-[10px] text-slate-400">สกัดเอกลักษณ์เข้า Flux AI</span>
+              <span class="text-[10px] text-slate-400">สกัดเอกลักษณ์เข้า AI</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -281,34 +293,44 @@
               </div>
             </div>
 
-            <!-- Extracted Vision Identity Status -->
             <div id="vision-dna-badge" class="hidden bg-pink-950/35 border border-pink-500/25 rounded-lg px-2.5 py-1.5 text-[10px] text-pink-200">
               🧬 <span id="vision-dna-text">พร้อมวิเคราะห์รายละเอียดภาพอ้างอิงด้วย Gemini Vision</span>
             </div>
           </div>
 
-          <!-- Module 1: Article Toggle & Length -->
+          <!-- Module 1: Article + Full AI Package Toggle (Item 6) -->
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-indigo-300">📝 1. สร้างบทความ SEO & Web</span>
+              <span class="text-xs font-bold text-indigo-300">📝 1. สร้างบทความ & ชุดข้อความ AI</span>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input id="toggle-article" type="checkbox" checked onchange="toggleModuleSection('article')" class="sr-only peer">
                 <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-500"></div>
               </label>
             </div>
-            <div id="article-controls" class="grid grid-cols-3 gap-1.5">
-              <select id="article-length" class="col-span-3 glass-input rounded-lg px-2.5 py-1.5 text-xs">
+            <div id="article-controls" class="space-y-2">
+              <select id="article-length" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs">
                 <option value="short">สั้นกระชับ (300-450 คำ • อ่านไว)</option>
                 <option value="medium" selected>มาตรฐาน SEO (600-900 คำ • ครบถ้วน)</option>
                 <option value="long">เจาะลึกแบบยาว (1,200+ คำ • Authority)</option>
               </select>
+
+              <!-- Item 6: AI Full Generation Mode -->
+              <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-lg p-2.5 space-y-1.5">
+                <label class="flex items-center justify-between cursor-pointer">
+                  <span class="text-[11px] font-semibold text-indigo-200">🤖 สร้างด้วย AI ทั้งหมดในคลิกเดียว</span>
+                  <input id="toggle-ai-all-copy" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer">
+                </label>
+                <p class="text-[10px] text-slate-400 leading-relaxed">
+                  ครอบคลุม: <span class="text-indigo-300">บทความ + Caption (ไร้ลิงก์ Shopee) + Hashtag + โพสต์คอมเมนต์สั้นพร้อมลิงก์ Shopee</span>
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- Module 2: Article Illustration & Free Flux Photorealistic Engine -->
+          <!-- Module 2: Article Illustration & Exact Aspect Ratio (Item 4 & 5) -->
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-300">🎨 2. ภาพประกอบบทความ (Free Flux AI)</span>
+              <span class="text-xs font-bold text-emerald-300">🎨 2. ภาพประกอบบทความ (Strict Ratio)</span>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input id="toggle-image" type="checkbox" checked onchange="toggleModuleSection('image')" class="sr-only peer">
                 <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
@@ -319,18 +341,17 @@
                 <div>
                   <label class="block text-[10px] text-slate-400 mb-1">เอนจินสร้างภาพ (Image Engine)</label>
                   <select id="image-engine-select" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
-                    <option value="auto-flux" selected>⚡ Auto: Free Flux AI (ไม่ติดโควตา 429)</option>
-                    <option value="flux-realism">📸 Flux Photorealism (เน้นภาพถ่ายสมจริง)</option>
-                    <option value="google-first">🔷 Google Gemini/Imagen ก่อน -> Flux</option>
+                    <option value="google-first" selected>🔷 Google Imagen 3 / Gemini ก่อน -> Flux</option>
+                    <option value="auto-flux">⚡ Free Flux AI (ไม่หักเครดิต Google)</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] text-slate-400 mb-1">สัดส่วนภาพจริง (Aspect Ratio)</label>
-                  <select id="image-ratio" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
-                    <option value="16:9" selected>16:9 (1280×720 ภาพปก & บทความ)</option>
-                    <option value="4:3">4:3 (1152×864 ภาพประกอบเว็บ)</option>
-                    <option value="3:4">3:4 (864×1152 แนวตั้งมือถือ)</option>
-                    <option value="1:1">1:1 (1024×1024 IG / FB / Shopee)</option>
+                  <label class="block text-[10px] text-slate-400 mb-1">สัดส่วนภาพจริง (ล็อกขนาดเป๊ะ)</label>
+                  <select id="image-ratio" onchange="renderStillImages()" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
+                    <option value="1:1" selected>1:1 (1024×1024 สี่เหลี่ยมจัตุรัสเป๊ะ)</option>
+                    <option value="16:9">16:9 (1280×720 ภาพปกแนวนอน)</option>
+                    <option value="4:3">4:3 (1152×864 ภาพประกอบบทความ)</option>
+                    <option value="3:4">3:4 (864×1152 แนวตั้ง)</option>
                     <option value="9:16">9:16 (720×1280 Story / Reels)</option>
                   </select>
                 </div>
@@ -361,7 +382,7 @@
             </div>
           </div>
 
-          <!-- Module 3: Video + Sub-clips (1-4) + Voiceover Audio -->
+          <!-- Module 3: Video 20s / 30s with 4s×4 or 1, 2, 3 Clips (Item 7) -->
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-purple-300">🎬 3. สร้างวิดีโอ + คลิปย่อย + เสียงพูด</span>
@@ -374,11 +395,10 @@
             <div id="video-controls" class="space-y-2.5">
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] text-slate-400 mb-1">ความยาววิดีโอ</label>
+                  <label class="block text-[10px] text-slate-400 mb-1">ความยาววิดีโอรวม</label>
                   <select id="video-length" onchange="handleVideoLengthChange()" class="w-full glass-input rounded-lg px-2 py-1.5 text-xs">
-                    <option value="short" selected>สั้น (20–30 วินาที)</option>
-                    <option value="medium">กลาง (1–3 นาที)</option>
-                    <option value="long">ยาว (5–10+ นาที)</option>
+                    <option value="20s" selected>สั้น ยาว 20 วินาที</option>
+                    <option value="30s">ความยาว 30 วินาที</option>
                   </select>
                 </div>
                 <div>
@@ -391,17 +411,25 @@
                 </div>
               </div>
 
-              <!-- Sub-Clip Splitter (1-4 Clips for 20-30s Short Video) -->
-              <div id="subclip-selector-box" class="bg-slate-900/60 border border-purple-500/25 rounded-xl p-2.5">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[11px] font-semibold text-purple-200">✂️ แบ่งคลิปสั้นย่อย (จาก 20-30 วินาที)</span>
-                  <span id="subclip-duration-hint" class="text-[10px] text-purple-300">3 คลิป (~8-10 วิ/คลิป)</span>
+              <!-- Item 7: Clip Split Options (4s×4 clips, 1 clip, 2 clips, 3 clips) -->
+              <div id="subclip-selector-box" class="bg-slate-900/60 border border-purple-500/25 rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-purple-200">✂️ ตัวเลือกการแบ่งคลิปย่อย</span>
+                  <span id="subclip-duration-hint" class="text-[10px] text-purple-300 font-medium">4 วินาที × 4 คลิป</span>
                 </div>
-                <div class="grid grid-cols-4 gap-1.5">
-                  <button type="button" data-subclips="1" onclick="selectSubClipCount(1)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">1 คลิป</button>
-                  <button type="button" data-subclips="2" onclick="selectSubClipCount(2)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">2 คลิป</button>
-                  <button type="button" data-subclips="3" onclick="selectSubClipCount(3)" class="subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white cursor-pointer">3 คลิป</button>
-                  <button type="button" data-subclips="4" onclick="selectSubClipCount(4)" class="subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">4 คลิป</button>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-clipmode="4x4" onclick="selectVideoClipMode('4x4')" class="clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-purple-600/45 border border-purple-400 text-white cursor-pointer">
+                    ⚡ 4 วินาที × 4 คลิป
+                  </button>
+                  <button type="button" data-clipmode="1" onclick="selectVideoClipMode('1')" class="clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">
+                    🎞️ 1 คลิปเต็ม (<span class="vlen-label">20</span>วิ)
+                  </button>
+                  <button type="button" data-clipmode="2" onclick="selectVideoClipMode('2')" class="clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">
+                    ✂️ 2 คลิป (<span class="vlen-half">10</span>วิ/คลิป)
+                  </button>
+                  <button type="button" data-clipmode="3" onclick="selectVideoClipMode('3')" class="clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer">
+                    🎬 3 คลิป (<span class="vlen-third">6-7</span>วิ/คลิป)
+                  </button>
                 </div>
               </div>
 
@@ -454,7 +482,7 @@
 
           <!-- Generate All CTA Button -->
           <button id="generate-all-btn" type="button" onclick="generateEndToEndPackage()" class="w-full btn-gradient py-3.5 px-4 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2 cursor-pointer">
-            ✨ สร้างคอนเทนต์ครบวงจรด้วย Gemini AI
+            ✨ สร้างทั้งหมดด้วย AI (บทความ • ภาพ • คลิป • แคปชั่น • คอมเมนต์)
           </button>
         </div>
       </aside>
@@ -464,24 +492,28 @@
 
         <!-- Navigation Tabs -->
         <div class="glass-card rounded-2xl p-2 flex flex-wrap gap-1.5">
-          <button type="button" id="tab-btn-article" onclick="switchTab('article')" class="tab-btn tab-active flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <button type="button" id="tab-btn-article" onclick="switchTab('article')" class="tab-btn tab-active flex-1 min-w-[125px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
             📝 1. บทความ & SEO
             <span id="badge-tab-article" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/30 text-indigo-200">ON</span>
           </button>
-          <button type="button" id="tab-btn-images" onclick="switchTab('images')" class="tab-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <button type="button" id="tab-btn-images" onclick="switchTab('images')" class="tab-btn flex-1 min-w-[135px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
             🎨 2. ภาพประกอบบทความ
             <span id="badge-tab-images" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500/25 text-emerald-200">3</span>
           </button>
-          <button type="button" id="tab-btn-video" onclick="switchTab('video')" class="tab-btn flex-1 min-w-[145px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
-            🎬 3. วิดีโอ & เสียงพูด
-            <span id="badge-tab-video" class="px-1.5 py-0.5 text-[10px] rounded-full bg-purple-500/25 text-purple-200">3 คลิป</span>
+          <button type="button" id="tab-btn-folder" onclick="switchTab('folder')" class="tab-btn flex-1 min-w-[135px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+            📁 3. โฟลเดอร์เก็บภาพ
+            <span id="badge-tab-folder" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/25 text-amber-200">0</span>
           </button>
-          <button type="button" id="tab-btn-social" onclick="switchTab('social')" class="tab-btn flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
-            📱 4. แคปชั่น 5 ช่องทาง
-            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-pink-500/25 text-pink-200">5</span>
+          <button type="button" id="tab-btn-video" onclick="switchTab('video')" class="tab-btn flex-1 min-w-[135px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+            🎬 4. วิดีโอ & เสียงพูด
+            <span id="badge-tab-video" class="px-1.5 py-0.5 text-[10px] rounded-full bg-purple-500/25 text-purple-200">4 คลิป</span>
           </button>
-          <button type="button" id="tab-btn-library" onclick="switchTab('library')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
-            🗂️ 5. คลังงาน
+          <button type="button" id="tab-btn-social" onclick="switchTab('social')" class="tab-btn flex-1 min-w-[145px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+            📱 5. แคปชั่น & คอมเมนต์
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-pink-500/25 text-pink-200">5+1</span>
+          </button>
+          <button type="button" id="tab-btn-library" onclick="switchTab('library')" class="tab-btn flex-1 min-w-[110px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+            🗂️ 6. คลังงาน
           </button>
         </div>
 
@@ -513,27 +545,30 @@
           </div>
         </div>
 
-        <!-- TAB 2: FREE FLUX + VISION DNA ARTICLE ILLUSTRATIONS -->
+        <!-- TAB 2: ARTICLE ILLUSTRATIONS (EXACT RATIO 1:1 / 16:9 / 4:3 / 9:16 + AUTO SAVE TO FOLDER) -->
         <div id="panel-images" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
           <div id="image-disabled-state" class="hidden text-center py-12 space-y-3">
             <div class="text-4xl">🎨</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างภาพประกอบบทความไว้ชั่วคราว</h3>
-            <p class="text-xs text-slate-400">เปิดสวิตช์เพื่อสร้างภาพถ่ายประกอบบทความฟรี 100% ด้วย Free Flux + Vision DNA</p>
+            <p class="text-xs text-slate-400">เปิดสวิตช์เพื่อสร้างภาพถ่ายประกอบบทความตามสัดส่วนที่เลือกและบันทึกลงโฟลเดอร์อัตโนมัติ</p>
             <button type="button" onclick="enableModuleFromTab('image')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-white">เปิดใช้งานการสร้างภาพประกอบบทความ</button>
           </div>
 
           <div id="image-active-content" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
               <div>
-                <h3 class="text-base font-bold text-white">🎨 ภาพถ่ายประกอบบทความ (Free Flux AI + Vision DNA)</h3>
-                <p class="text-xs text-slate-400">เจนภาพถ่ายสมจริงฟรี 100% ไม่ติดลิมิตโควตา Google 429 • แก้ไข Prompt และดาวน์โหลด PNG ได้ทันที</p>
+                <h3 class="text-base font-bold text-white">🎨 ภาพประกอบบทความ (ล็อกสัดส่วนภาพจริง & บันทึกลงโฟลเดอร์อัตโนมัติ)</h3>
+                <p class="text-xs text-slate-400">หากเลือกสัดส่วน 1:1 ระบบจะบังคับขนาด 1024×1024 เป๊ะ และบันทึกทุกภาพที่เจนลงใน "📁 โฟลเดอร์เก็บภาพ" ทันที</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="switchTab('folder')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 cursor-pointer">
+                  📁 เปิดโฟลเดอร์ภาพ (<span id="inline-folder-count">0</span>)
+                </button>
                 <button type="button" onclick="addCustomArticleImageCard()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-indigo-400/35 cursor-pointer">
                   ➕ เพิ่มภาพประกอบ
                 </button>
                 <button type="button" onclick="generateAllStillImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 flex items-center gap-1.5 cursor-pointer">
-                  ✨ เจนภาพถ่ายจริงทั้งหมด (Free Flux)
+                  ✨ เจนภาพประกอบทั้งหมด
                 </button>
               </div>
             </div>
@@ -541,20 +576,45 @@
           </div>
         </div>
 
-        <!-- TAB 3: VIDEO SCRIPT + SUB-CLIPS (1-4) + VOICEOVER + VEO RENDER -->
+        <!-- TAB 3: GENERATED IMAGES FOLDER / GALLERY (Item 5) -->
+        <div id="panel-folder" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                📁 โฟลเดอร์เก็บภาพที่สร้างแล้ว (Generated Images Folder)
+              </h3>
+              <p class="text-xs text-slate-400">รวบรวมภาพทุกใบที่เรนเดอร์สำเร็จ แยกตามแคมเปญและสัดส่วนภาพ พร้อมปุ่มดาวน์โหลดและจัดการ</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="folder-filter-select" onchange="renderImageFolder()" class="glass-input rounded-xl px-3 py-1.5 text-xs">
+                <option value="all">📂 ทุกโฟลเดอร์ / ทุกแคมเปญ</option>
+              </select>
+              <button type="button" onclick="downloadAllFolderImages()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 cursor-pointer">
+                ⬇️ ดาวน์โหลดทั้งหมดในโฟลเดอร์
+              </button>
+              <button type="button" onclick="clearImageFolder()" class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 cursor-pointer">
+                🗑️ ล้างโฟลเดอร์
+              </button>
+            </div>
+          </div>
+
+          <div id="image-folder-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB 4: VIDEO SCRIPT + SUB-CLIPS (20s / 30s • 4s×4 or 1,2,3) + VOICEOVER -->
         <div id="panel-video" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
           <div id="video-disabled-state" class="hidden text-center py-12 space-y-3">
             <div class="text-4xl">🎬</div>
             <h3 class="text-base font-bold text-white">ปิดการสร้างวิดีโอไว้ชั่วคราว</h3>
-            <p class="text-xs text-slate-400">เปิดใช้งานเพื่อสร้างสคริปต์วิดีโอแบ่ง 1–4 คลิปย่อย พร้อมเสียงพูดไทยและเรนเดอร์คลิปด้วย Gemini / Veo</p>
+            <p class="text-xs text-slate-400">เปิดใช้งานเพื่อสร้างสคริปต์วิดีโอความยาว 20s หรือ 30s (แบ่ง 4 วินาที × 4 คลิป หรือ 1–3 คลิป) พร้อมเสียงพูดไทย</p>
             <button type="button" onclick="enableModuleFromTab('video')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-500 hover:bg-purple-400 text-white">เปิดใช้งานการสร้างวิดีโอ</button>
           </div>
 
           <div id="video-active-content" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
               <div>
-                <h3 class="text-base font-bold text-white">🎬 สตูดิโอคลิปสั้นย่อย (1–4 คลิป) + เสียงพูดไทย + Veo Render</h3>
-                <p id="video-workspace-subtitle" class="text-xs text-slate-400">แบ่งซีนย่อยพร้อมบทพูด Lip-Sync สร้างเสียง .WAV และสั่ง Gemini / Veo เรนเดอร์คลิปได้ทันที</p>
+                <h3 class="text-base font-bold text-white">🎬 สตูดิโอวิดีโอ & คลิปย่อย + เสียงพูดไทย + Veo Render</h3>
+                <p id="video-workspace-subtitle" class="text-xs text-slate-400">โครงสร้างปัจจุบัน: สั้น ยาว 20 วินาที • 4 วินาที × 4 คลิป</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 cursor-pointer">
@@ -569,31 +629,58 @@
               </div>
             </div>
 
-            <div class="bg-indigo-950/50 border border-indigo-500/30 rounded-xl p-3 text-xs text-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-white">💡 วิธีสร้างคลิปพร้อมเสียงพูดในคลิกเดียว:</span> กดปุ่ม <span class="text-amber-300 font-semibold">สร้างเสียงพูด (.WAV)</span> เพื่อสร้างเสียงพากย์ไทยของซีนนั้น และกด <span class="text-purple-300 font-semibold">ให้ Gemini / Veo Gen Clip</span> เพื่อสร้างวิดีโอ MP4 (เล่นภาพพร้อมเสียงพูดทันที หรือดาวน์โหลดแยกไปรวมใน CapCut ได้เลย)
-              </div>
-            </div>
-
             <div id="video-scenes-container" class="space-y-4"></div>
           </div>
         </div>
 
-        <!-- TAB 4: 5-PLATFORM CAPTIONS & HASHTAGS -->
-        <div id="panel-social" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
+        <!-- TAB 5: 5-PLATFORM CAPTIONS (NO SHOPEE LINK) + PINNED COMMENT BOX WITH SHOPEE LINK (Items 2 & 3) -->
+        <div id="panel-social" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-5">
+          <!-- Item 3: Dedicated Pinned Comment Box with Short Caption + Shopee Link -->
+          <div class="rounded-2xl p-4 bg-gradient-to-r from-orange-950/50 via-amber-950/40 to-rose-950/40 border border-orange-500/40 space-y-3 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-orange-500/25 border border-orange-400/40 flex items-center justify-center text-base">💬</span>
+                <div>
+                  <h3 class="text-sm font-bold text-orange-200">โพสคอมเมนต์ปักหมุด (Pinned Comment — แคปชั่นสั้น + ลิงก์ Shopee)</h3>
+                  <p class="text-[11px] text-orange-300/80">แยกออกจากแคปชั่นหลักเพื่อไม่ให้ถูกลดการมองเห็น (Reach) • กดคัดลอกไปวางใต้โพสต์ได้ทันที</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="regeneratePinnedCommentOnly()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-amber-200 border border-amber-400/35 cursor-pointer">
+                  🤖 ให้ AI คิดคำคอมเมนต์ใหม่
+                </button>
+                <button type="button" onclick="copyPinnedComment()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-400 text-slate-950 shadow cursor-pointer">
+                  📋 คัดลอกคอมเมนต์ + ลิงก์ Shopee
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+              <div class="md:col-span-8">
+                <label class="block text-[10px] font-semibold text-orange-300 mb-1">ข้อความคอมเมนต์ปักหมุด (แก้ไขได้)</label>
+                <textarea id="pinned-comment-text" rows="2" oninput="state.data.pinnedComment.text = this.value" class="w-full glass-input rounded-xl p-2.5 text-xs text-white leading-relaxed border-orange-500/30"></textarea>
+              </div>
+              <div class="md:col-span-4">
+                <label class="block text-[10px] font-semibold text-orange-300 mb-1">ลิงก์ Shopee ที่แนบท้ายคอมเมนต์</label>
+                <input id="pinned-comment-link" type="text" oninput="syncShopeeLinkFromComment(this.value)" class="w-full glass-input rounded-xl p-2.5 text-xs font-mono text-amber-200 border-orange-500/30" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Platforms Captions (Strictly WITHOUT Shopee Links - Item 2) -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
             <div>
-              <h3 class="text-base font-bold text-white">📱 แคปชั่น คำอธิบาย และแฮชแท็ก 5 แพลตฟอร์ม</h3>
-              <p class="text-xs text-slate-400">ปรับแต่ง Hook, เนื้อหา, CTA และชุดแฮชแท็กเฉพาะอัลกอริทึมของแต่ละช่องทาง</p>
+              <h3 class="text-base font-bold text-white">📱 แคปชั่น & แฮชแท็ก 5 แพลตฟอร์ม (ไม่มีลิงก์ Shopee ในแคปชั่น)</h3>
+              <p class="text-xs text-slate-400">ปรับแต่ง Hook, เนื้อหา, CTA ชวนดูคอมเมนต์ และชุดแฮชแท็กสำหรับแต่ละแพลตฟอร์ม</p>
             </div>
             <button type="button" onclick="copyAllPlatformsBundle()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/25 hover:bg-pink-500/35 text-pink-200 border border-pink-400/40 cursor-pointer">
-              📋 คัดลอกทั้งหมด 5 แพลตฟอร์ม
+              📋 คัดลอกทั้งหมด (5 แพลตฟอร์ม + คอมเมนต์)
             </button>
           </div>
           <div id="social-platforms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- TAB 5: CAMPAIGN LIBRARY & BACKUP -->
+        <!-- TAB 6: CAMPAIGN LIBRARY & BACKUP -->
         <div id="panel-library" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
             <div>
@@ -634,7 +721,7 @@
         <button type="button" onclick="closeApiModal()" class="text-slate-400 hover:text-white text-lg px-2 py-0.5 rounded-lg hover:bg-slate-800 cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        API Key ของคุณจะถูกบันทึกไว้ใน <span class="text-emerald-300 font-semibold">เบราว์เซอร์ของเครื่องนี้เท่านั้น (localStorage)</span> ไม่มีการส่งหรือฝังลงในโค้ด Public บน GitHub จึงปลอดภัย 100% (ส่วนการสร้างภาพใช้ Free Flux AI ได้ทันทีแม้ไม่เสียเงินผูกบัตร)
+        API Key ของคุณจะถูกบันทึกไว้ใน <span class="text-emerald-300 font-semibold">เบราว์เซอร์ของเครื่องนี้เท่านั้น (localStorage)</span> ไม่มีการส่งหรือฝังลงในโค้ด Public บน GitHub จึงปลอดภัย 100%
       </p>
       <div>
         <label class="block text-xs font-medium text-slate-300 mb-1">Gemini API Key (AIzaSy...)</label>
@@ -671,17 +758,19 @@
     // ==========================================
     const DEFAULT_API_KEY = "";
     const STORAGE_KEY_API = "primelife_gemini_api_key_v1";
-    const STORAGE_KEY_LIB = "primelife_omnistudio_library_v6";
+    const STORAGE_KEY_LIB = "primelife_omnistudio_library_v7";
+    const STORAGE_KEY_FOLDER = "primelife_omnistudio_image_folder_v1";
 
     let state = {
       brand: "primelife",
       particle: "ค่ะ",
-      subClipCount: 3,
+      videoDuration: "20s",   // "20s" | "30s"
+      videoClipMode: "4x4",   // "4x4" | "1" | "2" | "3"
       articleView: "preview",
       platforms: ["web", "facebook", "instagram", "tiktok", "shopee"],
       refImages: {
-        product: null, // { base64, mimeType, dataUrl, name, visionDna }
-        model: null    // { base64, mimeType, dataUrl, name, visionDna }
+        product: null,
+        model: null
       },
       modules: {
         article: true,
@@ -689,6 +778,7 @@
         video: true,
         voiceover: true
       },
+      imageFolder: [], // Persistent folder storing every generated image
       data: {
         article: {
           title: "นอนดึกแค่ไหน ผิวก็ยังรอด! รีวิว INZENT Vitamin C Acerola Cherry ตัวช่วยกู้ผิวโทรม",
@@ -703,10 +793,10 @@
             title: "ภาพปกบทความ (Hero Cover) — คนทำงานดึกกับผิวสดใสยามเช้า",
             articleSection: "ประกอบหัวข้อ: ทำไมคนนอนดึกถึงผิวหมองคล้ำและโทรมไว?",
             contextEnv: "โต๊ะทำงานโมเดิร์นริมหน้าต่างแสงเช้าอ่อนๆ มีแก้วน้ำใสและขวดวิตามินซีวางเคียงข้าง สื่อถึงการฟื้นฟูผิวหลังนอนดึก",
-            platformTag: "Article Hero Cover (16:9)",
             headline: "นอนดึกแค่ไหน ผิวก็ยังรอด",
-            prompt: "Photorealistic editorial lifestyle photography, 16:9 widescreen composition: a radiant Thai woman in her late 20s wearing a soft cream knit blouse sitting at a bright wooden desk beside a sunlit morning window, holding a vitamin C supplement bottle and a clear glass of water, healthy dewy luminous skin, warm golden morning sunbeams, soft indoor greenery bokeh, shot on Sony A7R V 35mm f/1.8 lens, natural skin pores and texture, magazine editorial quality, no text overlay.",
+            prompt: "Photorealistic editorial lifestyle photography, square 1:1 composition: a radiant Thai woman in her late 20s wearing a soft cream knit blouse sitting at a bright wooden desk beside a sunlit morning window, holding a vitamin C supplement bottle and a clear glass of water, healthy dewy luminous skin, warm golden morning sunbeams, soft indoor greenery, Sony A7R V 35mm f/1.8 lens, natural skin texture, magazine editorial quality, no text overlay.",
             generatedUrl: null,
+            generatedRatio: null,
             renderEngine: null,
             seed: 42891,
             isGenerating: false
@@ -716,10 +806,10 @@
             title: "ภาพประกอบหัวข้อสารสกัด — อะเซโรลาเชอร์รี่และซิงก์",
             articleSection: "ประกอบหัวข้อ: จุดเด่นของ INZENT Vitamin C Acerola Cherry",
             contextEnv: "โต๊ะหินอ่อนสีครีมอบอุ่นรายล้อมด้วยผลอะเซโรลาเชอร์รี่สด หยดน้ำใส และแสงแดดยามเช้า สื่อถึงความบริสุทธิ์และดูดซึมไว",
-            platformTag: "In-Article Illustration (16:9)",
             headline: "วิตามินซีธรรมชาติ ดูดซึมไว ไม่กัดกระเพาะ",
-            prompt: "Commercial editorial product photography, 16:9 widescreen: a sleek vitamin C supplement bottle resting on a warm cream travertine stone pedestal surrounded by fresh glossy red acerola cherries, citrus slices, and crystal water droplets, soft directional morning sunlight casting organic shadows, airy wellness magazine aesthetic, 85mm macro lens, ultra-sharp detail, photorealistic, no text.",
+            prompt: "Commercial editorial product photography, square 1:1 composition: a sleek vitamin C supplement bottle resting on a warm cream travertine stone pedestal surrounded by fresh glossy red acerola cherries, citrus slices, and crystal water droplets, soft directional morning sunlight casting organic shadows, airy wellness magazine aesthetic, 85mm macro lens, ultra-sharp detail, photorealistic, no text.",
             generatedUrl: null,
+            generatedRatio: null,
             renderEngine: null,
             seed: 42892,
             isGenerating: false
@@ -729,10 +819,10 @@
             title: "ภาพประกอบวิธีรับประทาน — รูทีนดูแลผิวหลังอาหารเช้า",
             articleSection: "ประกอบหัวข้อ: สรุปวิธีทานให้เห็นผลชัดเจน",
             contextEnv: "มุมอาหารเช้าคลีนๆ แสงธรรมชาติอบอุ่น แสดงวิตามิน 1 เม็ดคู่กับน้ำดื่มสะอาดและครีมกันแดด",
-            platformTag: "In-Article Routine Visual (16:9)",
             headline: "วันละ 1-2 เม็ดหลังอาหารเช้า ผิวใสสู้แดด",
-            prompt: "Warm morning wellness routine editorial photography, 16:9 widescreen: close-up lifestyle shot of a Thai woman's hand holding a vitamin C tablet beside a clear glass of pure water and a supplement bottle on a sunlit oak dining table, soft morning garden bokeh through window, natural daylight, authentic PrimeLife wellness blog photography, crisp focus, no text.",
+            prompt: "Warm morning wellness routine editorial photography, square 1:1 composition: close-up lifestyle shot of a Thai woman's hand holding a vitamin C tablet beside a clear glass of pure water and a supplement bottle on a sunlit oak dining table, soft morning garden view through window, natural daylight, authentic PrimeLife wellness blog photography, crisp focus, no text.",
             generatedUrl: null,
+            generatedRatio: null,
             renderEngine: null,
             seed: 42893,
             isGenerating: false
@@ -741,10 +831,10 @@
         scenes: [
           {
             sceneNumber: 1,
-            timeRange: "00:00 - 00:08 (คลิปย่อย 1/3 • Hook)",
+            timeRange: "00:00 - 00:04 (คลิปที่ 1/4 • 4 วินาที • Hook)",
             title: "เปิดคลิปหยุดนิ้ว — ปัญหาคนนอนดึกหน้าโทรม",
-            voiceover: "นอนดึกติดกันหลายคืนจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ ตัวช่วยที่ทำให้ผิวกลับมาใสไวมากคือตัวนี้เลยค่ะ",
-            prompt: "Subject: Thai woman in her late 20s wearing a cream off-shoulder knit top, matching the reference model. Action: Looking into mirror with tired expression then smiling warmly while holding up the reference INZENT Vitamin C bottle toward camera. Camera: Medium close-up handheld UGC shot, slight natural push-in, 9:16 vertical. Environment/Lighting: Cozy bright bedroom morning window light, soft warm sunbeams. Style: Authentic realistic UGC TikTok video, natural skin texture, 4k 60fps. Audio/Dialogue: Clear warm Thai female voice speaking naturally with accurate lip-sync: 'นอนดึกติดกันหลายคืนจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ ตัวช่วยที่ทำให้ผิวกลับมาใสไวมากคือตัวนี้เลยค่ะ', soft upbeat acoustic background music.",
+            voiceover: "นอนดึกจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ",
+            prompt: "Subject: Thai woman in her late 20s wearing a cream knit top, matching reference model. Action: Looking into mirror with tired expression then turning toward camera with a warm smile. Camera: Medium close-up handheld UGC shot, 9:16 vertical, 4 seconds. Environment/Lighting: Cozy bedroom morning window light. Style: Realistic UGC TikTok video, natural skin texture. Audio/Dialogue: Clear warm Thai female voice speaking naturally with lip-sync: 'นอนดึกจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ'.",
             audioUrl: null,
             isGeneratingAudio: false,
             videoUrl: null,
@@ -753,10 +843,10 @@
           },
           {
             sceneNumber: 2,
-            timeRange: "00:08 - 00:18 (คลิปย่อย 2/3 • Demo & Benefit)",
-            title: "โชว์เนื้อเม็ด & จุดเด่นสารสกัดอะเซโรลาเชอร์รี่",
-            voiceover: "INZENT วิตามินซี อะเซโรลา เชอร์รี่ สารสกัดเข้มข้น ดูดซึมไว ไม่กัดกระเพาะ ทานง่ายหลังอาหารเช้าทุกวันเลยค่ะ",
-            prompt: "Subject: Same Thai woman in cream knit top holding the reference INZENT Vitamin C bottle and showing a tablet in her palm. Action: Pouring one vitamin tablet into hand and taking it smoothly with a glass of clear water, smiling naturally. Camera: Smooth close-up product focus rack from bottle label to happy expression, 9:16 vertical. Environment/Lighting: Bright airy dining table near sunlit plants, clean aesthetic. Style: Crisp commercial UGC lifestyle cinematography, natural colors. Audio/Dialogue: Clear warm Thai female voice speaking with natural lip-sync: 'INZENT วิตามินซี อะเซโรลา เชอร์รี่ สารสกัดเข้มข้น ดูดซึมไว ไม่กัดกระเพาะ ทานง่ายหลังอาหารเช้าทุกวันเลยค่ะ'.",
+            timeRange: "00:04 - 00:08 (คลิปที่ 2/4 • 4 วินาที • Product Reveal)",
+            title: "เปิดตัว INZENT Vitamin C Acerola Cherry",
+            voiceover: "ตัวช่วยกู้ผิวใสไวมากต้อง INZENT วิตามินซีกระปุกนี้เลยค่ะ",
+            prompt: "Subject: Same Thai woman holding up the reference INZENT Acerola Cherry Vitamin C bottle toward camera. Action: Smiling warmly and showcasing the bottle label clearly. Camera: Smooth close-up product focus, 9:16 vertical, 4 seconds. Environment/Lighting: Bright sunlit morning table, airy aesthetic. Style: Crisp commercial UGC lifestyle video. Audio/Dialogue: Clear warm Thai female voice speaking with lip-sync: 'ตัวช่วยกู้ผิวใสไวมากต้อง INZENT วิตามินซีกระปุกนี้เลยค่ะ'.",
             audioUrl: null,
             isGeneratingAudio: false,
             videoUrl: null,
@@ -765,10 +855,22 @@
           },
           {
             sceneNumber: 3,
-            timeRange: "00:18 - 00:26 (คลิปย่อย 3/3 • Result & CTA)",
+            timeRange: "00:08 - 00:12 (คลิปที่ 3/4 • 4 วินาที • Key Benefit)",
+            title: "โชว์จุดเด่นอะเซโรลาเชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ",
+            voiceover: "สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ทานง่าย ไม่กัดกระเพาะค่ะ",
+            prompt: "Subject: Same Thai woman holding a vitamin C tablet and a clear glass of water. Action: Taking one tablet smoothly with water and smiling naturally. Camera: Medium close-up shot, 9:16 vertical, 4 seconds. Environment/Lighting: Clean bright dining area with natural daylight. Style: Authentic UGC wellness video. Audio/Dialogue: Clear warm Thai female voice speaking with lip-sync: 'สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ทานง่าย ไม่กัดกระเพาะค่ะ'.",
+            audioUrl: null,
+            isGeneratingAudio: false,
+            videoUrl: null,
+            videoMode: null,
+            isGeneratingVideo: false
+          },
+          {
+            sceneNumber: 4,
+            timeRange: "00:12 - 00:16 (คลิปที่ 4/4 • 4 วินาที • Result & CTA)",
             title: "โชว์ผิวใสอิ่มน้ำ & ปิดการขายปักตะกร้า",
-            voiceover: "ผิวดูใสอิ่มน้ำขึ้นแบบเห็นได้ชัด ใครนอนดึกบ่อยรีบกดที่ตะกร้าด้านล่างไปลองเลยนะคะ",
-            prompt: "Subject: Same Thai woman glowing with radiant dewy skin in golden hour daylight, holding the reference INZENT Vitamin C bottle near her cheek. Action: Smiling confidently, pointing gently downward toward the bottom screen shopping cart area. Camera: Close-up beauty portrait shot with soft natural bokeh, 9:16 vertical. Environment/Lighting: Warm golden sunlight highlighting healthy skin glow. Style: High-converting TikTok Shop affiliate UGC video, realistic, crisp detail. Audio/Dialogue: Enthusiastic friendly Thai female voice speaking with accurate lip-sync: 'ผิวดูใสอิ่มน้ำขึ้นแบบเห็นได้ชัด ใครนอนดึกบ่อยรีบกดที่ตะกร้าด้านล่างไปลองเลยนะคะ'.",
+            voiceover: "ผิวใสอิ่มน้ำขึ้นจริง รีบกดที่ตะกร้าด้านล่างเลยนะคะ",
+            prompt: "Subject: Same Thai woman glowing with radiant dewy skin in golden morning light, holding the INZENT bottle near her cheek. Action: Smiling confidently and pointing gently toward the bottom shopping cart. Camera: Beauty portrait close-up, 9:16 vertical, 4 seconds. Environment/Lighting: Warm golden sunlight highlighting healthy skin. Style: High-converting TikTok Shop UGC video. Audio/Dialogue: Friendly Thai female voice speaking with lip-sync: 'ผิวใสอิ่มน้ำขึ้นจริง รีบกดที่ตะกร้าด้านล่างเลยนะคะ'.",
             audioUrl: null,
             isGeneratingAudio: false,
             videoUrl: null,
@@ -776,40 +878,44 @@
             isGeneratingVideo: false
           }
         ],
+        pinnedComment: {
+          text: "🍒 พิกัดของแท้ INZENT Vitamin C Acerola Cherry กู้ผิวโทรมคนนอนดึก กดสั่งซื้อที่ลิงก์นี้ได้เลยนะคะ 👇🛒",
+          link: "https://s.shopee.co.th/primelife-inzent"
+        },
         social: {
           web: {
             name: "Web Page / Blog SEO",
-            badge: "SEO Article & Excerpt",
+            badge: "SEO Article & Excerpt (No Link)",
             hook: "นอนดึกแค่ไหน ผิวก็ยังรอด! เคล็ดลับกู้ผิวโทรมด้วย INZENT Vitamin C Acerola Cherry",
-            caption: "สรุปครบทุกจุดเด่นของ INZENT Vitamin C Acerola Cherry วิตามินซีธรรมชาติที่ออกแบบมาเพื่อคนนอนดึกและคนทำงานหนักโดยเฉพาะ ช่วยฟื้นฟูผิวหมองคล้ำ เสริมภูมิคุ้มกัน และอ่อนโยนต่อกระเพาะอาหารค่ะ\n\nอ่านรีวิวฉบับเต็มและสั่งซื้อของแท้ได้ที่: https://s.shopee.co.th/primelife-inzent",
+            caption: "สรุปครบทุกจุดเด่นของ INZENT Vitamin C Acerola Cherry วิตามินซีธรรมชาติที่ออกแบบมาเพื่อคนนอนดึกและคนทำงานหนักโดยเฉพาะ ช่วยฟื้นฟูผิวหมองคล้ำ เสริมภูมิคุ้มกัน และอ่อนโยนต่อกระเพาะอาหารค่ะ\n\nอ่านรีวิวฉบับเต็มและดูพิกัดสินค้าได้ที่กล่องคอมเมนต์ปักหมุดด้านล่างนะคะ 👇✨",
             hashtags: "#PrimeLifeSelect #INZENTVitaminC #วิตามินซี #อะเซโรลาเชอร์รี่ #ดูแลผิวคนนอนดึก #สุขภาพและความงาม"
           },
           facebook: {
             name: "Facebook Page / Reels",
-            badge: "Storytelling + Comment Link",
+            badge: "Storytelling (No Link in Caption)",
             hook: "ใครนอนดึกติดกันจนหน้าโทรม แต่งหน้าไม่ติดบ้างคะ? 🙋‍♀️✨",
             caption: "ช่วงไหนงานเยอะ นอนดึก ผิวจะฟ้องก่อนเลยค่ะ ทั้งหมองคล้ำ รูขุมขนกว้าง แถมภูมิคุ้มกันตกง่ายด้วย\n\nตัวช่วยประจำโต๊ะทำงานของ PrimeLife Select ช่วงนี้ยกให้ INZENT Vitamin C Acerola Cherry เลยค่ะ 🍒\n✅ วิตามินซีธรรมชาติจากอะเซโรลาเชอร์รี่ ดูดซึมไว\n✅ ผสาน Zinc ช่วยดูแลผิวและลดความมันส่วนเกิน\n✅ ทานง่าย ไม่ระคายเคืองกระเพาะอาหาร\n\nพิกัดของแท้ แปะลิงก์ไว้ให้ในคอมเมนต์แรกนะคะ 👇💬",
             hashtags: "#PrimeLifeSelect #INZENT #วิตามินซีคนนอนดึก #กู้ผิวโทรม #รีวิวบิวตี้ #ของดีบอกต่อ"
           },
           instagram: {
             name: "Instagram Feed / Reels",
-            badge: "Aesthetic + Saveable Post",
+            badge: "Aesthetic + Saveable (No Link)",
             hook: "Morning Routine กู้ผิวใสสำหรับคนนอนดึก 🍒☀️",
-            caption: "เติมวิตามินซีธรรมชาติให้ผิวทุกเช้าด้วย INZENT Acerola Cherry Vitamin C วันละ 1-2 เม็ดหลังอาหาร ผิวดูสดใส อิ่มน้ำ แต่งหน้าติดทนขึ้นเยอะเลยค่ะ ✨\n\nกด Save โพสต์นี้เก็บไว้เช็กลิสต์ดูแลผิว หรือคลิกลิงก์ที่ Bio เพื่อดูโปรโมชันได้เลยนะคะ 🤍",
+            caption: "เติมวิตามินซีธรรมชาติให้ผิวทุกเช้าด้วย INZENT Acerola Cherry Vitamin C วันละ 1-2 เม็ดหลังอาหาร ผิวดูสดใส อิ่มน้ำ แต่งหน้าติดทนขึ้นเยอะเลยค่ะ ✨\n\nกด Save โพสต์นี้เก็บไว้เช็กลิสต์ดูแลผิว หรือดูพิกัดในคอมเมนต์ได้เลยนะคะ 🤍",
             hashtags: "#PrimeLifeSelect #INZENTVitaminC #MorningRoutine #GlowingSkin #AcerolaCherry #SkincareThailand #วิตามินผิวใส"
           },
           tiktok: {
             name: "TikTok Short Video",
-            badge: "Short Hook + Yellow Cart",
+            badge: "Short Hook (No External Link)",
             hook: "นอนดึกแค่ไหน ผิวก็ยังรอด! กู้ผิวโทรมเร่งด่วนใน 1 เม็ด 🍒✨",
-            caption: "คนนอนดึกต้องมีติดบ้าน! INZENT วิตามินซี อะเซโรลา เชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ ทานคู่กันแดดผิวใสขึ้นจริงค่ะ กดตะกร้าเหลืองด้านล่างได้เลย 👇🛒",
+            caption: "คนนอนดึกต้องมีติดบ้าน! INZENT วิตามินซี อะเซโรลา เชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ ทานคู่กันแดดผิวใสขึ้นจริงค่ะ ดูรายละเอียดเพิ่มเติมในคอมเมนต์ได้เลย 👇🛒",
             hashtags: "#INZENTวิตามินซี #วิตามินซีอะเซโรลาเชอร์รี่ #กู้ผิวโทรม #คนนอนดึก #ป้ายยาTikTok #PrimeLifeSelect"
           },
           shopee: {
             name: "Shopee Video / Feed",
-            badge: "Conversion + Voucher CTA",
+            badge: "Product Review Caption (No Raw URL)",
             hook: "🍒 ของแท้พร้อมส่ง! INZENT Vitamin C Acerola Cherry วิตามินซีเข้มข้น",
-            caption: "✨ โปรคุ้มประจำวัน! INZENT Vitamin C Acerola Cherry ตัวช่วยดูแลผิวกระจ่างใสและเสริมภูมิคุ้มกันสำหรับคนพักผ่อนน้อย\n• สารสกัดอะเซโรลาเชอร์รี่ธรรมชาติ + Zinc\n• อ่อนโยนต่อกระเพาะ ทานได้ทุกวัน\n• เก็บโค้ดส่วนลดและกดสั่งซื้อในตะกร้าสินค้าได้เลยค่ะ 🧡🛒",
+            caption: "✨ ตัวช่วยดูแลผิวกระจ่างใสและเสริมภูมิคุ้มกันสำหรับคนพักผ่อนน้อย\n• สารสกัดอะเซโรลาเชอร์รี่ธรรมชาติ + Zinc\n• อ่อนโยนต่อกระเพาะ ทานได้ทุกวันหลังอาหารเช้า\n• เก็บโค้ดส่วนลดและกดสั่งซื้อที่ปุ่มตะกร้าสินค้าด้านล่างได้เลยค่ะ 🧡🛒",
             hashtags: "#ShopeeTH #ShopeeVideo #INZENT #วิตามินซี #อาหารเสริมผิวใส #PrimeLifeSelect"
           }
         }
@@ -824,7 +930,9 @@
       try {
         updateApiStatusBadge();
         loadLibraryFromStorage();
+        loadImageFolderFromStorage();
         setupDragAndDrop();
+        updateVideoDurationLabels();
         renderAllOutputs();
         updateKpiSummary();
       } catch (err) {
@@ -903,7 +1011,29 @@
     }
 
     // ==========================================
-    // 3. REFERENCE IMAGES UPLOAD & VISION DNA EXTRACTION
+    // 3. INTERACTIVE TOP KPI CARDS HANDLER (ITEM 1)
+    // ==========================================
+    function handleKpiCardClick(cardType) {
+      if (cardType === "assets") {
+        switchTab("article");
+        showToast("แสดงภาพรวมชิ้นงานพร้อมโพสต์ทั้งหมด", "🚀");
+      } else if (cardType === "video") {
+        if (!state.modules.video) {
+          enableModuleFromTab("video");
+        }
+        switchTab("video");
+        showToast("เปิดสตูดิโอวิดีโอ & คลิปย่อยแล้ว", "🎬");
+      } else if (cardType === "refs") {
+        switchTab("folder");
+        showToast("เปิดโฟลเดอร์เก็บภาพที่สร้างแล้ว", "📁");
+      } else if (cardType === "library") {
+        switchTab("library");
+        showToast("เปิดคลังแคมเปญที่บันทึกไว้แล้ว", "🗂️");
+      }
+    }
+
+    // ==========================================
+    // 4. REFERENCE IMAGES UPLOAD & VISION DNA EXTRACTION
     // ==========================================
     function setupDragAndDrop() {
       ["product", "model"].forEach(type => {
@@ -988,7 +1118,7 @@
       if ((hasProd && !prodDone) || (hasModel && !modelDone)) {
         text.textContent = "กำลังสกัดเอกลักษณ์ภาพอ้างอิงด้วย Gemini Vision...";
       } else {
-        text.textContent = "สกัด Vision DNA สำเร็จ! พร้อมส่งเข้า Free Flux AI เพื่อความต่อเนื่องสูงสุด";
+        text.textContent = "สกัด Vision DNA สำเร็จ! พร้อมส่งเข้าเอนจินสร้างภาพเพื่อความต่อเนื่อง";
       }
     }
 
@@ -1000,8 +1130,8 @@
 
       updateVisionDnaBadge();
       const prompt = type === "product"
-        ? "Analyze this product reference image in ultra-specific visual detail for a photorealistic image generator (Flux). Describe the exact bottle/tube/box shape, material, primary and secondary colors, cap style, label design, and visible product text in 2 concise English sentences."
-        : "Analyze this person/model reference image in ultra-specific visual detail for a photorealistic image generator (Flux) to preserve identity consistency. Describe ethnicity, approximate age, facial structure, eye/brow features, exact hairstyle and hair color, skin tone, expression, and clothing details in 2 concise English sentences.";
+        ? "Analyze this product reference image in ultra-specific visual detail for an image generation model. Describe the exact bottle/tube/box shape, material, primary and secondary colors, cap style, label design, and visible product text in 2 concise English sentences."
+        : "Analyze this person/model reference image in ultra-specific visual detail for an image generation model to preserve identity consistency. Describe ethnicity, approximate age, facial structure, eye/brow features, exact hairstyle and hair color, skin tone, expression, and clothing details in 2 concise English sentences.";
 
       try {
         const { result } = await callGeminiWithFallback(apiKey, {
@@ -1027,7 +1157,7 @@
     }
 
     // ==========================================
-    // 4. CONFIGURATOR CONTROLS & MODULE TOGGLES
+    // 5. CONFIGURATOR CONTROLS, VIDEO MODES (ITEM 7) & MODULE TOGGLES
     // ==========================================
     function handleBrandChange() {
       const val = document.getElementById("brand-persona").value;
@@ -1111,30 +1241,61 @@
       }
     }
 
+    // Item 7: Video Duration (20s / 30s) & Clip Mode (4x4, 1, 2, 3)
     function handleVideoLengthChange() {
-      const len = document.getElementById("video-length").value;
-      const box = document.getElementById("subclip-selector-box");
-      if (len === "short") {
-        box.classList.remove("hidden");
-      } else {
-        box.classList.add("hidden");
-      }
+      state.videoDuration = document.getElementById("video-length").value; // "20s" or "30s"
+      updateVideoDurationLabels();
       updateKpiSummary();
     }
 
-    function selectSubClipCount(count) {
-      state.subClipCount = count;
-      document.querySelectorAll(".subclip-btn").forEach(btn => {
-        if (Number(btn.dataset.subclips) === count) {
-          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-semibold bg-purple-600/40 border border-purple-400 text-white cursor-pointer";
+    function selectVideoClipMode(mode) {
+      state.videoClipMode = mode; // "4x4" | "1" | "2" | "3"
+      document.querySelectorAll(".clipmode-btn").forEach(btn => {
+        if (btn.dataset.clipmode === mode) {
+          btn.className = "clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-purple-600/45 border border-purple-400 text-white cursor-pointer";
         } else {
-          btn.className = "subclip-btn py-1.5 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer";
+          btn.className = "clipmode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer";
         }
       });
-      const perClip = Math.round(25 / count);
-      document.getElementById("subclip-duration-hint").textContent = `${count} คลิป (~${perClip} วิ/คลิป)`;
+      updateVideoDurationLabels();
       updateKpiSummary();
-      showToast(`เลือกแบ่งวิดีโอสั้นออกเป็น ${count} คลิปย่อย`, "✂️");
+      showToast(`ตั้งค่ารูปแบบวิดีโอ: ${getVideoConfigSummary().label}`, "🎬");
+    }
+
+    function updateVideoDurationLabels() {
+      const totalSec = state.videoDuration === "30s" ? 30 : 20;
+      document.querySelectorAll(".vlen-label").forEach(el => el.textContent = totalSec);
+      document.querySelectorAll(".vlen-half").forEach(el => el.textContent = Math.round(totalSec / 2));
+      document.querySelectorAll(".vlen-third").forEach(el => el.textContent = totalSec === 30 ? "10" : "6-7");
+
+      const cfg = getVideoConfigSummary();
+      const hint = document.getElementById("subclip-duration-hint");
+      if (hint) hint.textContent = cfg.shortHint;
+      const sub = document.getElementById("video-workspace-subtitle");
+      if (sub) sub.textContent = `โครงสร้างปัจจุบัน: ${cfg.label}`;
+    }
+
+    function getVideoConfigSummary() {
+      const totalSec = state.videoDuration === "30s" ? 30 : 20;
+      const durText = totalSec === 30 ? "ความยาว 30 วินาที" : "สั้น ยาว 20 วินาที";
+      if (state.videoClipMode === "4x4") {
+        return {
+          totalSec,
+          clipCount: 4,
+          clipDurationText: "4 วินาที/คลิป",
+          shortHint: "4 วินาที × 4 คลิป",
+          label: `${durText} • ตัวเลือก 4 วินาที × 4 คลิป`
+        };
+      }
+      const count = Number(state.videoClipMode);
+      const perClip = Math.round(totalSec / count);
+      return {
+        totalSec,
+        clipCount: count,
+        clipDurationText: `~${perClip} วินาที/คลิป`,
+        shortHint: `${count} คลิป (~${perClip} วิ/คลิป)`,
+        label: `${durText} • แบ่ง ${count} คลิป (~${perClip} วินาที/คลิป)`
+      };
     }
 
     function toggleVoiceoverControls() {
@@ -1157,8 +1318,9 @@
     function updateKpiSummary() {
       const artCount = state.modules.article ? 1 : 0;
       const imgCount = state.modules.image ? (state.data.images?.length || 3) : 0;
-      const vidCount = state.modules.video ? state.subClipCount : 0;
-      const socCount = state.platforms.length;
+      const vCfg = getVideoConfigSummary();
+      const vidCount = state.modules.video ? vCfg.clipCount : 0;
+      const socCount = state.platforms.length + 1; // +1 pinned comment
       const total = artCount + imgCount + vidCount + socCount;
 
       document.getElementById("kpi-assets").textContent = `${total} รายการ`;
@@ -1168,22 +1330,20 @@
 
       const voiceName = document.getElementById("voice-persona")?.value || "Kore";
       if (state.modules.video) {
-        document.getElementById("kpi-video").textContent = `${vidCount} คลิปย่อย`;
-        document.getElementById("kpi-video-sub").textContent = state.modules.voiceover
-          ? `เปิดเสียงพูดไทย (${voiceName})`
-          : "ปิดเสียงพูด (Visual Only)";
+        document.getElementById("kpi-video").textContent = `${vidCount} คลิป (${vCfg.shortHint})`;
+        document.getElementById("kpi-video-sub").textContent = `${vCfg.totalSec}s • เสียง ${state.modules.voiceover ? voiceName : "ปิดเสียง"}`;
       } else {
         document.getElementById("kpi-video").textContent = "ปิดใช้งาน";
-        document.getElementById("kpi-video-sub").textContent = "เปิดสวิตช์ได้ตลอดเวลา";
+        document.getElementById("kpi-video-sub").textContent = "คลิกเพื่อเปิดใช้งาน";
       }
 
       const refs = (state.refImages.product ? 1 : 0) + (state.refImages.model ? 1 : 0);
-      document.getElementById("kpi-refs").textContent = `${refs} ภาพ`;
-      document.getElementById("kpi-refs-sub").textContent = refs === 2
-        ? "ล็อกครบทั้งสินค้า + นางแบบ"
-        : refs === 1
-          ? (state.refImages.product ? "ล็อกภาพสินค้าแล้ว" : "ล็อกภาพนางแบบแล้ว")
-          : "ยังไม่ได้อัปโหลดภาพอ้างอิง";
+      const folderCount = state.imageFolder.length;
+      document.getElementById("kpi-refs").textContent = `${refs} ภาพอ้างอิง`;
+      document.getElementById("kpi-refs-sub").textContent = `โฟลเดอร์เก็บภาพที่สร้างแล้ว: ${folderCount} ภาพ`;
+      document.getElementById("badge-tab-folder").textContent = folderCount;
+      const inlineFolder = document.getElementById("inline-folder-count");
+      if (inlineFolder) inlineFolder.textContent = folderCount;
 
       document.getElementById("kpi-library").textContent = `${state.library.length} แคมเปญ`;
     }
@@ -1200,11 +1360,12 @@
         document.getElementById("affiliate-link").value = "https://s.shopee.co.th/primelife-oukeya";
         document.getElementById("image-headline").value = "เบลอรูขุมขนเนียนกริบ ผิวเป๊ะทั้งวัน";
       }
+      syncShopeeLinkFromComment(document.getElementById("affiliate-link").value);
       showToast("โหลดข้อมูลตัวอย่างเรียบร้อย กดสร้างคอนเทนต์ได้เลย", "✨");
     }
 
     // ==========================================
-    // 5. TAB NAVIGATION & RENDERING
+    // 6. TAB NAVIGATION & RENDERING
     // ==========================================
     function switchTab(tabName) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
@@ -1215,14 +1376,18 @@
         btn.classList.add("text-slate-300");
       });
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.classList.add("tab-active");
-      activeBtn.classList.remove("text-slate-300");
+      if (activeBtn) {
+        activeBtn.classList.add("tab-active");
+        activeBtn.classList.remove("text-slate-300");
+      }
     }
 
     function renderAllOutputs() {
       renderArticle();
       renderStillImages();
+      renderImageFolder();
       renderVideoScript();
+      renderPinnedComment();
       renderSocialPlatforms();
       renderLibraryList();
       updateKpiSummary();
@@ -1270,22 +1435,36 @@
       copyToClipboard(text, "คัดลอกเนื้อหาบทความเรียบร้อยแล้ว");
     }
 
-    // --- Render Article Illustrations (Free Flux + Vision DNA) ---
+    // --- Render Article Illustrations (Exact Aspect Ratio Box - Item 4) ---
+    function getAspectPreviewStyle(ratio) {
+      if (ratio === "1:1") return "aspect-square max-w-[340px] mx-auto";
+      if (ratio === "4:3") return "aspect-[4/3] max-w-[380px] mx-auto";
+      if (ratio === "3:4") return "aspect-[3/4] max-w-[280px] mx-auto";
+      if (ratio === "9:16") return "aspect-[9/16] max-w-[240px] mx-auto";
+      return "aspect-video w-full";
+    }
+
     function renderStillImages() {
       const grid = document.getElementById("still-images-grid");
       const images = state.data.images || [];
+      const selectedRatio = document.getElementById("image-ratio")?.value || "1:1";
+      const dims = getDimensionsForRatio(selectedRatio);
+
       if (!images.length) {
         grid.innerHTML = `<p class="text-xs text-slate-400 col-span-2 text-center py-8">ยังไม่มีรายการภาพประกอบบทความ กด "➕ เพิ่มภาพประกอบ" หรือกดสร้างคอนเทนต์ด้านซ้ายได้เลย</p>`;
         return;
       }
 
-      grid.innerHTML = images.map((img, idx) => `
+      grid.innerHTML = images.map((img, idx) => {
+        const displayRatio = img.generatedRatio || selectedRatio;
+        const boxClass = getAspectPreviewStyle(displayRatio);
+        return `
         <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-slate-700/60">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(img.platformTag || "Article Illustration")}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">📐 สัดส่วน ${escapeHtml(displayRatio)} (${dims.width}×${dims.height})</span>
                   ${img.renderEngine ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/35">⚡ ${escapeHtml(img.renderEngine)}</span>` : ""}
                   ${img.articleSection ? `<span class="px-2 py-0.5 text-[10px] rounded-md bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">${escapeHtml(img.articleSection)}</span>` : ""}
                 </div>
@@ -1300,33 +1479,35 @@
               </div>
             ` : ""}
 
-            <!-- Image Preview Box -->
-            <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video flex items-center justify-center">
-              ${img.generatedUrl
-                ? `<img src="${img.generatedUrl}" alt="${escapeHtml(img.title)}" class="w-full h-full object-contain" />`
-                : `<div class="p-4 text-center space-y-1.5">
-                    <div class="text-2xl">📸</div>
-                    <p class="text-xs font-semibold text-indigo-200">"${escapeHtml(img.headline || img.title)}"</p>
-                    <p class="text-[10px] text-slate-400">พร้อมเรนเดอร์ภาพถ่ายจริงฟรี 100% ด้วย Free Flux + Vision DNA</p>
-                   </div>`
-              }
-              ${img.isGenerating
-                ? `<div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-4 text-center">
-                    <div class="w-7 h-7 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
-                    <span class="text-xs text-emerald-300 font-medium">${escapeHtml(img.statusText || "กำลังเรนเดอร์ภาพถ่ายจริงด้วย Free Flux AI...")}</span>
-                   </div>`
-                : ""
-              }
+            <!-- Strict Aspect Ratio Preview Frame -->
+            <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+              <div class="relative rounded-lg overflow-hidden bg-slate-900 ${boxClass} flex items-center justify-center">
+                ${img.generatedUrl
+                  ? `<img src="${img.generatedUrl}" alt="${escapeHtml(img.title)}" class="w-full h-full object-cover" />`
+                  : `<div class="p-4 text-center space-y-1.5">
+                      <div class="text-2xl">📐</div>
+                      <p class="text-xs font-semibold text-indigo-200">กรอบภาพ ${escapeHtml(selectedRatio)} (${dims.width}×${dims.height} px)</p>
+                      <p class="text-[10px] text-slate-400">"${escapeHtml(img.headline || img.title)}"</p>
+                     </div>`
+                }
+                ${img.isGenerating
+                  ? `<div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-4 text-center">
+                      <div class="w-7 h-7 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
+                      <span class="text-xs text-emerald-300 font-medium">${escapeHtml(img.statusText || "กำลังเรนเดอร์ภาพ...")}</span>
+                     </div>`
+                  : ""
+                }
+              </div>
             </div>
 
             <!-- Editable AI Image Prompt Box -->
             <div class="bg-slate-950/75 rounded-xl p-2.5 border border-slate-700/80 space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-semibold text-emerald-300 flex items-center gap-1">
-                  ✏️ Flux Photorealistic Prompt (แก้ไขได้โดยตรง)
+                  ✏️ AI Image Prompt (แก้ไขได้โดยตรง)
                 </span>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="syncPromptWithArticleContext(${idx})" class="text-[10px] text-amber-300 hover:underline cursor-pointer">🔄 ซิงก์บริบทบทความ</button>
+                  <button type="button" onclick="syncPromptWithArticleContext(${idx})" class="text-[10px] text-amber-300 hover:underline cursor-pointer">🔄 ซิงก์บริบท</button>
                   <button type="button" onclick="copyToClipboard(state.data.images[${idx}].prompt, 'คัดลอก Image Prompt แล้ว')" class="text-[10px] text-indigo-300 hover:underline cursor-pointer">📋 คัดลอก</button>
                 </div>
               </div>
@@ -1342,15 +1523,16 @@
 
           <div class="flex items-center gap-2 pt-1">
             <button type="button" onclick="generateSingleStillImage(${idx}, true)" ${img.isGenerating ? "disabled" : ""} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600/85 hover:bg-emerald-500 text-white transition cursor-pointer">
-              ${img.generatedUrl ? "🔄 สุ่มมุมภาพใหม่ (New Seed)" : "✨ เจนภาพถ่ายจริง (Free Flux)"}
+              ${img.generatedUrl ? "🔄 สร้างภาพใหม่ (" + selectedRatio + ")" : "✨ เจนภาพประกอบ (" + selectedRatio + ")"}
             </button>
             ${img.generatedUrl
-              ? `<button type="button" onclick="downloadGeneratedImage(${idx})" class="py-2 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">⬇️ PNG</button>`
+              ? `<button type="button" onclick="downloadDataUrlFile(state.data.images[${idx}].generatedUrl, 'primelife-img-${idx + 1}-${displayRatio.replace(':','x')}.png')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">⬇️ PNG</button>`
               : ""
             }
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function updateImagePromptText(idx, newPrompt) {
@@ -1366,9 +1548,9 @@
       const details = document.getElementById("details-input").value.trim();
       const ratio = document.getElementById("image-ratio").value;
       const envStyle = document.getElementById("image-style").value;
-      item.prompt = `Photorealistic editorial article photography (${ratio}) in ${envStyle} setting, directly illustrating "${topic}" (${details}). Scene focus: ${item.title}. Realistic natural environment, warm directional daylight, Sony A7R V 35mm f/1.8 lens depth of field, magazine editorial quality, no text overlay.`;
+      item.prompt = `Photorealistic editorial article photography, strict ${ratio} aspect ratio composition in ${envStyle} setting, directly illustrating "${topic}" (${details}). Scene focus: ${item.title}. Realistic natural environment, warm directional daylight, Sony A7R V 35mm f/1.8 lens, magazine editorial quality, no text overlay.`;
       renderStillImages();
-      showToast(`อัปเดต Prompt ภาพที่ ${idx + 1} ให้เข้ากับบริบทบทความล่าสุดแล้ว`, "🔄");
+      showToast(`อัปเดต Prompt ภาพที่ ${idx + 1} (${ratio}) เรียบร้อยแล้ว`, "🔄");
     }
 
     function addCustomArticleImageCard() {
@@ -1380,10 +1562,10 @@
         title: `ภาพประกอบบทความเพิ่มเติม #${nextNum}`,
         articleSection: "ประกอบเนื้อหาเพิ่มเติมในบทความ",
         contextEnv: `สิ่งแวดล้อมและบรรยากาศที่สอดคล้องกับหัวข้อ ${topic}`,
-        platformTag: `Article Visual (${ratio})`,
         headline: document.getElementById("image-headline").value.trim() || topic,
-        prompt: `Photorealistic editorial lifestyle photography (${ratio}) illustrating "${topic}" in a realistic, warm natural environment matching the article context, natural daylight, 35mm lens, authentic commercial editorial aesthetic, no text.`,
+        prompt: `Photorealistic editorial lifestyle photography, strict ${ratio} aspect ratio composition illustrating "${topic}" in a realistic, warm natural environment matching the article context, natural daylight, 35mm lens, authentic commercial editorial aesthetic, no text.`,
         generatedUrl: null,
+        generatedRatio: null,
         renderEngine: null,
         seed: Math.floor(Math.random() * 900000) + 100000,
         isGenerating: false
@@ -1400,23 +1582,260 @@
       showToast("ลบการ์ดภาพประกอบแล้ว", "🗑️");
     }
 
-    async function downloadGeneratedImage(idx) {
-      const item = state.data.images[idx];
-      if (!item || !item.generatedUrl) return;
+    // ==========================================
+    // 7. GENERATED IMAGES FOLDER / GALLERY (ITEM 5)
+    // ==========================================
+    function loadImageFolderFromStorage() {
       try {
-        const a = document.createElement("a");
-        a.href = item.generatedUrl;
-        a.download = `primelife-article-photo-${idx + 1}.png`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast(`กำลังดาวน์โหลดภาพที่ ${idx + 1} (.PNG)`, "⬇️");
+        const raw = localStorage.getItem(STORAGE_KEY_FOLDER);
+        if (raw) {
+          state.imageFolder = JSON.parse(raw);
+        }
       } catch (e) {
-        window.open(item.generatedUrl, "_blank");
+        state.imageFolder = [];
       }
     }
 
-    // --- Render Video Script + Sub-Clips + Voiceover + Veo Render ---
+    function saveImageToFolder(entry) {
+      state.imageFolder.unshift(entry);
+      if (state.imageFolder.length > 30) state.imageFolder.pop();
+      try {
+        localStorage.setItem(STORAGE_KEY_FOLDER, JSON.stringify(state.imageFolder));
+      } catch (e) {
+        // If localStorage quota is exceeded by large PNGs, keep latest 10 in storage
+        try {
+          state.imageFolder = state.imageFolder.slice(0, 10);
+          localStorage.setItem(STORAGE_KEY_FOLDER, JSON.stringify(state.imageFolder));
+        } catch (err2) {}
+      }
+      renderImageFolder();
+      updateKpiSummary();
+    }
+
+    function renderImageFolder() {
+      const grid = document.getElementById("image-folder-grid");
+      const filterSelect = document.getElementById("folder-filter-select");
+      if (!grid || !filterSelect) return;
+
+      // Populate folder names dynamically
+      const currentFilter = filterSelect.value || "all";
+      const folderNames = [...new Set(state.imageFolder.map(item => item.folderName))];
+      filterSelect.innerHTML = `<option value="all">📂 ทุกโฟลเดอร์ (${state.imageFolder.length} ภาพ)</option>` +
+        folderNames.map(fn => `<option value="${escapeHtml(fn)}" ${fn === currentFilter ? "selected" : ""}>📁 ${escapeHtml(fn)}</option>`).join("");
+
+      const filtered = currentFilter === "all"
+        ? state.imageFolder
+        : state.imageFolder.filter(item => item.folderName === currentFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-slate-900/40 rounded-2xl border border-dashed border-slate-700 space-y-2">
+            <div class="text-4xl">📁</div>
+            <h4 class="text-sm font-bold text-white">ยังไม่มีภาพในโฟลเดอร์นี้</h4>
+            <p class="text-xs text-slate-400">เมื่อคุณกดสร้างภาพในแท็บ "2. ภาพประกอบบทความ" ภาพทุกใบจะถูกจัดเก็บเข้าโฟลเดอร์นี้อัตโนมัติค่ะ</p>
+            <button type="button" onclick="switchTab('images')" class="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
+              🎨 ไปที่หน้าสร้างภาพประกอบ
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <div class="glass-subcard rounded-2xl p-3 flex flex-col justify-between space-y-2.5 border border-slate-700/70">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-1 text-[10px]">
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 truncate max-w-[160px]">📁 ${escapeHtml(item.folderName)}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">${escapeHtml(item.ratio)}</span>
+            </div>
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+              <img src="${item.dataUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white line-clamp-1">${escapeHtml(item.title)}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.createdAt)} • ${escapeHtml(item.engine)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1">
+            <button type="button" onclick="downloadFolderItem('${item.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white cursor-pointer">
+              ⬇️ ดาวน์โหลด PNG
+            </button>
+            <button type="button" onclick="deleteFolderItem('${item.id}')" class="py-1.5 px-2.5 rounded-lg text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function downloadFolderItem(id) {
+      const item = state.imageFolder.find(x => x.id === id);
+      if (!item) return;
+      downloadDataUrlFile(item.dataUrl, `${item.fileName || "primelife-image"}.png`);
+    }
+
+    function deleteFolderItem(id) {
+      state.imageFolder = state.imageFolder.filter(x => x.id !== id);
+      try {
+        localStorage.setItem(STORAGE_KEY_FOLDER, JSON.stringify(state.imageFolder));
+      } catch (e) {}
+      renderImageFolder();
+      updateKpiSummary();
+      showToast("ลบภาพออกจากโฟลเดอร์แล้ว", "🗑️");
+    }
+
+    function clearImageFolder() {
+      state.imageFolder = [];
+      try {
+        localStorage.removeItem(STORAGE_KEY_FOLDER);
+      } catch (e) {}
+      renderImageFolder();
+      updateKpiSummary();
+      showToast("ล้างข้อมูลในโฟลเดอร์ภาพเรียบร้อยแล้ว", "🗑️");
+    }
+
+    function downloadAllFolderImages() {
+      if (!state.imageFolder.length) {
+        showToast("ยังไม่มีภาพในโฟลเดอร์สำหรับดาวน์โหลด", "⚠️");
+        return;
+      }
+      state.imageFolder.forEach((item, i) => {
+        setTimeout(() => {
+          downloadDataUrlFile(item.dataUrl, `${item.fileName || "primelife-img-" + (i + 1)}.png`);
+        }, i * 350);
+      });
+      showToast(`กำลังดาวน์โหลดภาพทั้งหมด ${state.imageFolder.length} ไฟล์...`, "⬇️");
+    }
+
+    // --- Render Pinned Comment (Item 3) & 5-Platform Social Captions WITHOUT Shopee Links (Item 2) ---
+    function renderPinnedComment() {
+      const pc = state.data.pinnedComment || { text: "", link: "" };
+      const txtEl = document.getElementById("pinned-comment-text");
+      const linkEl = document.getElementById("pinned-comment-link");
+      if (txtEl) txtEl.value = pc.text || "";
+      if (linkEl) linkEl.value = pc.link || document.getElementById("affiliate-link").value.trim();
+    }
+
+    function syncShopeeLinkFromComment(newLink) {
+      state.data.pinnedComment.link = newLink;
+      const mainLinkInput = document.getElementById("affiliate-link");
+      if (mainLinkInput) mainLinkInput.value = newLink;
+    }
+
+    function copyPinnedComment() {
+      const text = (document.getElementById("pinned-comment-text")?.value || "").trim();
+      const link = (document.getElementById("pinned-comment-link")?.value || "").trim();
+      const combined = link ? `${text}\n${link}` : text;
+      copyToClipboard(combined, "คัดลอกโพสคอมเมนต์ปักหมุด + ลิงก์ Shopee เรียบร้อยแล้ว");
+    }
+
+    async function regeneratePinnedCommentOnly() {
+      const apiKey = getGeminiApiKey();
+      const topic = document.getElementById("topic-input").value.trim();
+      const link = document.getElementById("pinned-comment-link").value.trim() || document.getElementById("affiliate-link").value.trim();
+      if (!apiKey) {
+        openApiModal();
+        showToast("กรุณาใส่ Gemini API Key ก่อนให้ AI สร้างคำคอมเมนต์", "🔑");
+        return;
+      }
+      showToast("กำลังให้ AI สร้างแคปชั่นคอมเมนต์สั้นพร้อมลิงก์ Shopee...", "🤖");
+      try {
+        const particleRule = state.particle === "ไม่ระบุ" ? "สุภาพเป็นธรรมชาติ" : `ลงท้ายด้วยคำว่า "${state.particle}"`;
+        const { result } = await callGeminiWithFallback(apiKey, {
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `เขียนข้อความสำหรับโพสคอมเมนต์ปักหมุดใต้โพสต์ Facebook/TikTok/IG สั้นกระชับ น่ากดคลิก 1-2 บรรทัด (ไม่ใส่ URL ในข้อความนี้ เพราะระบบจะต่อท้ายลิงก์ให้เอง) สำหรับสินค้า/หัวข้อ: "${topic}" ใช้โทนภาษา${particleRule}`
+            }]
+          }],
+          generationConfig: { temperature: 0.8 }
+        });
+        const newComment = result.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (newComment) {
+          state.data.pinnedComment = { text: newComment.replace(/https?:\/\/\S+/gi, "").trim(), link };
+          renderPinnedComment();
+          showToast("อัปเดตข้อความคอมเมนต์ปักหมุดเรียบร้อยแล้ว!", "✅");
+        }
+      } catch (e) {
+        showToast(`ไม่สามารถสร้างคำคอมเมนต์ใหม่ได้: ${e.message}`, "❌");
+      }
+    }
+
+    function stripUrls(str) {
+      if (!str) return "";
+      return str.replace(/https?:\/\/\S+/gi, "").replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    function renderSocialPlatforms() {
+      const grid = document.getElementById("social-platforms-grid");
+      const social = state.data.social || {};
+      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
+
+      grid.innerHTML = keys.map(key => {
+        const item = social[key];
+        if (!item) return "";
+        // Ensure zero Shopee/external URLs in main caption (Item 2)
+        const cleanCaption = stripUrls(item.caption);
+        const fullPost = `${item.hook}\n\n${cleanCaption}\n\n${item.hashtags}`;
+        return `
+          <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-slate-700/60">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-white">${escapeHtml(item.name)}</h4>
+                  <span class="text-[10px] text-indigo-300">${escapeHtml(item.badge)}</span>
+                </div>
+                <span class="text-[10px] text-slate-400">${fullPost.length} ตัวอักษร</span>
+              </div>
+
+              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2 text-xs">
+                <p class="font-bold text-amber-300">${escapeHtml(item.hook)}</p>
+                <p class="text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(cleanCaption)}</p>
+                <p class="text-indigo-300 font-medium">${escapeHtml(item.hashtags)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="copyPlatformFull('${key}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 cursor-pointer">
+                📋 คัดลอกแคปชั่น + แฮชแท็ก
+              </button>
+              <button type="button" onclick="copyPlatformHashtags('${key}')" class="py-2 px-3 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+                # แฮชแท็ก
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyPlatformFull(key) {
+      const item = state.data.social[key];
+      if (!item) return;
+      const cleanCaption = stripUrls(item.caption);
+      copyToClipboard(`${item.hook}\n\n${cleanCaption}\n\n${item.hashtags}`, `คัดลอกแคปชั่น ${item.name} (ไม่มีลิงก์) แล้ว`);
+    }
+
+    function copyPlatformHashtags(key) {
+      const item = state.data.social[key];
+      if (!item) return;
+      copyToClipboard(item.hashtags, `คัดลอกแฮชแท็ก ${item.name} แล้ว`);
+    }
+
+    function copyAllPlatformsBundle() {
+      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
+      const platformsText = keys.map(k => {
+        const item = state.data.social[k];
+        return `=== ${item.name} ===\n${item.hook}\n\n${stripUrls(item.caption)}\n\n${item.hashtags}`;
+      }).join("\n\n----------------------------------------\n\n");
+
+      const pcText = (document.getElementById("pinned-comment-text")?.value || "").trim();
+      const pcLink = (document.getElementById("pinned-comment-link")?.value || "").trim();
+      const commentSection = `\n\n========================================\n💬 โพสคอมเมนต์ปักหมุด (Pinned Comment):\n${pcText}\n${pcLink}`;
+
+      copyToClipboard(platformsText + commentSection, "คัดลอกแคปชั่น 5 แพลตฟอร์ม + คอมเมนต์ปักหมุดเรียบร้อย");
+    }
+
+    // --- Render Video Script ---
     function renderVideoScript() {
       const container = document.getElementById("video-scenes-container");
       const scenes = state.data.scenes || [];
@@ -1515,70 +1934,8 @@
       copyToClipboard(full, "คัดลอกบทพูดรวมทุกซีนเรียบร้อยแล้ว");
     }
 
-    // --- Render 5-Platform Social Captions ---
-    function renderSocialPlatforms() {
-      const grid = document.getElementById("social-platforms-grid");
-      const social = state.data.social || {};
-      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
-
-      grid.innerHTML = keys.map(key => {
-        const item = social[key];
-        if (!item) return "";
-        const fullPost = `${item.hook}\n\n${item.caption}\n\n${item.hashtags}`;
-        return `
-          <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-slate-700/60">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h4 class="text-sm font-bold text-white">${escapeHtml(item.name)}</h4>
-                  <span class="text-[10px] text-indigo-300">${escapeHtml(item.badge)}</span>
-                </div>
-                <span class="text-[10px] text-slate-400">${fullPost.length} ตัวอักษร</span>
-              </div>
-
-              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2 text-xs">
-                <p class="font-bold text-amber-300">${escapeHtml(item.hook)}</p>
-                <p class="text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(item.caption)}</p>
-                <p class="text-indigo-300 font-medium">${escapeHtml(item.hashtags)}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" onclick="copyPlatformFull('${key}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 cursor-pointer">
-                📋 คัดลอกโพสต์ + แฮชแท็ก
-              </button>
-              <button type="button" onclick="copyPlatformHashtags('${key}')" class="py-2 px-3 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
-                # แฮชแท็ก
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function copyPlatformFull(key) {
-      const item = state.data.social[key];
-      if (!item) return;
-      copyToClipboard(`${item.hook}\n\n${item.caption}\n\n${item.hashtags}`, `คัดลอกแคปชั่น ${item.name} แล้ว`);
-    }
-
-    function copyPlatformHashtags(key) {
-      const item = state.data.social[key];
-      if (!item) return;
-      copyToClipboard(item.hashtags, `คัดลอกแฮชแท็ก ${item.name} แล้ว`);
-    }
-
-    function copyAllPlatformsBundle() {
-      const keys = ["web", "facebook", "instagram", "tiktok", "shopee"].filter(k => state.platforms.includes(k));
-      const bundle = keys.map(k => {
-        const item = state.data.social[k];
-        return `=== ${item.name} ===\n${item.hook}\n\n${item.caption}\n\n${item.hashtags}`;
-      }).join("\n\n----------------------------------------\n\n");
-      copyToClipboard(bundle, "คัดลอกแคปชั่นครบทุกแพลตฟอร์มที่เลือกเรียบร้อย");
-    }
-
     // ==========================================
-    // 6. GEMINI AI AUTO-DISCOVERY & END-TO-END GENERATION
+    // 8. GEMINI AI AUTO-DISCOVERY & FULL AI GENERATION (ITEMS 2, 3, 6, 7)
     // ==========================================
     async function resolveWorkingModels(apiKey) {
       const preferred = [
@@ -1602,9 +1959,7 @@
             return [...ordered, ...rest];
           }
         }
-      } catch (e) {
-        console.warn("Model list lookup failed, using fallback list:", e);
-      }
+      } catch (e) {}
       return preferred;
     }
 
@@ -1669,7 +2024,7 @@
 
       const btn = document.getElementById("generate-all-btn");
       btn.disabled = true;
-      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> กำลังประมวลผลครบวงจรด้วย Gemini AI...`;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> กำลังสร้างทั้งหมดด้วย AI (บทความ • ภาพ • คลิป • แคปชั่น • คอมเมนต์)...`;
 
       if (state.refImages.product && !state.refImages.product.visionDna) {
         await extractVisionDnaForRef("product");
@@ -1680,36 +2035,35 @@
 
       const brandName = getActiveBrandName();
       const details = document.getElementById("details-input").value.trim();
-      const affLink = document.getElementById("affiliate-link").value.trim();
+      const shopeeLink = document.getElementById("affiliate-link").value.trim() || "https://s.shopee.co.th/";
       const articleLen = document.getElementById("article-length").value;
+      const aiAllCopy = document.getElementById("toggle-ai-all-copy").checked;
       const imageRatio = document.getElementById("image-ratio").value;
       const imageCount = Number(document.getElementById("image-count").value);
       const imageStyle = document.getElementById("image-style").value;
       const imageHeadline = document.getElementById("image-headline").value.trim();
-      const videoLen = document.getElementById("video-length").value;
       const videoRatio = document.getElementById("video-ratio").value;
-      const subClips = videoLen === "short" ? state.subClipCount : 4;
+      const vCfg = getVideoConfigSummary();
       const voicePersona = document.getElementById("voice-persona").value;
       const particleRule = state.particle === "ไม่ระบุ"
         ? "ใช้ภาษาสุภาพเป็นธรรมชาติ ไม่ต้องใส่คำลงท้าย ค่ะ/ครับ"
         : `ลงท้ายประโยคภาษาไทยอย่างสุภาพด้วยคำว่า "${state.particle}" อย่างสม่ำเสมอ`;
 
       const refDescription = [
-        state.refImages.product ? `PRODUCT REFERENCE VISUAL DNA: ${state.refImages.product.visionDna || "Exact product bottle/packaging shown in attached image."} Weave this exact product appearance into every article illustration and video prompt.` : "",
-        state.refImages.model ? `MODEL/PRESENTER REFERENCE VISUAL DNA: ${state.refImages.model.visionDna || "Exact Thai presenter shown in attached image."} Weave this exact presenter's facial features, hair, and outfit into every article illustration and video prompt.` : ""
+        state.refImages.product ? `PRODUCT REFERENCE VISUAL DNA: ${state.refImages.product.visionDna || "Exact product bottle/packaging shown in attached image."}` : "",
+        state.refImages.model ? `MODEL/PRESENTER REFERENCE VISUAL DNA: ${state.refImages.model.visionDna || "Exact Thai presenter shown in attached image."}` : ""
       ].filter(Boolean).join("\n");
 
       const systemPrompt = `You are PrimeLife OmniStudio AI, an expert Thai content strategist, SEO copywriter, editorial art director, and AI video prompt architect for brand "${brandName}".
 Generate a complete JSON package in valid JSON format only (no markdown fences).
-Rules:
-- Language: Natural, engaging Thai for article, articleSection, contextEnv, voiceover, and social captions; hyper-detailed photorealistic English prompts optimized for Flux Photorealism and Veo.
-- Tone & Ending: ${particleRule}
-- Affiliate Link to weave naturally into Web/Facebook/Shopee CTAs: ${affLink || "ลิงก์ในคอมเมนต์ / ตะกร้าสินค้า"}
-- Reference Visuals Consistency:\n${refDescription || "Use realistic, authentic Thai editorial photography and clean product styling."}
-- Article enabled: ${state.modules.article} (length: ${articleLen}).
-- Article Illustrations enabled: ${state.modules.image} (generate ${imageCount} photorealistic editorial illustration concepts that DIRECTLY illustrate specific sections, environments, and contexts of the generated article! Aspect ratio ${imageRatio}, environment style "${imageStyle}", Thai headline theme "${imageHeadline}"). Specify camera lens, lighting, textures, and "no text overlay" in each English prompt.
-- Video enabled: ${state.modules.video} (length: ${videoLen}, aspect ratio ${videoRatio}, split into exact ${subClips} sub-clips/scenes).
-- Voiceover in Video enabled: ${state.modules.voiceover} (Voice persona: ${voicePersona}). Every video scene MUST include natural spoken Thai dialogue in "voiceover" matching the clip duration (~6-8 seconds per short sub-clip), and Element 6 (Audio/Dialogue) of the English video prompt MUST explicitly specify Thai lip-sync speaking that exact Thai dialogue.
+CRITICAL RULES:
+1. Language & Tone: Natural, engaging Thai for article, pinnedComment, social captions, and voiceover. ${particleRule}
+2. STRICT NO-LINK RULE IN CAPTIONS: Do NOT include ANY URLs, http/https links, or Shopee links inside ANY of the 5 social platform captions ("web", "facebook", "instagram", "tiktok", "shopee")! Instead, naturally invite readers to check the pinned comment below.
+3. PINNED COMMENT ("pinnedComment"): Generate a short, high-converting Thai pinned comment ("text") of 1-2 lines inviting users to click the Shopee link, and place the exact URL "${shopeeLink}" in the "link" field.
+4. Full AI Copy Generation (${aiAllCopy}): Generate complete SEO article, all 5 platform captions, tailored hashtags, and the pinned comment together seamlessly.
+5. Article Illustrations: Generate ${imageCount} editorial illustration concepts matching the article's context & environment, explicitly formatted for aspect ratio "${imageRatio}" (if "1:1", compose as a balanced square 1:1 frame), style "${imageStyle}", Thai headline theme "${imageHeadline}".
+6. Video Structure (${vCfg.label}): Generate exact ${vCfg.clipCount} sub-clips/scenes (${vCfg.clipDurationText} per clip, total duration ${vCfg.totalSec} seconds, aspect ratio ${videoRatio}). Each scene MUST have concise Thai spoken "voiceover" fitting ${vCfg.clipDurationText} and a 6-element English AI video prompt with Thai lip-sync.
+${refDescription ? `7. Visual Consistency:\n${refDescription}` : ""}
 
 Return strictly this JSON schema:
 {
@@ -1723,50 +2077,43 @@ Return strictly this JSON schema:
   "images": [
     {
       "id": "img-1",
-      "title": "string (Thai title describing this article illustration)",
+      "title": "string (Thai)",
       "articleSection": "string (Thai e.g. ประกอบหัวข้อ: ...)",
-      "contextEnv": "string (Thai description of the environment & context matching the article)",
-      "platformTag": "string (e.g. Article Hero Cover (${imageRatio}))",
+      "contextEnv": "string (Thai description of environment & context)",
       "headline": "string (Thai)",
-      "prompt": "string (Photorealistic English Flux prompt rich in article context, camera lens, natural lighting, product/model visual DNA, no text overlay)"
+      "prompt": "string (Photorealistic English prompt strictly composed for ${imageRatio} aspect ratio, natural lighting, no text overlay)"
     }
   ],
   "scenes": [
     {
       "sceneNumber": 1,
-      "timeRange": "string (e.g. 00:00 - 00:08 (คลิปย่อย 1/${subClips}))",
+      "timeRange": "string (e.g. 00:00 - 00:04 (คลิปที่ 1/${vCfg.clipCount} • ${vCfg.clipDurationText}))",
       "title": "string (Thai)",
-      "voiceover": "string (Exact spoken Thai script for this clip)",
-      "prompt": "string (6-Element English AI Video Prompt: Subject, Action, Camera, Environment/Lighting, Style, Audio/Dialogue with Thai lip-sync)"
+      "voiceover": "string (Thai dialogue fitting ${vCfg.clipDurationText})",
+      "prompt": "string (6-Element English AI Video Prompt with ${videoRatio} and Thai lip-sync)"
     }
   ],
+  "pinnedComment": {
+    "text": "string (Short 1-2 line Thai comment CTA without URL)",
+    "link": "${shopeeLink}"
+  },
   "social": {
-    "web": { "name": "Web Page / Blog SEO", "badge": "SEO Excerpt", "hook": "string", "caption": "string", "hashtags": "string" },
-    "facebook": { "name": "Facebook Page / Reels", "badge": "Storytelling + Comment Link", "hook": "string", "caption": "string", "hashtags": "string" },
-    "instagram": { "name": "Instagram Feed / Reels", "badge": "Aesthetic + Saveable", "hook": "string", "caption": "string", "hashtags": "string" },
-    "tiktok": { "name": "TikTok Short Video", "badge": "Hook + Yellow Cart", "hook": "string", "caption": "string", "hashtags": "string" },
-    "shopee": { "name": "Shopee Video / Feed", "badge": "Conversion CTA", "hook": "string", "caption": "string", "hashtags": "string" }
+    "web": { "name": "Web Page / Blog SEO", "badge": "SEO Excerpt (No Link)", "hook": "string", "caption": "string (NO URLs)", "hashtags": "string" },
+    "facebook": { "name": "Facebook Page / Reels", "badge": "Storytelling (No Link)", "hook": "string", "caption": "string (NO URLs)", "hashtags": "string" },
+    "instagram": { "name": "Instagram Feed / Reels", "badge": "Aesthetic + Saveable (No Link)", "hook": "string", "caption": "string (NO URLs)", "hashtags": "string" },
+    "tiktok": { "name": "TikTok Short Video", "badge": "Short Hook (No Link)", "hook": "string", "caption": "string (NO URLs)", "hashtags": "string" },
+    "shopee": { "name": "Shopee Video / Feed", "badge": "Product Review (No URL)", "hook": "string", "caption": "string (NO URLs)", "hashtags": "string" }
   }
 }`;
 
       const userParts = [
-        { text: `Topic/Product: ${topic}\nKey Details & Target Audience: ${details}\nGenerate complete JSON now.` }
+        { text: `Topic/Product: ${topic}\nKey Details: ${details}\nArticle Length: ${articleLen}\nGenerate complete JSON now.` }
       ];
       if (state.refImages.product) {
-        userParts.push({
-          inlineData: {
-            mimeType: state.refImages.product.mimeType,
-            data: state.refImages.product.base64
-          }
-        });
+        userParts.push({ inlineData: { mimeType: state.refImages.product.mimeType, data: state.refImages.product.base64 } });
       }
       if (state.refImages.model) {
-        userParts.push({
-          inlineData: {
-            mimeType: state.refImages.model.mimeType,
-            data: state.refImages.model.base64
-          }
-        });
+        userParts.push({ inlineData: { mimeType: state.refImages.model.mimeType, data: state.refImages.model.base64 } });
       }
 
       try {
@@ -1791,6 +2138,7 @@ Return strictly this JSON schema:
                 articleSection: im.articleSection || `ประกอบบทความส่วนที่ ${i + 1}`,
                 contextEnv: im.contextEnv || "สภาพแวดล้อมและบรรยากาศตามเนื้อหาบทความ",
                 generatedUrl: null,
+                generatedRatio: null,
                 renderEngine: null,
                 seed: Math.floor(Math.random() * 900000) + 100000,
                 isGenerating: false
@@ -1810,32 +2158,68 @@ Return strictly this JSON schema:
               }))
             : [];
         }
+        if (parsed.pinnedComment) {
+          state.data.pinnedComment = {
+            text: stripUrls(parsed.pinnedComment.text),
+            link: parsed.pinnedComment.link || shopeeLink
+          };
+        }
         if (parsed.social) state.data.social = parsed.social;
 
         renderAllOutputs();
         saveCurrentCampaignToLibrary(true);
-        showToast(`สร้างคอนเทนต์ครบวงจรเรียบร้อยแล้ว (${modelName})`, "🎉");
+        showToast(`สร้างทั้งหมดด้วย AI สำเร็จ! (${modelName})`, "🎉");
       } catch (err) {
         console.error("Gemini Generation Error:", err);
         showToast(`เกิดข้อผิดพลาด: ${err.message}`, "❌");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `✨ สร้างคอนเทนต์ครบวงจรด้วย Gemini AI`;
+        btn.innerHTML = `✨ สร้างทั้งหมดด้วย AI (บทความ • ภาพ • คลิป • แคปชั่น • คอมเมนต์)`;
       }
     }
 
     // ==========================================
-    // 7. FREE PHOTOREALISTIC IMAGE ENGINE (FLUX + VISION DNA)
+    // 9. EXACT ASPECT RATIO ENFORCER & IMAGE ENGINE (ITEMS 4 & 5)
     // ==========================================
     function getDimensionsForRatio(ratio) {
       switch (ratio) {
-        case "16:9": return { width: 1280, height: 720 };
-        case "4:3":  return { width: 1152, height: 864 };
-        case "3:4":  return { width: 864, height: 1152 };
-        case "9:16": return { width: 720, height: 1280 };
-        case "1:1":
-        default:     return { width: 1024, height: 1024 };
+        case "1:1":  return { width: 1024, height: 1024, numeric: 1.0 };
+        case "16:9": return { width: 1280, height: 720,  numeric: 16 / 9 };
+        case "4:3":  return { width: 1152, height: 864,  numeric: 4 / 3 };
+        case "3:4":  return { width: 864,  height: 1152, numeric: 3 / 4 };
+        case "9:16": return { width: 720,  height: 1280, numeric: 9 / 16 };
+        default:     return { width: 1024, height: 1024, numeric: 1.0 };
       }
+    }
+
+    // Center-crop / pad any returned image so its pixel aspect ratio matches the exact chosen ratio (e.g. strict 1:1 instead of 9:11)
+    async function enforceExactAspectRatio(imageSrc, ratio) {
+      const { width: targetW, height: targetH, numeric: targetRatio } = getDimensionsForRatio(ratio);
+      const img = await loadImageElement(imageSrc);
+      const srcW = img.naturalWidth || targetW;
+      const srcH = img.naturalHeight || targetH;
+      const srcRatio = srcW / srcH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+
+      let sx = 0, sy = 0, sWidth = srcW, sHeight = srcH;
+      if (Math.abs(srcRatio - targetRatio) > 0.01) {
+        if (srcRatio > targetRatio) {
+          // Image is wider than target -> crop left/right equally
+          sWidth = Math.round(srcH * targetRatio);
+          sx = Math.round((srcW - sWidth) / 2);
+        } else {
+          // Image is taller than target (e.g. 9:11 when 1:1 requested) -> center crop top/bottom
+          sHeight = Math.round(srcW / targetRatio);
+          sy = Math.round((srcH - sHeight) / 2);
+        }
+      }
+
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+      return canvas.toDataURL("image/png");
     }
 
     async function buildVisionConsistentPrompt(item, aspectRatio) {
@@ -1851,81 +2235,70 @@ Return strictly this JSON schema:
       }
 
       const articleTitle = state.data.article?.title || document.getElementById("topic-input").value.trim();
-      const basePrompt = item.prompt.trim();
+      const ratioDirective = aspectRatio === "1:1"
+        ? "Balanced 1:1 square frame composition, centered subject with clean breathing room around edges."
+        : `Balanced ${aspectRatio} frame composition.`;
 
-      const consistencySegments = [
-        basePrompt,
+      return [
+        item.prompt.trim(),
+        ratioDirective,
         prodDna ? `Featuring exact product appearance: ${prodDna}` : "",
         modelDna ? `Featuring exact person/presenter identity: ${modelDna}` : "",
         `Editorial article context: "${articleTitle}".`,
-        `Ultra-realistic commercial editorial photography, natural lighting, authentic textures, sharp focus, 8k resolution, no text overlay, no watermark.`
-      ].filter(Boolean);
-
-      return consistencySegments.join(" ");
+        `Photorealistic commercial editorial photography, crisp sharp focus, natural lighting, no text overlay, no watermark.`
+      ].filter(Boolean).join(" ");
     }
 
-    async function renderWithFreeFluxEngine(promptText, ratio, seed) {
-      const { width, height } = getDimensionsForRatio(ratio);
-      const encodedPrompt = encodeURIComponent(promptText.slice(0, 950));
-      const candidateUrls = [
-        `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&model=flux&seed=${seed}&nologo=true&enhance=false`,
-        `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&model=flux-realism&seed=${seed}&nologo=true`,
-        `https://pollinations.ai/p/${encodedPrompt}?width=${width}&height=${height}&seed=${seed}&nologo=true`
-      ];
-
-      for (const url of candidateUrls) {
-        try {
-          const resp = await fetch(url, { mode: "cors" });
-          if (resp.ok) {
-            const blob = await resp.blob();
-            if (blob && blob.size > 4000 && blob.type.startsWith("image/")) {
-              const dataUrl = await blobToDataUrl(blob);
-              return { url: dataUrl, engine: "Free Flux Photorealism AI" };
-            }
-          }
-        } catch (err) {
-          console.warn("Flux fetch blob fallback to direct image loader:", err.message);
+    async function discoverImageModels(apiKey) {
+      const imagenModels = ["imagen-3.0-generate-002", "imagen-3.0-generate-001", "imagen-3.0-fast-generate-001"];
+      const geminiImageModels = ["gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"];
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const allModels = data.models || [];
+          const foundImagen = allModels
+            .filter(m => (m.supportedGenerationMethods || []).includes("predict") && m.name.includes("imagen"))
+            .map(m => m.name.replace("models/", ""));
+          const foundGeminiImg = allModels
+            .filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("image"))
+            .map(m => m.name.replace("models/", ""));
+          return {
+            imagen: foundImagen.length ? foundImagen : imagenModels,
+            geminiImg: foundGeminiImg.length ? foundGeminiImg : geminiImageModels
+          };
         }
-
-        // Direct <img> load fallback (bypasses strict fetch CORS while still loading the real Flux image)
-        try {
-          const loaded = await new Promise((resolve, reject) => {
-            const testImg = new Image();
-            const timer = setTimeout(() => reject(new Error("Image load timeout")), 25000);
-            testImg.onload = () => {
-              clearTimeout(timer);
-              if (testImg.naturalWidth > 100) resolve(url);
-              else reject(new Error("Invalid image dimensions"));
-            };
-            testImg.onerror = () => {
-              clearTimeout(timer);
-              reject(new Error("Image load error"));
-            };
-            testImg.src = url;
-          });
-          if (loaded) {
-            return { url: loaded, engine: "Free Flux Photorealism AI" };
-          }
-        } catch (imgErr) {
-          console.warn("Flux direct <img> attempt failed:", imgErr.message);
-        }
-      }
-      return null;
-    }
-
-    function blobToDataUrl(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
+      } catch (e) {}
+      return { imagen: imagenModels, geminiImg: geminiImageModels };
     }
 
     async function tryGoogleImageEngines(apiKey, finalPrompt, safeRatio) {
       if (!apiKey) return null;
-      const geminiImageModels = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"];
-      for (const gModel of geminiImageModels) {
+      const { imagen, geminiImg } = await discoverImageModels(apiKey);
+
+      // 1) Try Imagen 3 (:predict) with explicit aspectRatio
+      for (const modelName of imagen) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:predict?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              instances: [{ prompt: finalPrompt }],
+              parameters: { sampleCount: 1, aspectRatio: safeRatio, personGeneration: "allow_adult" }
+            })
+          });
+          const data = await resp.json();
+          const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+          const mime = data.predictions?.[0]?.mimeType || "image/png";
+          if (resp.ok && b64) {
+            return { rawUrl: `data:${mime};base64,${b64}`, engine: `Imagen 3 (${modelName})` };
+          }
+        } catch (e) {}
+      }
+
+      // 2) Try Gemini Native Multimodal Image (:generateContent with imageConfig.aspectRatio + reference images)
+      for (const gModel of geminiImg) {
         try {
           const parts = [{ text: finalPrompt }];
           if (state.refImages.product) {
@@ -1940,20 +2313,50 @@ Return strictly this JSON schema:
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ role: "user", parts }],
-              generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+              generationConfig: {
+                responseModalities: ["IMAGE", "TEXT"],
+                imageConfig: { aspectRatio: safeRatio }
+              }
             })
           });
           const data = await resp.json();
           const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
           if (resp.ok && imgPart) {
             return {
-              url: `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`,
+              rawUrl: `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`,
               engine: `Gemini Image (${gModel})`
             };
           }
         } catch (e) {}
       }
       return null;
+    }
+
+    async function renderWithFreeFluxEngine(promptText, ratio, seed) {
+      const { width, height } = getDimensionsForRatio(ratio);
+      const encodedPrompt = encodeURIComponent(promptText.slice(0, 900));
+      const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&model=flux&seed=${seed}&nologo=true&enhance=false`;
+
+      try {
+        const resp = await fetch(url, { mode: "cors" });
+        if (resp.ok) {
+          const blob = await resp.blob();
+          if (blob && blob.size > 4000 && blob.type.startsWith("image/")) {
+            const dataUrl = await blobToDataUrl(blob);
+            return { rawUrl: dataUrl, engine: "Free Flux AI" };
+          }
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
     }
 
     async function generateSingleStillImage(idx, randomizeSeed = false) {
@@ -1964,46 +2367,54 @@ Return strictly this JSON schema:
         item.seed = Math.floor(Math.random() * 900000) + 100000;
       }
 
-      item.isGenerating = true;
-      item.statusText = "กำลังผสาน Vision DNA & บริบทบทความ...";
-      renderStillImages();
-
+      const aspectRatio = document.getElementById("image-ratio")?.value || "1:1";
+      const enginePref = document.getElementById("image-engine-select")?.value || "google-first";
       const apiKey = getGeminiApiKey();
-      const aspectRatio = document.getElementById("image-ratio")?.value || "16:9";
-      const enginePref = document.getElementById("image-engine-select")?.value || "auto-flux";
+
+      item.isGenerating = true;
+      item.statusText = `กำลังสร้างภาพสัดส่วน ${aspectRatio}...`;
+      renderStillImages();
 
       try {
         const finalPrompt = await buildVisionConsistentPrompt(item, aspectRatio);
+        let resultObj = null;
 
-        // If user explicitly chose Google-first, try Gemini Image first then seamlessly fall back to Free Flux
         if (enginePref === "google-first" && apiKey) {
-          item.statusText = "กำลังลองเชื่อมต่อ Google Gemini Image...";
+          item.statusText = `กำลังเรนเดอร์ภาพ ${aspectRatio} ด้วย Google Imagen 3 / Gemini...`;
           renderStillImages();
-          const gRes = await tryGoogleImageEngines(apiKey, finalPrompt, aspectRatio);
-          if (gRes) {
-            item.generatedUrl = gRes.url;
-            item.renderEngine = gRes.engine;
-            showToast(`สร้างภาพที่ ${idx + 1} ด้วย ${gRes.engine} สำเร็จ!`, "🎨");
-            return;
-          }
+          resultObj = await tryGoogleImageEngines(apiKey, finalPrompt, aspectRatio);
         }
 
-        // Primary Photorealistic Free Engine: Flux + Vision DNA
-        item.statusText = "กำลังสร้างภาพถ่ายจริงด้วย Free Flux AI (ไม่ติดลิมิต 429)...";
-        renderStillImages();
-
-        const fluxRes = await renderWithFreeFluxEngine(finalPrompt, aspectRatio, item.seed);
-        if (fluxRes) {
-          item.generatedUrl = fluxRes.url;
-          item.renderEngine = fluxRes.engine;
-          showToast(`สร้างภาพถ่ายจริงที่ ${idx + 1} ด้วย Free Flux AI สำเร็จ!`, "📸");
-          return;
+        if (!resultObj) {
+          item.statusText = `กำลังเรนเดอร์ภาพ ${aspectRatio} ด้วย Free Flux AI...`;
+          renderStillImages();
+          resultObj = await renderWithFreeFluxEngine(finalPrompt, aspectRatio, item.seed);
         }
 
-        // Last-resort offline fallback only if internet/Flux is unreachable
-        item.generatedUrl = await createStyledCompositeCard(item, idx);
-        item.renderEngine = "Offline Card Fallback";
-        showToast(`ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ภาพชั่วคราว — สร้างการ์ดสำรองให้แล้ว`, "⚠️");
+        if (!resultObj) {
+          const fallbackUrl = await createStyledCompositeCard(item, idx, aspectRatio);
+          resultObj = { rawUrl: fallbackUrl, engine: "Editorial Card Fallback" };
+        }
+
+        // Enforce exact pixel ratio (e.g. exact 1024x1024 for 1:1) and auto-save to Folder (Items 4 & 5)
+        const exactDataUrl = await enforceExactAspectRatio(resultObj.rawUrl, aspectRatio);
+        item.generatedUrl = exactDataUrl;
+        item.generatedRatio = aspectRatio;
+        item.renderEngine = resultObj.engine;
+
+        const folderName = (document.getElementById("topic-input").value.trim() || "PrimeLife Campaign").slice(0, 42);
+        saveImageToFolder({
+          id: `fimg-${Date.now()}-${idx}`,
+          folderName,
+          title: item.title,
+          ratio: aspectRatio,
+          engine: resultObj.engine,
+          dataUrl: exactDataUrl,
+          fileName: `primelife-${aspectRatio.replace(":", "x")}-${idx + 1}`,
+          createdAt: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
+        });
+
+        showToast(`สร้างภาพที่ ${idx + 1} (${aspectRatio}) และบันทึกลงโฟลเดอร์แล้ว!`, "📁");
       } finally {
         item.isGenerating = false;
         item.statusText = "";
@@ -2017,49 +2428,42 @@ Return strictly this JSON schema:
       }
     }
 
-    async function createStyledCompositeCard(item, idx) {
+    async function createStyledCompositeCard(item, idx, ratio = "1:1") {
+      const { width, height } = getDimensionsForRatio(ratio);
       const canvas = document.createElement("canvas");
-      canvas.width = 1280;
-      canvas.height = 720;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+      const grad = ctx.createLinearGradient(0, 0, width, height);
       grad.addColorStop(0, "#0f172a");
       grad.addColorStop(0.5, "#1e1b4b");
       grad.addColorStop(1, "#311042");
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillRect(0, 0, width, height);
 
       if (state.refImages.model) {
         const mImg = await loadImageElement(state.refImages.model.dataUrl);
-        ctx.drawImage(mImg, 740, 60, 320, 440);
+        ctx.drawImage(mImg, width * 0.52, height * 0.1, width * 0.4, height * 0.55);
       }
       if (state.refImages.product) {
         const pImg = await loadImageElement(state.refImages.product.dataUrl);
-        ctx.drawImage(pImg, state.refImages.model ? 980 : 820, 160, 240, 340);
+        ctx.drawImage(pImg, width * 0.65, height * 0.25, width * 0.28, height * 0.42);
       }
 
       ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-      ctx.fillRect(50, 70, 650, 580);
+      ctx.fillRect(40, height * 0.55, width - 80, height * 0.36);
       ctx.strokeStyle = "#818cf8";
       ctx.lineWidth = 3;
-      ctx.strokeRect(50, 70, 650, 580);
+      ctx.strokeRect(40, height * 0.55, width - 80, height * 0.36);
 
       ctx.fillStyle = "#34d399";
       ctx.font = "bold 22px Prompt, sans-serif";
-      ctx.fillText(getActiveBrandName().toUpperCase(), 85, 130);
-
-      ctx.fillStyle = "#a5b4fc";
-      ctx.font = "20px Prompt, sans-serif";
-      ctx.fillText(item.articleSection || "ภาพประกอบบทความ", 85, 175, 580);
+      ctx.fillText(getActiveBrandName().toUpperCase(), 70, height * 0.62);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 36px Prompt, sans-serif";
-      wrapCanvasText(ctx, item.headline || item.title, 85, 245, 580, 48);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "20px Prompt, sans-serif";
-      wrapCanvasText(ctx, item.contextEnv || item.title, 85, 410, 580, 30);
+      ctx.font = "bold 34px Prompt, sans-serif";
+      wrapCanvasText(ctx, item.headline || item.title, 70, height * 0.70, width - 140, 44);
 
       return canvas.toDataURL("image/png");
     }
@@ -2067,6 +2471,7 @@ Return strictly this JSON schema:
     function loadImageElement(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
+        img.crossOrigin = "anonymous";
         img.onload = () => resolve(img);
         img.onerror = reject;
         img.src = src;
@@ -2074,7 +2479,7 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 8. THAI VOICEOVER GENERATION (GEMINI TTS -> WAV)
+    // 10. THAI VOICEOVER GENERATION (GEMINI TTS -> WAV)
     // ==========================================
     async function generateSceneVoiceover(idx) {
       const apiKey = getGeminiApiKey();
@@ -2188,7 +2593,7 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 9. DIRECT GEMINI / VEO VIDEO CLIP RENDER (+ STORYBOARD FALLBACK)
+    // 11. DIRECT GEMINI / VEO VIDEO CLIP RENDER (+ STORYBOARD FALLBACK)
     // ==========================================
     async function generateSingleVideoClip(idx) {
       const apiKey = getGeminiApiKey();
@@ -2234,7 +2639,7 @@ Return strictly this JSON schema:
 
         const startData = await startResp.json();
         if (!startResp.ok || !startData.name) {
-          throw new Error(startData.error?.message || "Veo API requires Vertex/Paid tier — switching to Animated Storyboard Preview");
+          throw new Error(startData.error?.message || "Veo fallback");
         }
 
         let videoUri = null;
@@ -2260,10 +2665,9 @@ Return strictly this JSON schema:
           scene.videoMode = "veo";
           showToast(`เรนเดอร์คลิป Veo ซีนที่ ${idx + 1} สำเร็จแล้ว!`, "🎬");
         } else {
-          throw new Error("Veo render timeout — generating animated storyboard preview");
+          throw new Error("Veo render timeout");
         }
       } catch (err) {
-        console.warn("Veo fallback to Animated Storyboard Clip:", err.message);
         scene.videoUrl = await renderAnimatedStoryboardClip(scene, idx, aspectRatio);
         scene.videoMode = "storyboard";
         showToast(`สร้างคลิป Motion Storyboard ซีนที่ ${idx + 1} พร้อมเสียงพูดเรียบร้อย!`, "🎞️");
@@ -2363,7 +2767,7 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 10. LIBRARY PERSISTENCE & JSON BACKUP
+    // 12. LIBRARY PERSISTENCE & JSON BACKUP
     // ==========================================
     function loadLibraryFromStorage() {
       try {
@@ -2394,6 +2798,7 @@ Return strictly this JSON schema:
           article: state.data.article,
           images: state.data.images.map(({ generatedUrl, ...rest }) => rest),
           scenes: state.data.scenes.map(({ audioUrl, videoUrl, ...rest }) => rest),
+          pinnedComment: state.data.pinnedComment,
           social: state.data.social
         }
       };
@@ -2435,6 +2840,12 @@ Return strictly this JSON schema:
       if (!entry) return;
       document.getElementById("topic-input").value = entry.topic;
       state.data = JSON.parse(JSON.stringify(entry.data));
+      if (!state.data.pinnedComment) {
+        state.data.pinnedComment = {
+          text: "🍒 พิกัดของแท้ กดสั่งซื้อที่ลิงก์นี้ได้เลยนะคะ 👇🛒",
+          link: document.getElementById("affiliate-link").value.trim()
+        };
+      }
       renderAllOutputs();
       switchTab("article");
       showToast("โหลดแคมเปญจากคลังเรียบร้อยแล้ว", "📂");
@@ -2472,8 +2883,19 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 11. UTILITIES (CLIPBOARD, TOAST, ESCAPE)
+    // 13. UTILITIES (DOWNLOAD, CLIPBOARD, TOAST, ESCAPE)
     // ==========================================
+    function downloadDataUrlFile(dataUrl, filename) {
+      if (!dataUrl) return;
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`กำลังดาวน์โหลด ${filename}`, "⬇️");
+    }
+
     function copyToClipboard(text, message = "คัดลอกเรียบร้อย") {
       if (!text) return;
       navigator.clipboard.writeText(text).then(() => {
