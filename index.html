@@ -124,11 +124,11 @@
               PrimeLife OmniStudio AI
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              v4.1 Veo Auto-Discovery & Exact Timer
+              v5.0 Storyboard & Gemini Video Prompt Studio
             </span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">
-            บทความ SEO • ภาพประกอบ 1:1/16:9 + คลังเก็บภาพ • วิดีโอ Veo คุมวินาทีเป๊ะ (4s×4 / 1-3 คลิป) • แคปชั่น + คอมเมนต์ Shopee
+            บทความ SEO • ภาพประกอบ 1:1/16:9 + คลังเก็บภาพ • Storyboard วิดีโอ + Gemini Video Prompt + เสียงพากย์ .WAV • แคปชั่น + คอมเมนต์ Shopee
           </p>
         </div>
       </div>
@@ -172,7 +172,7 @@
 
       <div role="button" tabindex="0" onclick="handleKpiCardClick('video')" onkeydown="if(event.key==='Enter') handleKpiCardClick('video')" class="glass-card kpi-card-btn rounded-2xl p-4 flex items-center justify-between text-left group">
         <div>
-          <p class="text-xs text-slate-400 flex items-center gap-1">โครงสร้างวิดีโอ & เสียงพูด <span class="text-[10px] text-purple-400 opacity-80 group-hover:underline">(เปิดสตูดิโอ ↗)</span></p>
+          <p class="text-xs text-slate-400 flex items-center gap-1">Storyboard & เสียงพูด <span class="text-[10px] text-purple-400 opacity-80 group-hover:underline">(เปิดสตูดิโอ ↗)</span></p>
           <p id="kpi-video" class="text-2xl font-bold text-purple-300 mt-0.5">4 คลิป (4วิ×4)</p>
           <p id="kpi-video-sub" class="text-[11px] text-slate-400 mt-0.5">สั้น 20 วินาที • เสียง Kore (ไทย)</p>
         </div>
@@ -371,7 +371,7 @@
           <!-- Module 3: Video 20s / 30s with 4s×4 or 1, 2, 3 Clips -->
           <div class="glass-subcard rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-purple-300">🎬 3. สร้างวิดีโอ + คลิปย่อย + เสียงพูด</span>
+              <span class="text-xs font-bold text-purple-300">🎬 3. Storyboard วิดีโอ + Gemini Prompt</span>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input id="toggle-video" type="checkbox" checked onchange="toggleModuleSection('video')" class="sr-only peer">
                 <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-500"></div>
@@ -491,7 +491,7 @@
             <span id="badge-tab-folder" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/25 text-amber-200">0</span>
           </button>
           <button type="button" id="tab-btn-video" onclick="switchTab('video')" class="tab-btn flex-1 min-w-[135px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
-            🎬 4. วิดีโอ & เสียงพูด
+            🎬 4. Storyboard & Gemini Video
             <span id="badge-tab-video" class="px-1.5 py-0.5 text-[10px] rounded-full bg-purple-500/25 text-purple-200">4 คลิป</span>
           </button>
           <button type="button" id="tab-btn-social" onclick="switchTab('social')" class="tab-btn flex-1 min-w-[145px] py-2.5 px-2.5 rounded-xl border border-transparent text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -591,35 +591,43 @@
         <div id="panel-video" class="tab-panel hidden glass-card rounded-2xl p-5 space-y-4">
           <div id="video-disabled-state" class="hidden text-center py-12 space-y-3">
             <div class="text-4xl">🎬</div>
-            <h3 class="text-base font-bold text-white">ปิดการสร้างวิดีโอไว้ชั่วคราว</h3>
-            <p class="text-xs text-slate-400">เปิดใช้งานเพื่อสร้างสคริปต์วิดีโอความยาว 20s หรือ 30s (แบ่ง 4 วินาที × 4 คลิป หรือ 1–3 คลิป) พร้อมเสียงพูดไทย</p>
-            <button type="button" onclick="enableModuleFromTab('video')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-500 hover:bg-purple-400 text-white">เปิดใช้งานการสร้างวิดีโอ</button>
+            <h3 class="text-base font-bold text-white">ปิดการสร้าง Storyboard วิดีโอไว้ชั่วคราว</h3>
+            <p class="text-xs text-slate-400">เปิดใช้งานเพื่อสร้าง Storyboard วิดีโอ (20s / 30s) พร้อมภาพ Keyframe แต่ละซีน, เสียงพากย์ .WAV และ Prompt สำหรับนำไปเจนวิดีโอบน Gemini</p>
+            <button type="button" onclick="enableModuleFromTab('video')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-500 hover:bg-purple-400 text-white">เปิดใช้งาน Storyboard วิดีโอ</button>
           </div>
 
           <div id="video-active-content" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
               <div>
-                <h3 class="text-base font-bold text-white">🎬 สตูดิโอวิดีโอ Veo Auto-Discovery + Exact Timer</h3>
+                <h3 class="text-base font-bold text-white">🎬 สตูดิโอ Storyboard วิดีโอ + Gemini-Ready Video Prompt</h3>
                 <p id="video-workspace-subtitle" class="text-xs text-slate-400">โครงสร้างปัจจุบัน: สั้น ยาว 20 วินาที • 4 วินาที × 4 คลิป</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="generateAllStoryboardFrames()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40 cursor-pointer">
+                  🖼️ เจนภาพ Storyboard ทุกซีน
+                </button>
                 <button type="button" onclick="generateAllSceneVoiceovers()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 cursor-pointer">
                   🎙️ สร้างเสียงพูดทุกซีน
                 </button>
-                <button type="button" onclick="generateAllVideoClips()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40 cursor-pointer">
-                  🎬 Gen ทุกคลิป
+                <button type="button" onclick="copyAllGeminiVideoPrompts()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/40 cursor-pointer">
+                  📋 คัดลอก Prompt ทุกซีน
                 </button>
                 <button type="button" onclick="copyFullVoiceover()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
-                  📋 คัดลอกบทพูดรวม
+                  🗣️ คัดลอกบทพูดรวม
                 </button>
               </div>
             </div>
 
-            <!-- Live Video Engine Status Banner -->
-            <div id="veo-status-banner" class="bg-indigo-950/50 border border-indigo-500/30 rounded-xl p-3 text-xs text-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-white">⚙️ ระบบเรนเดอร์วิดีโออัจฉริยะ:</span> ค้นหาโมเดล Veo ที่เปิดสิทธิ์ใน API Key อัตโนมัติ และหากตัดเข้าโหมด Motion Clip จะดึงภาพประกอบเต็มเฟรม (Object-Fit Cover) พร้อมล็อกเวลาเป๊ะตามวินาทีที่ตั้งไว้ (ไม่ยืดเป็น 2 นาที)
+            <!-- Gemini Safe Video Workflow Guide Banner -->
+            <div id="veo-status-banner" class="bg-gradient-to-r from-indigo-950/60 via-purple-950/50 to-slate-900/70 border border-purple-500/35 rounded-xl p-3.5 text-xs text-indigo-100 space-y-1.5">
+              <div class="font-bold text-purple-200 flex items-center gap-1.5">
+                ✨ วิธีนำ Storyboard ไปสร้างวิดีโอบน Gemini ให้ผ่านโดยไม่ติดบล็อก (Guardrail-Safe):
               </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                1) กด <span class="text-purple-300 font-semibold">🖼️ เจนภาพ Storyboard</span> เพื่อดูองค์ประกอบฉากและจัดเก็บลงโฟลเดอร์ &nbsp;•&nbsp;
+                2) กด <span class="text-emerald-300 font-semibold">📋 คัดลอก Prompt</span> หรือ <span class="text-purple-300 font-semibold">🖼️+🎬 คัดลอกแบบแนบภาพ</span> ไปวางในหน้าแชต Gemini เพื่อเรนเดอร์คลิปจริง &nbsp;•&nbsp;
+                3) กด <span class="text-amber-300 font-semibold">🎙️ สร้างเสียง (.WAV)</span> เพื่อนำไปตัดต่อรวมใน CapCut ค่ะ
+              </p>
             </div>
 
             <div id="video-scenes-container" class="space-y-4"></div>
@@ -822,63 +830,63 @@
         scenes: [
           {
             sceneNumber: 1,
-            timeRange: "00:00 - 00:04 (คลิปที่ 1/4 • 4 วินาที • Hook)",
+            timeRange: "00:00 - 00:04 (ซีนที่ 1/4 • 4 วินาที • Hook)",
             durationSeconds: 4,
-            title: "เปิดคลิปหยุดนิ้ว — ปัญหาคนนอนดึกหน้าโทรม",
+            cameraAngle: "Medium Close-Up • Eye-Level • Gentle Handheld Motion",
+            title: "เปิดซีนหยุดนิ้ว — ปัญหาคนนอนดึกหน้าโทรม",
             voiceover: "นอนดึกจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ",
-            prompt: "Subject: Thai woman in her late 20s wearing a cream knit top, matching reference model. Action: Looking into mirror with tired expression then turning toward camera with a warm smile. Camera: Medium close-up handheld UGC shot, 9:16 vertical, 4 seconds. Environment/Lighting: Cozy bedroom morning window light. Style: Realistic UGC TikTok video, natural skin texture. Audio/Dialogue: Clear warm Thai female voice speaking naturally with lip-sync: 'นอนดึกจนหน้าโทรม แต่งหน้าไม่ติดใช่ไหมคะ'.",
+            visualAction: "นางแบบในชุดไหมพรมสีครีมนั่งหน้าโต๊ะเครื่องแป้งริมหน้าต่างยามเช้า มองกระจกด้วยสีหน้าพักผ่อนน้อย ก่อนหันมายิ้มอย่างอบอุ่นให้กล้อง",
+            prompt: "Create a natural 9:16 vertical lifestyle video clip (4 seconds). A young Thai woman in a soft cream knit sweater sits beside a sunlit morning window, gently touching her cheek while looking in a mirror before turning toward the camera with a warm, reassuring smile. Soft golden morning light filters through sheer curtains, subtle natural breathing and gentle camera push-in, realistic skin texture, warm ambient morning room tone, no text overlay.",
+            imagePrompt: "Photorealistic 9:16 vertical lifestyle editorial frame: a young Thai woman in a soft cream knit sweater sitting beside a sunlit morning bedroom window, looking toward the camera with a gentle empathetic expression, soft morning daylight, Sony A7R V 35mm lens, crisp natural detail, no text.",
+            storyboardFrameUrl: null,
+            isGeneratingFrame: false,
             audioUrl: null,
-            isGeneratingAudio: false,
-            videoUrl: null,
-            videoMode: null,
-            videoEngineLabel: null,
-            statusText: "",
-            isGeneratingVideo: false
+            isGeneratingAudio: false
           },
           {
             sceneNumber: 2,
-            timeRange: "00:04 - 00:08 (คลิปที่ 2/4 • 4 วินาที • Product Reveal)",
+            timeRange: "00:04 - 00:08 (ซีนที่ 2/4 • 4 วินาที • Product Reveal)",
             durationSeconds: 4,
-            title: "เปิดตัว INZENT Vitamin C Acerola Cherry",
-            voiceover: "ตัวช่วยกู้ผิวใสไวมากต้อง INZENT วิตามินซีกระปุกนี้เลยค่ะ",
-            prompt: "Subject: Same Thai woman holding up the reference INZENT Acerola Cherry Vitamin C bottle toward camera. Action: Smiling warmly and showcasing the bottle label clearly. Camera: Smooth close-up product focus, 9:16 vertical, 4 seconds. Environment/Lighting: Bright sunlit morning table, airy aesthetic. Style: Crisp commercial UGC lifestyle video. Audio/Dialogue: Clear warm Thai female voice speaking with lip-sync: 'ตัวช่วยกู้ผิวใสไวมากต้อง INZENT วิตามินซีกระปุกนี้เลยค่ะ'.",
+            cameraAngle: "Close-Up Product Hero • Smooth Tilt & Slow Push-In",
+            title: "เปิดตัวขวดวิตามินซี อะเซโรลาเชอร์รี่",
+            voiceover: "ตัวช่วยกู้ผิวใสไวมากต้องวิตามินซีกระปุกนี้เลยค่ะ",
+            visualAction: "นางแบบยกขวดผลิตภัณฑ์ในมือขึ้นโชว์อย่างเป็นธรรมชาติ พร้อมเอียงขวดเล็กน้อยให้รับแสงเช้าอ่อนๆ",
+            prompt: "Animate this exact scene in a gentle, natural 9:16 vertical lifestyle video (4 seconds). The young Thai woman in the cream knit sweater smiles warmly toward the camera while subtly tilting the supplement bottle in her hand to catch the soft morning window light. Gentle natural breathing movement, soft curtain sway in the background, warm diffused daylight, smooth cinematic micro-push-in, realistic skin texture, soft ambient room tone, no text overlay.",
+            imagePrompt: "Photorealistic 9:16 vertical commercial lifestyle frame: a smiling young Thai woman in a soft cream knit sweater holding up a vitamin C supplement bottle gracefully beside a bright morning window, warm natural daylight, shallow background blur, crisp focus on product and hands, no text.",
+            storyboardFrameUrl: null,
+            isGeneratingFrame: false,
             audioUrl: null,
-            isGeneratingAudio: false,
-            videoUrl: null,
-            videoMode: null,
-            videoEngineLabel: null,
-            statusText: "",
-            isGeneratingVideo: false
+            isGeneratingAudio: false
           },
           {
             sceneNumber: 3,
-            timeRange: "00:08 - 00:12 (คลิปที่ 3/4 • 4 วินาที • Key Benefit)",
+            timeRange: "00:08 - 00:12 (ซีนที่ 3/4 • 4 วินาที • Key Benefit & Routine)",
             durationSeconds: 4,
-            title: "โชว์จุดเด่นอะเซโรลาเชอร์รี่ ดูดซึมไว ไม่กัดกระเพาะ",
+            cameraAngle: "Macro / Tabletop Detail • Soft Sunlight Caustics",
+            title: "โชว์เม็ดวิตามินซีคู่แก้วน้ำใส ดูดซึมไว ไม่กัดกระเพาะ",
             voiceover: "สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ทานง่าย ไม่กัดกระเพาะค่ะ",
-            prompt: "Subject: Same Thai woman holding a vitamin C tablet and a clear glass of water. Action: Taking one tablet smoothly with water and smiling naturally. Camera: Medium close-up shot, 9:16 vertical, 4 seconds. Environment/Lighting: Clean bright dining area with natural daylight. Style: Authentic UGC wellness video. Audio/Dialogue: Clear warm Thai female voice speaking with lip-sync: 'สารสกัดอะเซโรลาเชอร์รี่เข้มข้น ทานง่าย ไม่กัดกระเพาะค่ะ'.",
+            visualAction: "ภาพระยะใกล้บนโต๊ะไม้แสงเช้า แสดงขวดผลิตภัณฑ์คู่กับแก้วน้ำดื่มใสและผลเชอร์รี่สด แสงแดดส่องผ่านน้ำเกิดประกายระยิบระยับ",
+            prompt: "Create a serene 9:16 vertical commercial tabletop video (4 seconds). On a warm sunlit wooden morning table, a supplement bottle rests beside a crystal-clear glass of water and fresh red acerola cherries. Gentle morning breeze moves dappled sunlight and water reflections across the table while the camera glides slowly forward. Crisp photorealistic commercial lighting, calm refreshing morning ambiance, no text overlay.",
+            imagePrompt: "Photorealistic 9:16 vertical commercial tabletop photography: a vitamin C supplement bottle placed next to a clear glass of pure water and fresh red acerola cherries on a sunlit wooden morning table, golden sunbeams, crisp macro detail, no text.",
+            storyboardFrameUrl: null,
+            isGeneratingFrame: false,
             audioUrl: null,
-            isGeneratingAudio: false,
-            videoUrl: null,
-            videoMode: null,
-            videoEngineLabel: null,
-            statusText: "",
-            isGeneratingVideo: false
+            isGeneratingAudio: false
           },
           {
             sceneNumber: 4,
-            timeRange: "00:12 - 00:16 (คลิปที่ 4/4 • 4 วินาที • Result & CTA)",
+            timeRange: "00:12 - 00:16 (ซีนที่ 4/4 • 4 วินาที • Glowing Result & CTA)",
             durationSeconds: 4,
+            cameraAngle: "Beauty Portrait Close-Up • Golden Hour Glow",
             title: "โชว์ผิวใสอิ่มน้ำ & ปิดการขายปักตะกร้า",
             voiceover: "ผิวใสอิ่มน้ำขึ้นจริง รีบกดที่ตะกร้าด้านล่างเลยนะคะ",
-            prompt: "Subject: Same Thai woman glowing with radiant dewy skin in golden morning light, holding the INZENT bottle near her cheek. Action: Smiling confidently and pointing gently toward the bottom shopping cart. Camera: Beauty portrait close-up, 9:16 vertical, 4 seconds. Environment/Lighting: Warm golden sunlight highlighting healthy skin. Style: High-converting TikTok Shop UGC video. Audio/Dialogue: Friendly Thai female voice speaking with lip-sync: 'ผิวใสอิ่มน้ำขึ้นจริง รีบกดที่ตะกร้าด้านล่างเลยนะคะ'.",
+            visualAction: "นางแบบยิ้มสดใสในแสงแดดยามเช้า ผิวดูฉ่ำโกลว์สุขภาพดี พร้อมผายมือเบาๆ ไปทางด้านล่างของเฟรม",
+            prompt: "Create an uplifting 9:16 vertical beauty lifestyle video (4 seconds). The young Thai woman in the cream knit sweater smiles brightly in warm golden morning sunlight, showcasing a healthy radiant complexion as she gently gestures downward with an inviting expression. Soft natural hair movement, smooth gentle camera pull-back, cinematic natural daylight, realistic skin texture, warm ambient sound, no text overlay.",
+            imagePrompt: "Photorealistic 9:16 vertical beauty portrait: a radiant young Thai woman in a soft cream knit sweater smiling warmly in golden morning window light, healthy dewy glowing skin, holding a supplement bottle casually near her shoulder, natural daylight, no text.",
+            storyboardFrameUrl: null,
+            isGeneratingFrame: false,
             audioUrl: null,
-            isGeneratingAudio: false,
-            videoUrl: null,
-            videoMode: null,
-            videoEngineLabel: null,
-            statusText: "",
-            isGeneratingVideo: false
+            isGeneratingAudio: false
           }
         ],
         pinnedComment: {
@@ -1025,7 +1033,7 @@
           enableModuleFromTab("video");
         }
         switchTab("video");
-        showToast("เปิดสตูดิโอวิดีโอ & คลิปย่อยแล้ว", "🎬");
+        showToast("เปิดสตูดิโอ Storyboard & Gemini Video Prompt แล้ว", "🎬");
       } else if (cardType === "refs") {
         switchTab("folder");
         showToast("เปิดโฟลเดอร์เก็บภาพที่สร้างแล้ว", "📁");
@@ -1818,84 +1826,125 @@
       copyToClipboard(platformsText + commentSection, "คัดลอกแคปชั่น 5 แพลตฟอร์ม + คอมเมนต์ปักหมุดเรียบร้อย");
     }
 
-    // --- Render Video Script ---
+    // --- Render Storyboard & Gemini-Ready Video Prompts ---
     function renderVideoScript() {
       const container = document.getElementById("video-scenes-container");
       const scenes = state.data.scenes || [];
+      const videoRatio = document.getElementById("video-ratio")?.value || "9:16";
+
       if (!scenes.length) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">ยังไม่มีซีนวิดีโอ กดสร้างคอนเทนต์ด้านซ้ายได้เลย</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">ยังไม่มีรายการ Storyboard กดสร้างคอนเทนต์ด้านซ้ายได้เลย</p>`;
         return;
       }
 
       container.innerHTML = scenes.map((sc, idx) => {
         const targetSec = sc.durationSeconds || getVideoConfigSummary().perClipSec || 4;
+        const previewImg = sc.storyboardFrameUrl
+          || state.data.images?.[idx]?.generatedUrl
+          || null;
+        const frameRatioClass = videoRatio === "16:9"
+          ? "aspect-video"
+          : videoRatio === "1:1"
+            ? "aspect-square"
+            : "aspect-[9/16] max-h-[260px] mx-auto";
+
         return `
-        <div class="glass-subcard rounded-2xl p-4 space-y-3 border border-purple-500/25">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="glass-subcard rounded-2xl p-4 space-y-3.5 border border-purple-500/30">
+          <!-- Scene Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/35">
                 ${escapeHtml(sc.timeRange)}
               </span>
               <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 text-emerald-300 border border-emerald-500/30">
-                ⏱️ ความยาวคลิป ${targetSec} วินาที
+                ⏱️ ${targetSec} วินาที • ${escapeHtml(videoRatio)}
               </span>
-              ${sc.videoEngineLabel ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${sc.videoMode === "veo" ? "bg-indigo-500/25 text-indigo-200 border border-indigo-400/40" : "bg-amber-500/20 text-amber-200 border border-amber-400/35"}">⚡ ${escapeHtml(sc.videoEngineLabel)}</span>` : ""}
               <h4 class="text-sm font-bold text-white">${escapeHtml(sc.title)}</h4>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="generateStoryboardFrame(${idx})" ${sc.isGeneratingFrame ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600/85 hover:bg-purple-500 text-white shadow transition cursor-pointer">
+                ${sc.isGeneratingFrame ? "⏳ กำลังวาดเฟรม..." : (previewImg ? "🔄 เจนภาพเฟรมใหม่" : "🖼️ เจนภาพ Storyboard")}
+              </button>
               <button type="button" onclick="generateSceneVoiceover(${idx})" ${sc.isGeneratingAudio ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 transition cursor-pointer">
-                ${sc.isGeneratingAudio ? "⏳ กำลังสร้างเสียง..." : (sc.audioUrl ? "🔄 สร้างเสียงพูดใหม่" : "🎙️ สร้างเสียงพูด (.WAV)")}
-              </button>
-              <button type="button" onclick="generateSingleVideoClip(${idx})" ${sc.isGeneratingVideo ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow transition cursor-pointer">
-                ${sc.isGeneratingVideo ? "⏳ กำลังเรนเดอร์คลิป..." : "🎬 Gen Clip (" + targetSec + "s)"}
+                ${sc.isGeneratingAudio ? "⏳ กำลังสร้างเสียง..." : (sc.audioUrl ? "🔄 สร้างเสียงใหม่" : "🎙️ สร้างเสียง (.WAV)")}
               </button>
             </div>
           </div>
 
-          ${sc.statusText ? `
-            <div class="bg-purple-950/40 border border-purple-500/30 rounded-lg px-3 py-1.5 text-xs text-purple-200 flex items-center gap-2">
-              <span class="w-3.5 h-3.5 border-2 border-purple-400 border-t-transparent rounded-full animate-spin"></span>
-              <span>${escapeHtml(sc.statusText)}</span>
-            </div>
-          ` : ""}
-
-          <div class="bg-amber-950/25 border border-amber-500/25 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-300">🗣️ บทพูดพากย์เสียงไทย (Thai Voiceover & Lip-Sync)</span>
-              <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].voiceover, 'คัดลอกบทพูดซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-amber-200 hover:underline">📋 คัดลอกบทพูด</button>
-            </div>
-            <textarea onchange="updateSceneVoiceoverText(${idx}, this.value)" rows="2" class="w-full glass-input rounded-lg px-3 py-2 text-xs text-white leading-relaxed">${escapeHtml(sc.voiceover)}</textarea>
-
-            ${sc.audioUrl ? `
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 bg-slate-950/60 p-2 rounded-lg border border-amber-500/20">
-                <audio id="scene-audio-${idx}" controls src="${sc.audioUrl}" class="h-8 flex-1 min-w-[200px]"></audio>
-                <a href="${sc.audioUrl}" download="primelife-voice-clip-${idx + 1}.wav" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40">
-                  ⬇️ โหลดเสียง .WAV
-                </a>
+          <!-- Storyboard Visual Frame + Shot Direction Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
+            <!-- Left: Visual Storyboard Frame -->
+            <div class="md:col-span-4 bg-slate-950/90 rounded-xl p-2.5 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-semibold text-purple-300">🎞️ เฟรมภาพซีนที่ ${idx + 1}</span>
+                ${previewImg ? `<button type="button" onclick="downloadDataUrlFile('${previewImg}', 'storyboard-scene-${idx + 1}.png')" class="text-emerald-300 hover:underline cursor-pointer">⬇️ โหลดภาพ</button>` : ""}
               </div>
-            ` : ""}
+              <div class="relative rounded-lg overflow-hidden bg-slate-900 ${frameRatioClass} flex items-center justify-center border border-slate-800">
+                ${previewImg
+                  ? `<img src="${previewImg}" alt="Storyboard Scene ${idx + 1}" class="w-full h-full object-cover" />`
+                  : `<div class="p-3 text-center space-y-1">
+                      <div class="text-2xl">🎬</div>
+                      <p class="text-[11px] font-semibold text-purple-200">Storyboard Scene #${idx + 1}</p>
+                      <p class="text-[10px] text-slate-400">กด "🖼️ เจนภาพ Storyboard" เพื่อสร้างภาพต้นแบบซีนนี้</p>
+                     </div>`
+                }
+                ${sc.isGeneratingFrame
+                  ? `<div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3 text-center">
+                      <div class="w-6 h-6 border-2 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
+                      <span class="text-[11px] text-purple-200">กำลังสร้างภาพ Storyboard...</span>
+                     </div>`
+                  : ""
+                }
+              </div>
+            </div>
+
+            <!-- Right: Camera Direction, Visual Action & Thai Voiceover -->
+            <div class="md:col-span-8 space-y-2.5">
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800 space-y-1.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-[11px] font-semibold text-indigo-300">🎥 มุมกล้อง & การเคลื่อนไหว (Shot & Action)</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">${escapeHtml(sc.cameraAngle || "Medium Shot • Smooth Motion")}</span>
+                </div>
+                <textarea rows="2" oninput="state.data.scenes[${idx}].visualAction = this.value" class="w-full glass-input rounded-lg p-2 text-xs text-slate-200 leading-relaxed">${escapeHtml(sc.visualAction || sc.title)}</textarea>
+              </div>
+
+              <!-- Thai Voiceover Box -->
+              <div class="bg-amber-950/25 border border-amber-500/25 rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-amber-300">🗣️ บทพูดพากย์เสียงไทย (สำหรับไฟล์เสียง .WAV / CapCut)</span>
+                  <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].voiceover, 'คัดลอกบทพูดซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-amber-200 hover:underline cursor-pointer">📋 คัดลอกบทพูด</button>
+                </div>
+                <textarea onchange="updateSceneVoiceoverText(${idx}, this.value)" oninput="updateSceneVoiceoverText(${idx}, this.value)" rows="2" class="w-full glass-input rounded-lg px-3 py-2 text-xs text-white leading-relaxed">${escapeHtml(sc.voiceover)}</textarea>
+
+                ${sc.audioUrl ? `
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1 bg-slate-950/60 p-2 rounded-lg border border-amber-500/20">
+                    <audio id="scene-audio-${idx}" controls src="${sc.audioUrl}" class="h-8 flex-1 min-w-[200px]"></audio>
+                    <a href="${sc.audioUrl}" download="primelife-voice-scene-${idx + 1}.wav" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40">
+                      ⬇️ โหลดเสียง .WAV
+                    </a>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
           </div>
 
-          ${sc.videoUrl ? `
-            <div class="bg-slate-950 rounded-xl p-3 border border-purple-500/40 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-purple-300">
-                  ${sc.videoMode === "veo" ? `✅ วิดีโอจริงจาก ${escapeHtml(sc.videoEngineLabel)} พร้อมใช้งาน` : `🎞️ คลิป Motion Preview เต็มเฟรม (ความยาวเป๊ะ ${targetSec} วินาที)`}
-                </span>
-                <a href="${sc.videoUrl}" download="primelife-clip-${idx + 1}-${targetSec}s.${sc.videoMode === "veo" ? "mp4" : "webm"}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">
-                  ⬇️ ดาวน์โหลดวิดีโอ (${targetSec}s)
-                </a>
+          <!-- Gemini-Ready Safe Video Prompt Box -->
+          <div class="bg-slate-950/85 rounded-xl p-3 border border-emerald-500/30 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-emerald-300">✨ Gemini-Ready Video Prompt (คัดลอกไปวางใน Gemini ได้ทันที)</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Guardrail-Safe</span>
               </div>
-              <video id="scene-video-${idx}" controls playsinline onplay="syncPlaySceneAudio(${idx})" onpause="syncPauseSceneAudio(${idx})" src="${sc.videoUrl}" class="w-full max-h-[380px] rounded-lg bg-black mx-auto"></video>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyGeminiImageToVideoPrompt(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-400/35 cursor-pointer">
+                  🖼️+🎬 คัดลอกแบบแนบภาพ (Image-to-Video)
+                </button>
+                <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].prompt, 'คัดลอก Gemini Video Prompt ซีนที่ ${idx + 1} แล้ว')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white cursor-pointer">
+                  📋 คัดลอก Prompt
+                </button>
+              </div>
             </div>
-          ` : ""}
-
-          <div class="bg-slate-950/75 rounded-xl p-3 border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-indigo-300">🎥 6-Element English AI Video Prompt (แก้ไขได้)</span>
-              <button type="button" onclick="copyToClipboard(state.data.scenes[${idx}].prompt, 'คัดลอก Video Prompt ซีนที่ ${idx + 1} แล้ว')" class="text-[11px] text-indigo-300 hover:underline">📋 คัดลอก Prompt</button>
-            </div>
-            <textarea rows="6" oninput="state.data.scenes[${idx}].prompt = this.value" onchange="state.data.scenes[${idx}].prompt = this.value" class="w-full glass-input rounded-lg p-2.5 text-xs text-slate-200 font-mono leading-relaxed min-h-[130px] resize-y">${escapeHtml(sc.prompt)}</textarea>
+            <textarea rows="5" oninput="state.data.scenes[${idx}].prompt = this.value" onchange="state.data.scenes[${idx}].prompt = this.value" class="w-full glass-input rounded-lg p-2.5 text-xs text-slate-200 font-mono leading-relaxed min-h-[115px] resize-y">${escapeHtml(sc.prompt)}</textarea>
           </div>
         </div>
       `;
@@ -2058,7 +2107,9 @@ CRITICAL RULES:
 3. PINNED COMMENT ("pinnedComment"): Generate a short, high-converting Thai pinned comment ("text") of 1-2 lines inviting users to click the Shopee link, and place the exact URL "${shopeeLink}" in the "link" field.
 4. Full AI Copy Generation (${aiAllCopy}): Generate complete SEO article, all 5 platform captions, tailored hashtags, and the pinned comment together seamlessly.
 5. Article Illustrations: Generate ${imageCount} editorial illustration concepts matching the article's context & environment, explicitly formatted for aspect ratio "${imageRatio}" (if "1:1", compose as a balanced square 1:1 frame), style "${imageStyle}", Thai headline theme "${imageHeadline}".
-6. Video Structure (${vCfg.label}): Generate exact ${vCfg.clipCount} sub-clips/scenes (${vCfg.perClipSec} seconds per clip, total duration ${vCfg.totalSec} seconds, aspect ratio ${videoRatio}). Each scene MUST have concise Thai spoken "voiceover" fitting ${vCfg.perClipSec} seconds and a 6-element English AI video prompt with Thai lip-sync.
+6. Storyboard & Gemini-Safe Video Prompts (${vCfg.label}): Generate exact ${vCfg.clipCount} storyboard scenes (${vCfg.perClipSec} seconds per scene, total duration ${vCfg.totalSec} seconds, aspect ratio ${videoRatio}).
+   - CRITICAL GEMINI VIDEO GUARDRAIL RULES for "prompt": Write a fluent, natural English cinematic narrative paragraph (NO bracketed labels like "Subject:" or "Audio/Dialogue:", NEVER use the word "lip-sync" or "deepfake", NEVER write Thai script inside the video prompt, and NEVER repeat commercial brand trademark names inside the video prompt—describe the bottle/jar/tube visually instead so Gemini Video / Veo does not block it). Focus on natural subtle gestures, warm lighting, camera motion, and ambient room tone, ending with "no text overlay."
+   - Also provide "imagePrompt" (photorealistic English still-image prompt for ${videoRatio} to generate the storyboard keyframe) and "visualAction" (Thai description of camera angle and action).
 ${refDescription ? `7. Visual Consistency:\n${refDescription}` : ""}
 
 Return strictly this JSON schema:
@@ -2084,10 +2135,13 @@ Return strictly this JSON schema:
     {
       "sceneNumber": 1,
       "durationSeconds": ${vCfg.perClipSec},
-      "timeRange": "string (e.g. 00:00 - 00:0${vCfg.perClipSec} (คลิปที่ 1/${vCfg.clipCount} • ${vCfg.perClipSec} วินาที))",
+      "timeRange": "string (e.g. 00:00 - 00:0${vCfg.perClipSec} (ซีนที่ 1/${vCfg.clipCount} • ${vCfg.perClipSec} วินาที))",
+      "cameraAngle": "string (e.g. Medium Close-Up • Smooth Push-In)",
       "title": "string (Thai)",
-      "voiceover": "string (Thai dialogue fitting ${vCfg.perClipSec} seconds)",
-      "prompt": "string (6-Element English AI Video Prompt with ${videoRatio}, ${vCfg.perClipSec} seconds, and Thai lip-sync)"
+      "visualAction": "string (Thai description of scene movement & framing)",
+      "voiceover": "string (Thai spoken script fitting ${vCfg.perClipSec} seconds)",
+      "imagePrompt": "string (Photorealistic English still image prompt in ${videoRatio} for storyboard frame, no text)",
+      "prompt": "string (Guardrail-safe fluent English Gemini video prompt for ${videoRatio}, ${vCfg.perClipSec} seconds, natural motion, no lip-sync keyword, no brand trademark text, no text overlay)"
     }
   ],
   "pinnedComment": {
@@ -2150,11 +2204,11 @@ Return strictly this JSON schema:
                 durationSeconds: Number(sc.durationSeconds) || vCfg.perClipSec,
                 audioUrl: null,
                 isGeneratingAudio: false,
-                videoUrl: null,
-                videoMode: null,
-                videoEngineLabel: null,
-                statusText: "",
-                isGeneratingVideo: false
+                cameraAngle: sc.cameraAngle || "Medium Shot • Smooth Motion",
+                visualAction: sc.visualAction || sc.title,
+                imagePrompt: sc.imagePrompt || sc.prompt,
+                storyboardFrameUrl: null,
+                isGeneratingFrame: false
               }))
             : [];
         }
@@ -2616,282 +2670,91 @@ Return strictly this JSON schema:
     }
 
     // ==========================================
-    // 11. UPGRADED VIDEO ENGINE:
-    //     1) Veo Auto-Discovery (predictLongRunning)
-    //     2) Exact Real-Time Clock Duration (4s / 5s / 10s / 20s - NO 2-minute bug!)
-    //     3) Full-Frame Cover Image Composition (uses generated images + reference images without distortion)
+    // 11. STORYBOARD FRAME GENERATOR & GEMINI VIDEO PROMPT HELPERS
     // ==========================================
-    async function discoverVeoModels(apiKey) {
-      const defaults = ["veo-3.0-generate-preview", "veo-2.0-generate-001"];
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const found = (data.models || [])
-            .filter(m => m.name.includes("veo") && (m.supportedGenerationMethods || []).includes("predictLongRunning"))
-            .map(m => m.name.replace("models/", ""));
-          if (found.length > 0) {
-            return [...new Set([...found, ...defaults])];
-          }
-        }
-      } catch (e) {}
-      return defaults;
-    }
-
-    async function generateSingleVideoClip(idx) {
-      const apiKey = getGeminiApiKey();
-      if (!apiKey) {
-        openApiModal();
-        showToast("กรุณาใส่ Gemini API Key ก่อนสร้างคลิปวิดีโอ", "🔑");
-        return;
-      }
-
+    async function generateStoryboardFrame(idx) {
       const scene = state.data.scenes[idx];
       if (!scene) return;
 
-      if (state.modules.voiceover && !scene.audioUrl) {
-        await generateSceneVoiceover(idx);
-      }
-
-      const targetSec = Number(scene.durationSeconds) || getVideoConfigSummary().perClipSec || 4;
-      const veoDuration = Math.min(8, Math.max(4, targetSec)); // Veo API supports 4–8 seconds per clip
       const aspectRatio = document.getElementById("video-ratio")?.value || "9:16";
-      const refImage = state.refImages.model || state.refImages.product;
+      const enginePref = document.getElementById("image-engine-select")?.value || "google-first";
+      const apiKey = getGeminiApiKey();
 
-      scene.isGeneratingVideo = true;
-      scene.statusText = `กำลังตรวจสอบสิทธิ์โมเดล Veo สำหรับคลิป ${targetSec} วินาที...`;
+      scene.isGeneratingFrame = true;
       renderVideoScript();
 
       try {
-        const veoModels = await discoverVeoModels(apiKey);
-        let lastVeoReason = "Veo endpoint unavailable";
+        const basePrompt = scene.imagePrompt || scene.prompt;
+        const consistentPrompt = await buildVisionConsistentPrompt({ prompt: basePrompt }, aspectRatio);
+        let resultObj = null;
 
-        for (const veoModel of veoModels) {
-          scene.statusText = `กำลังส่งคำสั่งสร้างวิดีโอไปยัง ${veoModel} (${veoDuration} วินาที)...`;
-          renderVideoScript();
-
-          try {
-            const veoEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${veoModel}:predictLongRunning?key=${encodeURIComponent(apiKey)}`;
-            const instancePayload = {
-              prompt: `${scene.prompt} Aspect ratio ${aspectRatio}.`
-            };
-            if (refImage) {
-              instancePayload.image = {
-                bytesBase64Encoded: refImage.base64,
-                mimeType: refImage.mimeType
-              };
-            }
-
-            const startResp = await fetch(veoEndpoint, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                instances: [instancePayload],
-                parameters: {
-                  aspectRatio,
-                  durationSeconds: veoDuration,
-                  personGeneration: "allow_adult"
-                }
-              })
-            });
-
-            const startData = await startResp.json();
-            if (!startResp.ok || !startData.name) {
-              lastVeoReason = startData.error?.message || `HTTP ${startResp.status} (${veoModel})`;
-              continue;
-            }
-
-            // Poll operation until video is ready
-            let videoUri = null;
-            for (let attempt = 1; attempt <= 24; attempt++) {
-              scene.statusText = `กำลังประมวลผลวิดีโอจริงด้วย ${veoModel} (${attempt * 5} วินาที)...`;
-              renderVideoScript();
-              await new Promise(r => setTimeout(r, 5000));
-
-              const pollResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/${startData.name}?key=${encodeURIComponent(apiKey)}`);
-              const pollData = await pollResp.json();
-              if (pollData.done) {
-                if (pollData.error) {
-                  lastVeoReason = pollData.error.message;
-                  break;
-                }
-                videoUri = pollData.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri
-                  || pollData.response?.predictions?.[0]?.bytesBase64Encoded;
-                break;
-              }
-            }
-
-            if (videoUri) {
-              if (videoUri.startsWith("http")) {
-                const vidFetch = await fetch(`${videoUri}&key=${encodeURIComponent(apiKey)}`);
-                const vidBlob = await vidFetch.blob();
-                scene.videoUrl = URL.createObjectURL(vidBlob);
-              } else {
-                scene.videoUrl = `data:video/mp4;base64,${videoUri}`;
-              }
-              scene.videoMode = "veo";
-              scene.videoEngineLabel = `Google ${veoModel}`;
-              showToast(`สร้างวิดีโอจริงจาก ${veoModel} สำเร็จ!`, "🎬");
-              return;
-            }
-          } catch (modelErr) {
-            lastVeoReason = modelErr.message;
-          }
+        if (enginePref === "google-first" && apiKey) {
+          resultObj = await tryGoogleImageEngines(apiKey, consistentPrompt, aspectRatio);
+        }
+        if (!resultObj) {
+          const seed = 55000 + idx * 17 + Math.floor(Math.random() * 900);
+          resultObj = await renderWithFreeFluxEngine(consistentPrompt, aspectRatio, seed);
+        }
+        if (!resultObj) {
+          const fallbackUrl = await createStyledCompositeCard({ title: scene.title, headline: scene.voiceover }, idx, aspectRatio);
+          resultObj = { rawUrl: fallbackUrl, engine: "Storyboard Card" };
         }
 
-        // Seamless Exact-Duration Full-Frame Motion Render if Veo is restricted on this key/region
-        scene.statusText = `กำลังสร้างคลิป Motion เต็มเฟรม (ล็อกเวลาเป๊ะ ${targetSec} วินาที)...`;
-        renderVideoScript();
-        scene.videoUrl = await renderExactDurationMotionClip(scene, idx, aspectRatio, targetSec);
-        scene.videoMode = "storyboard";
-        scene.videoEngineLabel = `Motion Clip (${targetSec}s Exact)`;
-        showToast(`สร้างคลิป Motion ${targetSec} วินาทีสำเร็จ (หมายเหตุ Veo: ${lastVeoReason.slice(0, 60)})`, "🎞️");
+        const exactFrameUrl = await enforceExactAspectRatio(resultObj.rawUrl, aspectRatio);
+        scene.storyboardFrameUrl = exactFrameUrl;
+
+        const folderName = (document.getElementById("topic-input").value.trim() || "PrimeLife Storyboard").slice(0, 42);
+        saveImageToFolder({
+          id: `sb-${Date.now()}-${idx}`,
+          folderName: `${folderName} (Storyboard)`,
+          title: `Storyboard ซีน ${idx + 1}: ${scene.title}`,
+          ratio: aspectRatio,
+          engine: resultObj.engine,
+          dataUrl: exactFrameUrl,
+          fileName: `storyboard-scene-${idx + 1}-${aspectRatio.replace(":", "x")}`,
+          createdAt: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
+        });
+
+        showToast(`สร้างภาพ Storyboard ซีนที่ ${idx + 1} (${aspectRatio}) เรียบร้อยแล้ว!`, "🖼️");
       } finally {
-        scene.isGeneratingVideo = false;
-        scene.statusText = "";
+        scene.isGeneratingFrame = false;
         renderVideoScript();
       }
     }
 
-    async function generateAllVideoClips() {
+    async function generateAllStoryboardFrames() {
       for (let i = 0; i < state.data.scenes.length; i++) {
-        await generateSingleVideoClip(i);
+        await generateStoryboardFrame(i);
       }
     }
 
-    // Real-time clock (performance.now()) renderer so a 4s clip is strictly 4.0 seconds (never 2 minutes!)
-    // Uses generated article images + reference images with object-fit: cover so images are sharp & never distorted
-    async function renderExactDurationMotionClip(scene, idx, aspectRatio, durationSec = 4) {
-      const canvas = document.createElement("canvas");
-      if (aspectRatio === "16:9") {
-        canvas.width = 1280;
-        canvas.height = 720;
-      } else if (aspectRatio === "1:1") {
-        canvas.width = 1024;
-        canvas.height = 1024;
-      } else {
-        canvas.width = 720;
-        canvas.height = 1280;
-      }
-      const ctx = canvas.getContext("2d");
-
-      // Pick the best available visual asset for this scene:
-      // 1) Generated image for this scene index -> 2) Any generated image in folder -> 3) Uploaded model/product ref
-      const sceneGeneratedImg = state.data.images?.[idx]?.generatedUrl
-        || state.data.images?.find(im => im.generatedUrl)?.generatedUrl
-        || state.imageFolder?.[0]?.dataUrl
-        || null;
-
-      const bgImg = sceneGeneratedImg ? await loadImageElement(sceneGeneratedImg) : null;
-      const modelImg = state.refImages.model ? await loadImageElement(state.refImages.model.dataUrl) : null;
-      const prodImg = state.refImages.product ? await loadImageElement(state.refImages.product.dataUrl) : null;
-
-      const stream = canvas.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-        ? "video/webm;codecs=vp9"
-        : "video/webm";
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4500000 });
-      const chunks = [];
-      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
-      const donePromise = new Promise(resolve => {
-        recorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: "video/webm" })));
-      });
-
-      const targetMs = Math.max(2000, durationSec * 1000);
-      recorder.start(100);
-      const startTime = performance.now();
-
-      await new Promise(resolveLoop => {
-        function renderFrame(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / targetMs);
-          const zoom = 1.0 + progress * 0.10;
-          const panX = Math.sin(progress * Math.PI) * 14;
-
-          // Rich gradient backdrop
-          const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-          bgGrad.addColorStop(0, "#0f172a");
-          bgGrad.addColorStop(1, "#1e1b4b");
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          // Full-frame proportional cover rendering (no squishing or black void)
-          if (bgImg) {
-            drawImageCover(ctx, bgImg, 0, 0, canvas.width, canvas.height, zoom, panX, 0);
-          } else if (modelImg) {
-            drawImageCover(ctx, modelImg, 0, 0, canvas.width, canvas.height, zoom, panX, 0);
-          }
-
-          // Floating product badge if product image exists and wasn't already the sole background
-          if (prodImg && (bgImg || modelImg)) {
-            const cardW = Math.round(canvas.width * 0.28);
-            const cardH = Math.round(cardW * 1.15);
-            const cardX = canvas.width - cardW - 36;
-            const cardY = 44;
-            ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
-            ctx.beginPath();
-            ctx.roundRect(cardX, cardY, cardW, cardH, 20);
-            ctx.fill();
-            drawImageCover(ctx, prodImg, cardX + 10, cardY + 10, cardW - 20, cardH - 20, 1.0);
-          } else if (prodImg) {
-            drawImageCover(ctx, prodImg, 0, 0, canvas.width, canvas.height, zoom, 0, 0);
-          }
-
-          // Bottom gradient scrim for crisp subtitle readability
-          const scrimH = Math.round(canvas.height * 0.28);
-          const scrim = ctx.createLinearGradient(0, canvas.height - scrimH, 0, canvas.height);
-          scrim.addColorStop(0, "rgba(7, 11, 20, 0)");
-          scrim.addColorStop(0.35, "rgba(7, 11, 20, 0.82)");
-          scrim.addColorStop(1, "rgba(7, 11, 20, 0.96)");
-          ctx.fillStyle = scrim;
-          ctx.fillRect(0, canvas.height - scrimH, canvas.width, scrimH);
-
-          // Subtitle & Timer Pill
-          const padX = Math.round(canvas.width * 0.06);
-          const textBaseY = canvas.height - Math.round(canvas.height * 0.14);
-          ctx.fillStyle = "#c084fc";
-          ctx.font = `bold ${Math.round(canvas.width * 0.028)}px Prompt, sans-serif`;
-          ctx.fillText(`${getActiveBrandName()} • ${elapsed / 1000 < durationSec ? (elapsed / 1000).toFixed(1) : durationSec.toFixed(1)}s / ${durationSec}s`, padX, textBaseY - 34);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `600 ${Math.round(canvas.width * 0.034)}px Prompt, sans-serif`;
-          wrapCanvasText(ctx, scene.voiceover, padX, textBaseY + 6, canvas.width - padX * 2, Math.round(canvas.width * 0.044));
-
-          // Progress bar along bottom edge
-          ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-          ctx.fillRect(0, canvas.height - 8, canvas.width, 8);
-          ctx.fillStyle = "#a855f7";
-          ctx.fillRect(0, canvas.height - 8, canvas.width * progress, 8);
-
-          if (elapsed < targetMs) {
-            requestAnimationFrame(renderFrame);
-          } else {
-            resolveLoop();
-          }
-        }
-        requestAnimationFrame(renderFrame);
-      });
-
-      recorder.stop();
-      return await donePromise;
+    function copyGeminiImageToVideoPrompt(idx) {
+      const sc = state.data.scenes[idx];
+      if (!sc) return;
+      const ratio = document.getElementById("video-ratio")?.value || "9:16";
+      const sec = sc.durationSeconds || getVideoConfigSummary().perClipSec || 4;
+      const cleanPrompt = sc.prompt
+        .replace(/lip-?sync/gi, "natural facial expression")
+        .replace(/^(Subject|Action|Camera|Environment\/Lighting|Style|Audio\/Dialogue):\s*/gim, "");
+      const readyText = `Generate a ${sec}-second ${ratio} video using the attached reference image as the starting frame:
+${cleanPrompt}`;
+      copyToClipboard(readyText, `คัดลอก Prompt แบบแนบภาพซีนที่ ${idx + 1} แล้ว (นำไปวางพร้อมแนบรูปใน Gemini ได้เลย)`);
     }
 
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const chars = text.split("");
-      let line = "";
-      let curY = y;
-      for (let i = 0; i < chars.length; i++) {
-        const testLine = line + chars[i];
-        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-          ctx.fillText(line, x, curY);
-          line = chars[i];
-          curY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line, x, curY);
+    function copyAllGeminiVideoPrompts() {
+      const ratio = document.getElementById("video-ratio")?.value || "9:16";
+      const all = (state.data.scenes || []).map((sc, i) => {
+        const sec = sc.durationSeconds || getVideoConfigSummary().perClipSec || 4;
+        return `=== ซีนที่ ${i + 1} (${sec} วินาที • ${ratio}) — ${sc.title} ===
+[บทพูดพากย์เสียง]: ${sc.voiceover}
+[Gemini Video Prompt]:
+${sc.prompt}`;
+      }).join("
+
+----------------------------------------
+
+");
+      copyToClipboard(all, "คัดลอก Storyboard & Gemini Video Prompt ทุกซีนเรียบร้อยแล้ว");
     }
 
     // ==========================================
@@ -2925,7 +2788,7 @@ Return strictly this JSON schema:
         data: {
           article: state.data.article,
           images: state.data.images.map(({ generatedUrl, ...rest }) => rest),
-          scenes: state.data.scenes.map(({ audioUrl, videoUrl, ...rest }) => rest),
+          scenes: state.data.scenes.map(({ audioUrl, storyboardFrameUrl, ...rest }) => rest),
           pinnedComment: state.data.pinnedComment,
           social: state.data.social
         }
